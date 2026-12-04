@@ -13214,3 +13214,57 @@ button:active:not(:disabled),
     white-space: nowrap;
   }
 }
+
+/* Perbaikan control panel Materi A/B/C jadi Grid 2 baris rapi khusus tampilan HP */
+@media (max-width: 600px) {
+  .mt-tab-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 8px;
+    border-radius: 18px;
+    align-items: center;
+  }
+
+  .mt-tab-back {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    justify-self: start;
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .mt-tab-bahanajar {
+    grid-column: 4 / 7;
+    grid-row: 1;
+    justify-self: end;
+    margin-left: 0;
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .mt-tab {
+    grid-column: span 2;
+    grid-row: 2;
+    width: 100%;
+    justify-content: center;
+    padding: 6px 5px;
+    gap: 4px;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .mt-tab-num {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .mt-tab-text {
+    font-size: 10.5px;
+    line-height: 1.15;
+    text-align: left;
+    white-space: normal;
+  }
+}
