@@ -12989,6 +12989,11 @@ button:active:not(:disabled),
 
 /* Perbaikan responsif tampilan HP (Intro, Floating Toggle, Penggaris Skala, Sertifikat) */
 @media (max-width: 600px) {
+  body,
+  .screen {
+    min-height: 100dvh;
+  }
+
   #screen-intro {
     height: 100vh;
     height: 100dvh;
