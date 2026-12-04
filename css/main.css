@@ -13348,3 +13348,78 @@ button:active:not(:disabled),
     margin-left: 0;
   }
 }
+
+/* Perbaikan pop-up tutorial ringkas (Pilihan B) & lebar kartu Materi C di HP */
+@media (max-width: 600px) {
+  .tutorial-mascot-area {
+    width: 64px;
+    margin-bottom: -12px;
+  }
+
+  .tutorial-bubble {
+    padding: 12px 14px 11px;
+    border-radius: 18px;
+    border-width: 2.5px;
+  }
+
+  .tutorial-bubble::before,
+  .tutorial-bubble::after {
+    display: none;
+  }
+
+  .tutorial-step-badge {
+    font-size: 10px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+
+  .tutorial-title {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .tutorial-message {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .tutorial-dots {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .tutorial-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .tutorial-btn-skip,
+  .tutorial-btn-next {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .mt-layout {
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mt-content,
+  .mt-panel,
+  .mt-section,
+  .materi-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .mt-section-header {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    max-width: 100%;
+  }
+}
