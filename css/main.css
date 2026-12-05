@@ -13423,3 +13423,45 @@ button:active:not(:disabled),
     max-width: 100%;
   }
 }
+
+/* Perbaikan header Mini Game (2 baris rapi) khusus tampilan HP */
+@media (max-width: 600px) {
+  .gm-topbar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    column-gap: 8px;
+    padding: 8px 12px;
+    justify-content: space-between;
+  }
+
+  .gm-topbar > .ks-btn-back-top {
+    order: 1;
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .gm-topbar > div:last-child {
+    order: 2;
+  }
+
+  .gm-topbar > div:last-child .ks-btn-back-top {
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  .gm-topbar .ev-topbar-left {
+    order: 3;
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .gm-topbar .ev-topbar-title {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .gm-topbar .ev-topbar-sub {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+}
