@@ -1889,10 +1889,11 @@ function buildThematicLayersSVG(W, H) {
   });
 
   // Badge Zona Waktu di atas peta
+  const isMobTz = window.innerWidth <= 600;
   const tzBadges = [
-    { tz: 'WIB', title: 'WIB (UTC+7)', sub: 'Sumatra • Jawa • Kalbar/Kalteng', lon: 103.5, lat: 6.2, color: '#0288D1' },
-    { tz: 'WITA', title: 'WITA (UTC+8)', sub: 'Kaltim/Kalsel • Sulawesi • Bali-Nusa', lon: 119.5, lat: 6.2, color: '#EF6C00' },
-    { tz: 'WIT', title: 'WIT (UTC+9)', sub: 'Maluku • Papua (+2 Jam dari WIB)', lon: 134.5, lat: 6.2, color: '#7B1FA2' }
+    { tz: 'WIB', title: 'WIB (UTC+7)', sub: isMobTz ? 'Sumatra • Jawa • Kalbar' : 'Sumatra • Jawa • Kalbar/Kalteng', lon: isMobTz ? 102.5 : 103.5, lat: 6.2, color: '#0288D1' },
+    { tz: 'WITA', title: 'WITA (UTC+8)', sub: isMobTz ? 'Kaltim • Sulawesi • Bali' : 'Kaltim/Kalsel • Sulawesi • Bali-Nusa', lon: 119.5, lat: 6.2, color: '#EF6C00' },
+    { tz: 'WIT', title: 'WIT (UTC+9)', sub: isMobTz ? 'Maluku • Papua (+2 Jam)' : 'Maluku • Papua (+2 Jam dari WIB)', lon: isMobTz ? 136.5 : 134.5, lat: 6.2, color: '#7B1FA2' }
   ];
 
   tzBadges.forEach(b => {
@@ -1904,27 +1905,27 @@ function buildThematicLayersSVG(W, H) {
       .on('click', (e) => { e.stopPropagation(); highlightTimezoneRegion(b.tz); });
 
     gB.append('rect')
-      .attr('x', -58).attr('y', -18)
-      .attr('width', 116).attr('height', 34)
-      .attr('rx', 10)
+      .attr('x', isMobTz ? -41 : -58).attr('y', isMobTz ? -15 : -18)
+      .attr('width', isMobTz ? 82 : 116).attr('height', isMobTz ? 28 : 34)
+      .attr('rx', isMobTz ? 8 : 10)
       .attr('fill', b.color)
       .attr('stroke', '#FFFFFF')
-      .attr('stroke-width', 2);
+      .attr('stroke-width', isMobTz ? 1.5 : 2);
 
     gB.append('text')
-      .attr('x', 0).attr('y', -3)
+      .attr('x', 0).attr('y', isMobTz ? -2 : -3)
       .attr('text-anchor', 'middle')
       .attr('font-family', 'Fredoka One, sans-serif')
-      .attr('font-size', 10.5)
+      .attr('font-size', isMobTz ? 8.5 : 10.5)
       .attr('fill', '#FFFFFF')
       .text(''+ b.title);
 
     gB.append('text')
-      .attr('x', 0).attr('y', 9)
+      .attr('x', 0).attr('y', isMobTz ? 8 : 9)
       .attr('text-anchor', 'middle')
       .attr('font-family', 'Nunito, sans-serif')
       .attr('font-weight', '800')
-      .attr('font-size', 6.5)
+      .attr('font-size', isMobTz ? 5.5 : 6.5)
       .attr('fill', 'rgba(255,255,255,0.92)')
       .text(b.sub);
   });
