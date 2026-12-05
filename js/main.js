@@ -2142,6 +2142,12 @@ function switchMapLayer(layerName) {
     islandRow.style.display = layerName === 'pulau' ? 'flex' : 'none';
   }
 
+  // Tampilkan/sembunyikan legenda warna 7 pulau (hanya di mode 7 Pulau Besar)
+  const pulauLegend = document.getElementById('map-pulau-legend');
+  if (pulauLegend) {
+    pulauLegend.style.display = layerName === 'pulau' ? 'block' : 'none';
+  }
+
   // Sembunyikan popup pulau jika pindah keluar dari layer pulau
   const pulauPopup = document.getElementById('pulau-popup');
   if (layerName !== 'pulau' && pulauPopup) {
@@ -2350,6 +2356,9 @@ function toggleMapRuler(forceState) {
     clearRulerMeasurement(true);
     if (calcPanel) calcPanel.style.display = 'none';
   } else {
+    if (currentMapLayer !== 'pulau') {
+      switchMapLayer('pulau');
+    }
     if (calcPanel) calcPanel.style.display = 'block';
     // Jika belum ada titik, tampilkan contoh default Jakarta -> IKN agar siswa langsung paham
     if (rulerPoints.length === 0) {
