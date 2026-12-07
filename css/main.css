@@ -13465,3 +13465,137 @@ button:active:not(:disabled),
     line-height: 1.3;
   }
 }
+
+/* ============================================================
+   Gaya UI Kode Kelas (Mode Hybrid LocalStorage + Supabase)
+============================================================ */
+.menu-kelas-btn.connected {
+  background: #E8F5E9;
+  border-color: #66BB6A;
+  color: #1B5E20;
+}
+
+.cfg-kelas-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cfg-kelas-input {
+  flex: 1 1 160px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #BBDEFB;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1A237E;
+  background: #F8FBFF;
+  outline: none;
+}
+
+.cfg-kelas-input:focus {
+  border-color: #1565C0;
+  background: #FFFFFF;
+}
+
+.cfg-kelas-absen {
+  flex: 0 1 150px;
+}
+
+.cfg-kelas-status-box {
+  background: #E8F5E9;
+  border: 1.5px solid #A5D6A7;
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: #1B5E20;
+  font-size: 13px;
+}
+
+.cfg-guru-link-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #CFD8DC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #546E7A;
+}
+
+.cfg-guru-link {
+  color: #1565C0;
+  font-weight: 900;
+  text-decoration: none;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: #E3F2FD;
+  border: 1px solid #BBDEFB;
+}
+
+.cfg-guru-link:hover {
+  background: #BBDEFB;
+}
+
+.mk-fb {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F1F5F9;
+  color: #334155;
+  text-align: center;
+}
+
+.mk-fb.ok {
+  background: #E8F5E9;
+  color: #1B5E20;
+  border: 1px solid #A5D6A7;
+}
+
+.mk-fb.err {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 1px solid #EF9A9A;
+}
+
+.mk-connected-box {
+  background: #E8F5E9;
+  border: 1.5px solid #A5D6A7;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.mk-connected-title {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #2E7D32;
+  letter-spacing: 0.5px;
+}
+
+.mk-connected-name {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: 20px;
+  color: #1B5E20;
+  margin-top: 4px;
+}
+
+.mk-connected-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #37474F;
+  margin-top: 2px;
+}
+
+.mk-connected-meta {
+  font-size: 12px;
+  color: #455A64;
+  margin-top: 6px;
+}
