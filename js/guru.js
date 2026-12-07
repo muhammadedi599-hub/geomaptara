@@ -55,6 +55,7 @@ async function handleAuthSubmit(e) {
         email,
         password,
         options: {
+          emailRedirectTo: window.location.origin + '/guru.html',
           data: { full_name: teacherName || email.split('@')[0] }
         }
       });
