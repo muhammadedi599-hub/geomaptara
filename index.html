@@ -129,6 +129,10 @@
             style="color:#FF6B35;">Tara</span></span>
       </div>
       <div class="menu-top-actions">
+        <button class="menu-top-btn menu-kelas-btn" id="menu-kelas-btn" onclick="GeoCloud.openModalKelas()" title="Hubungkan ke kelas guru (opsional)">
+          <span class="btn-icon"><img src="iconapp/iconbukutiga.png" alt="Kelas" class="icon-tanya-inline"></span>
+          <span id="menu-kelas-label">Gabung Kelas</span>
+        </button>
         <button class="menu-top-btn help-btn" onclick="startTutorial()" title="Tampilkan tutorial">
           <span class="btn-icon"><img src="iconapp/icontandatanya.png" alt="Bantuan" class="icon-tanya-inline"></span>
           Bantuan
@@ -277,8 +281,9 @@
               <div class="ptk-step-title"><img src="iconapp/iconbukutiga.png" alt="Materi" class="icon-bukutiga-inline">
                 Mulai dari Menu Belajar</div>
               <div class="ptk-step-desc">
-                Pilih menu <b>Belajar</b> di halaman utama. Pelajari sub materi secara berurutan dari Pos 1 hingga Pos
-                5:
+                Pilih menu <b>Belajar</b> di halaman utama. Jika gurumu memberikan <b>Kode Kelas</b>, klik tombol
+                <b>Gabung Kelas</b> (opsional) agar progres dan nilaimu terpantau di Dasbor Guru; tanpa kode, progres
+                tetap tersimpan mandiri di perangkatmu. Pelajari sub materi secara berurutan dari Pos 1 hingga Pos 5:
                 <br>• <b>Topik A:</b> Membaca Peta &amp; Komponennya
                 <br>• <b>Topik B:</b> Letak Geografis &amp; Astronomis Indonesia
                 <br>• <b>Topik C:</b> Negara Maritim &amp; Agraris
@@ -353,8 +358,8 @@
                 Hadapi Ujian Evaluasi Akhir</div>
               <div class="ptk-step-desc">
                 Uji seluruh wawasan yang sudah kamu pelajari di menu <b>Evaluasi</b>. Terdapat 20 soal berpikir tingkat
-                tinggi (HOTS) dengan ragam tipe soal (Pilihan Ganda, Kotak Centang, Kategori/Tabel, Benar/Salah, dan
-                Menjodohkan) dalam batas waktu 30 menit.
+                tinggi (HOTS) dengan 4 variasi bentuk soal (Pilihan Ganda, Kotak Centang, Tabel Kategori, dan
+                Sebab-Akibat) dalam batas waktu 30 menit.
               </div>
             </div>
           </div>
@@ -476,8 +481,8 @@
                 <span class="ptk-act-badge"><img src="iconapp/iconjam.png" alt="Jam" class="icon-jam-inline"> Kuis
                   &amp; Evaluasi Akhir</span>
                 <span class="ptk-act-desc">Kerjakan <b>Kuis Topik</b> di Pos 7 (minimal 70% untuk tuntas) dan
-                  <b>Evaluasi Akhir</b> (20 soal HOTS, 30 menit) yang terdiri dari Pilihan Ganda, Kotak Centang,
-                  Kategori/Tabel, Benar/Salah, dan Menjodohkan.</span>
+                  <b>Evaluasi Akhir</b> (20 soal HOTS, 30 menit) yang terdiri dari 4 variasi soal: Pilihan Ganda, Kotak
+                  Centang, Tabel Kategori, dan Sebab-Akibat.</span>
               </div>
               <div class="ptk-action-row">
                 <span class="ptk-act-badge"><img src="iconapp/iconcatatanlist.png" alt="Ulangi"
@@ -732,11 +737,22 @@
           </div>
 
           <div class="ptk-icon-card">
+            <div class="ptk-ic-symbol" style="background:#E8F5E9;color:#2E7D32;"><img src="iconapp/iconbukutiga.png"
+                alt="Gabung Kelas" class="icon-settings-card"></div>
+            <div class="ptk-ic-info">
+              <div class="ptk-ic-name">Gabung Kelas (Opsional)</div>
+              <div class="ptk-ic-desc">Memasukkan kode kelas dari guru agar progres dan nilai tersinkron ke Dasbor Guru.
+                Tanpa kode, belajar tetap berjalan mandiri di perangkat ini.</div>
+            </div>
+          </div>
+
+          <div class="ptk-icon-card">
             <div class="ptk-ic-symbol" style="background:#EDE7F6;color:#512DA8;"><img src="iconapp/iconsettings.png"
                 alt="Pengaturan" class="icon-settings-card"></div>
             <div class="ptk-ic-info">
               <div class="ptk-ic-name">Pengaturan</div>
-              <div class="ptk-ic-desc">Mengubah nama pengguna, mengatur suara &amp; musik latar, atau mereset progres.
+              <div class="ptk-ic-desc">Mengubah nama murid, mengatur kode kelas atau membuka Dasbor Guru, mengatur suara
+                &amp; musik latar, dan mereset progres.
               </div>
             </div>
           </div>
@@ -3773,11 +3789,11 @@
               </div>
               <div class="tt-info-row">
                 <span class="tt-info-label">Jenis Media</span>
-                <span class="tt-info-val">Aplikasi Web Interaktif (Berjalan Mandiri di Peramban)</span>
+                <span class="tt-info-val">Aplikasi Web Interaktif Hybrid (Mandiri LocalStorage &amp; Sinkronisasi Kelas Cloud)</span>
               </div>
               <div class="tt-info-row">
                 <span class="tt-info-label">Teknologi Utama</span>
-                <span class="tt-info-val">D3.js v7 (GeoJSON/SVG) + GSAP 3.12.5 + Canvas 2D &amp; Web Audio API</span>
+                <span class="tt-info-val">D3.js v7 (GeoJSON/SVG) + GSAP 3.12.5 + Canvas 2D, Web Audio API &amp; Supabase</span>
               </div>
             </div>
           </div>
@@ -4119,6 +4135,17 @@
           </div>
 
           <div class="tt-feat-card">
+            <div class="tt-feat-icon" style="background:#E3F2FD;color:#1565C0;"><img src="iconapp/iconkomputer.png"
+                alt="Dasbor Guru" class="icon-peta-card"></div>
+            <div class="tt-feat-body">
+              <div class="tt-feat-title">Mode Hybrid (Mandiri &amp; Dasbor Guru)</div>
+              <div class="tt-feat-desc">Dapat digunakan secara mandiri melalui penyimpanan lokal (<i>LocalStorage</i>)
+                tanpa login, atau dihubungkan ke <b>Dasbor Guru</b> menggunakan <b>Kode Kelas</b> untuk memantau progres
+                belajar, nilai kuis, evaluasi, serta mengunduh rekap nilai Excel (<code>.xlsx</code>).</div>
+            </div>
+          </div>
+
+          <div class="tt-feat-card">
             <div class="tt-feat-icon" style="background:#ECEFF1;color:#455A64;"><img src="iconapp/iconlampu.png"
                 alt="Audio & Maskot" class="icon-peta-card"></div>
             <div class="tt-feat-body">
@@ -4151,8 +4178,9 @@
                   class="icon-komputer-card"></span>
               <div class="tt-box-title">Arsitektur Perangkat Lunak</div>
             </div>
-            <p class="tt-box-intro">Dibangun menggunakan teknologi web standar modern yang ringan, responsif di
-              desktop maupun mobile, dan berjalan tanpa backend server berat:</p>
+            <p class="tt-box-intro">Dibangun menggunakan teknologi web standar modern dengan arsitektur hybrid ringan
+              (penyimpanan lokal <i>LocalStorage</i> di perangkat murid dan sinkronisasi kelas opsional melalui basis
+              data awan Supabase untuk pemantauan guru):</p>
             <div class="tt-tag-cloud">
               <span class="tt-tag">HTML5 Semantic</span>
               <span class="tt-tag">CSS3 Modern &amp; Responsive</span>
@@ -4164,6 +4192,9 @@
               <span class="tt-tag">HTML5 Canvas 2D API</span>
               <span class="tt-tag">Web Audio API (Procedural BGM &amp; SFX)</span>
               <span class="tt-tag">HTML5 LocalStorage API</span>
+              <span class="tt-tag">Supabase PostgreSQL &amp; Auth</span>
+              <span class="tt-tag">Row Level Security (RLS)</span>
+              <span class="tt-tag">Export Excel (.xlsx)</span>
               <span class="tt-tag">Fullscreen API</span>
               <span class="tt-tag">HTML5 Video &amp; Iframe Embed</span>
             </div>
@@ -4486,6 +4517,36 @@
         </div>
       </div>
 
+      <!-- Card 1b: Kode Kelas & Sinkronisasi Guru (Opsional) -->
+      <div class="card cfg-card" id="cfg-kelas-card">
+        <div class="cfg-card-header">
+          <span class="cfg-icon"><img src="iconapp/iconbukutiga.png" alt="Kelas" class="icon-geomaptara-card"></span>
+          <div class="cfg-header-text">
+            <h3 class="cfg-title">Kode Kelas (Opsional)</h3>
+            <p class="cfg-sub">Masukkan kode dari guru agar progres dan nilaimu terpantau. Tanpa kode, progres tetap tersimpan aman di perangkat ini.</p>
+          </div>
+        </div>
+        <div id="cfg-kelas-form">
+          <div class="cfg-kelas-inputs">
+            <input type="text" id="cfg-kelas-code" class="cfg-kelas-input" placeholder="Kode Kelas (misal: GMT5A2)" maxlength="12" autocomplete="off">
+            <input type="text" id="cfg-kelas-absen" class="cfg-kelas-input cfg-kelas-absen" placeholder="No. Absen (opsional)" maxlength="10" autocomplete="off">
+            <button type="button" class="cfg-btn primary" onclick="GeoCloud.handleJoinFromSettings()">Gabung Kelas</button>
+          </div>
+          <div id="cfg-kelas-fb" class="mk-fb" style="display:none;"></div>
+        </div>
+        <div id="cfg-kelas-active" style="display:none;">
+          <div id="cfg-kelas-status" class="cfg-kelas-status-box"></div>
+          <div class="cfg-audio-actions" style="margin-top:10px;">
+            <button type="button" class="cfg-btn primary" onclick="GeoCloud.syncNow()">Sinkronkan Sekarang</button>
+            <button type="button" class="cfg-btn secondary" onclick="GeoCloud.leaveClass()">Keluar dari Kelas</button>
+          </div>
+        </div>
+        <div class="cfg-guru-link-row">
+          <span>Anda seorang guru?</span>
+          <a href="guru.html" class="cfg-guru-link">Buka Dasbor Guru</a>
+        </div>
+      </div>
+
       <!-- Card 2: Audio & Suara -->
       <div class="card cfg-card">
         <div class="cfg-card-header">
@@ -4546,6 +4607,11 @@
           <div class="cfg-info-item">
             <span class="cfg-info-key"><img src="iconappv2/icon-sparkles.png" alt="" class="icon-v2-inline"> Kurikulum:</span>
             <span class="cfg-info-val">Kurikulum Merdeka</span>
+          </div>
+          <div class="cfg-info-item">
+            <span class="cfg-info-key"><img src="iconapp/iconkomputer.png" alt="Penyimpanan"
+                class="icon-roket-inline"> Penyimpanan Data:</span>
+            <span class="cfg-info-val">Hybrid (LocalStorage Mandiri &amp; Sinkronisasi Kelas)</span>
           </div>
           <div class="cfg-info-item">
             <span class="cfg-info-key"><img src="iconapp/iconroket.png" alt="Roket" class="icon-roket-inline"> Versi
@@ -4757,7 +4823,31 @@
   <!-- ========================================================
      JAVASCRIPT
 ======================================================== -->
+  <!-- Modal Gabung Kelas (Opsional - Mode Hybrid) -->
+  <div class="modal-overlay" id="modal-kelas" style="display:none"
+    onclick="if(event.target===this) GeoCloud.closeModalKelas()">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-title">Gabung Kelas Guru</div>
+      <div id="modal-kelas-form-wrap">
+        <div class="modal-sub">
+          Masukkan kode kelas dari gurumu agar progres belajar, nilai kuis, dan evaluasi terhubung ke kelas. Jika belajar mandiri, kamu bisa melewati langkah ini.
+        </div>
+        <input type="text" id="modal-kelas-code" class="modal-input" placeholder="Kode Kelas (contoh: GMT5A2)"
+          maxlength="12" autocomplete="off" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:2px;" />
+        <input type="text" id="modal-kelas-absen" class="modal-input" placeholder="Nomor Absen (opsional, contoh: 12)"
+          maxlength="10" autocomplete="off" style="margin-top:8px;" />
+        <div id="modal-kelas-fb" class="mk-fb" style="display:none;"></div>
+        <div class="modal-btns" style="margin-top:14px;">
+          <button type="button" class="btn-modal-cancel" onclick="GeoCloud.closeModalKelas()">Belajar Mandiri</button>
+          <button type="button" class="btn-modal-ok" id="modal-kelas-submit" onclick="GeoCloud.handleJoinFromModal()">Gabung Kelas</button>
+        </div>
+      </div>
+      <div id="modal-kelas-active-info" style="display:none;"></div>
+    </div>
+  </div>
+
   <script src="js/main.js"></script>
+  <script src="js/cloud-sync.js"></script>
 
   <!-- ★ TOOLTIP POPUP PETA – di luar semua card agar position:fixed bekerja -->
   <div id="peta-tooltip-backdrop" onclick="closePetaTooltip()"
