@@ -3730,6 +3730,9 @@ function lsSet(key, val) {
   try {
     localStorage.setItem(key, strVal);
   } catch (e) { }
+  if (typeof window.geoCloudScheduleSync === 'function') {
+    window.geoCloudScheduleSync(key);
+  }
 }
 
 function lsDel(key) {
@@ -5625,6 +5628,12 @@ const TUTORIAL_STEPS = [
     title: 'Jurnal Pencapaian <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">',
     msg: 'Pantau pangkat petualangmu, koleksi stempel paspor 7 pulau, dan cetak Sertifikat Kelulusan di menu Pencapaian!',
     target: '.menu-top-btn[onclick*="pencapaian"]'
+  },
+  {
+    img: 'bawa buku.webp',
+    title: 'Gabung Kelas (Opsional) <img src="iconapp/iconbukutiga.png" alt="Kelas" class="icon-bukutiga-inline">',
+    msg: 'Jika gurumu memberikan Kode Kelas, klik di sini agar progres dan nilaimu terhubung ke Dasbor Guru. Jika belajar mandiri, kamu bisa langsung melewatinya!',
+    target: '#menu-kelas-btn'
   },
   {
     img: 'yeay benar.webp',
