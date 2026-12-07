@@ -1112,6 +1112,55 @@ function initMap() {
 
   gMap = svgD3.append('g').attr('class', 'map-group');
 
+  // Lapisan latar peta dunia & negara/benua tetangga (warna pucat agar fokus tetap pada Indonesia)
+  const gWorldBg = gMap.append('g')
+    .attr('class', 'world-bg-layer')
+    .attr('pointer-events', 'none');
+
+  if (typeof topojson !== 'undefined') {
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      .then(worldTopo => {
+        if (!worldTopo || !worldTopo.objects || !worldTopo.objects.countries) return;
+        const countries = topojson.feature(worldTopo, worldTopo.objects.countries).features
+          .filter(f => String(f.id) !== '360'); // Kecualikan Indonesia (dirender tajam dari GeoJSON sendiri)
+
+        gWorldBg.selectAll('.world-country-bg')
+          .data(countries)
+          .enter()
+          .append('path')
+          .attr('class', 'world-country-bg')
+          .attr('d', pathGen)
+          .attr('fill', '#D8E6F2')
+          .attr('stroke', '#B8CFE3')
+          .attr('stroke-width', 0.55)
+          .attr('opacity', 0.78);
+
+        // Label konteks 2 Benua & 2 Samudra (halus di latar belakang)
+        const geoContextLabels = [
+          { text: 'BENUA ASIA', lon: 103.5, lat: 14.5, size: 10, color: '#607D8B' },
+          { text: 'BENUA AUSTRALIA', lon: 132.5, lat: -21.0, size: 10, color: '#607D8B' },
+          { text: 'SAMUDRA HINDIA', lon: 96.5, lat: -12.5, size: 8.5, color: '#0277BD' },
+          { text: 'SAMUDRA PASIFIK', lon: 139.0, lat: 9.5, size: 8.5, color: '#0277BD' }
+        ];
+        geoContextLabels.forEach(lbl => {
+          const pt = projection([lbl.lon, lbl.lat]);
+          if (!pt) return;
+          gWorldBg.append('text')
+            .attr('x', pt[0])
+            .attr('y', pt[1])
+            .attr('text-anchor', 'middle')
+            .attr('font-family', 'Nunito, sans-serif')
+            .attr('font-weight', '900')
+            .attr('font-size', lbl.size)
+            .attr('letter-spacing', '1.2px')
+            .attr('fill', lbl.color)
+            .attr('opacity', 0.55)
+            .text(lbl.text);
+        });
+      })
+      .catch(() => { /* Jika offline, peta Indonesia tetap tampil normal */ });
+  }
+
   // Zoom behavior (drag + scroll/pinch)
   zoomBehavior = d3.zoom()
     .scaleExtent([0.5, 12])
@@ -1696,23 +1745,25 @@ const ASTRO_PINS_DATA = {
   },
   utara: {
     id: 'utara',
-    lon: 95.32, lat: 5.90,
-    icon:'', label:'6° LU (P. Weh)',
+    lon: 95.11, lat: 6.08,
+    labelPos: 'top',
+    icon:'', label:'6° LU (P. Rondo)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING UTARA (6° LU)',
-    title: 'Pulau Weh / Sabang (Aceh) – 6° Lintang Utara',
-    desc: 'Titik paling utara wilayah Indonesia berada pada koordinat <b>6° Lintang Utara (LU)</b> di Pulau Weh, Provinsi Aceh. Wilayah ini berbatasan langsung dengan Laut Andaman dan pintu masuk Selat Malaka.'
+    title: 'Pulau Rondo / Sabang (Aceh) – 6°04\' Lintang Utara',
+    desc: 'Titik paling utara wilayah Indonesia berada pada koordinat <b>6°04\' Lintang Utara (LU)</b> di Pulau Rondo (wilayah Sabang, Provinsi Aceh). Wilayah ini berbatasan langsung dengan Laut Andaman dan pintu masuk Selat Malaka.'
   },
   selatan: {
     id: 'selatan',
     lon: 122.87, lat: -10.80,
     icon:'', label:'11° LS (P. Rote)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING SELATAN (11° LS)',
-    title: 'Pulau Rote (Nusa Tenggara Timur) – 11° Lintang Selatan',
-    desc: 'Titik paling selatan Indonesia terletak pada koordinat <b>11° Lintang Selatan (LS)</b> di Pulau Rote, Provinsi Nusa Tenggara Timur. Di sebelah selatannya terbentang Samudra Hindia dan Benua Australia.'
+    title: 'Pulau Rote (Pulau Ndana, NTT) – 11° Lintang Selatan',
+    desc: 'Titik paling selatan Indonesia terletak pada koordinat <b>11° Lintang Selatan (LS)</b> di Pulau Ndana, gugus Pulau Rote, Provinsi Nusa Tenggara Timur. Di sebelah selatannya terbentang Samudra Hindia dan Benua Australia.'
   },
   barat: {
     id: 'barat',
-    lon: 95.01, lat: 5.75,
+    lon: 94.95, lat: 5.55,
+    labelPos: 'bottom',
     icon:'', label:'95° BT (Sabang)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING BARAT (95° BT)',
     title: 'Ujung Barat Nusantara – 95° Bujur Timur',
@@ -2018,15 +2069,16 @@ function buildThematicLayersSVG(W, H) {
       .attr('font-size', 11)
       .text(pin.icon);
 
-    // Pill label di bawah/samping pin
+    // Pill label di atas atau bawah pin agar tidak saling menimpa
+    const isTopLbl = pin.labelPos === 'top';
     gPin.append('rect')
-      .attr('x', -42).attr('y', 14)
+      .attr('x', -42).attr('y', isTopLbl ? -28 : 14)
       .attr('width', 84).attr('height', 14)
       .attr('rx', 7)
       .attr('fill', 'rgba(0, 77, 64, 0.92)');
 
     gPin.append('text')
-      .attr('x', 0).attr('y', 23.5)
+      .attr('x', 0).attr('y', isTopLbl ? -18.5 : 23.5)
       .attr('text-anchor', 'middle')
       .attr('font-family', 'Nunito, sans-serif')
       .attr('font-weight', '800')
@@ -3171,7 +3223,7 @@ const SOAL = {
     { q: 'Letak geografis adalah...', o: ['Jarak suatu tempat dari ibu kota', 'Lokasi suatu tempat berdasarkan keadaannya di permukaan Bumi', 'Ketinggian suatu tempat dari permukaan laut', 'Jumlah penduduk di suatu wilayah'], j: 1, pembahasan: 'Letak geografis adalah posisi suatu wilayah berdasarkan kenyataannya di permukaan Bumi (dibatasi oleh benua, samudra, atau negara sekitar).' },
     { q: 'Indonesia berada di antara dua benua, yaitu...', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'], j: 2, pembahasan: 'Secara geografis, Indonesia berada pada posisi silang di antara Benua Asia (di sebelah barat laut) dan Benua Australia (di sebelah tenggara).' },
     { q: 'Indonesia berada di antara dua samudra, yaitu...', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'], j: 1, pembahasan: 'Indonesia diapit oleh dua samudra besar dunia, yaitu Samudra Hindia di sebelah barat/selatan dan Samudra Pasifik di sebelah timur/utara.' },
-    { q: 'Indonesia memiliki berapa jumlah pulau?', o: ['7.000 pulau', '10.000 pulau', '17.508 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.508 pulau yang tersebar dari Sabang sampai Merauke.' },
+    { q: 'Indonesia memiliki berapa jumlah pulau?', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
     { q: 'Garis khatulistiwa adalah garis yang...', o: ['Membagi Bumi menjadi Barat dan Timur', 'Membagi Bumi menjadi Utara dan Selatan', 'Menunjukkan batas negara', 'Menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah Bumi menjadi belahan Bumi utara dan belahan Bumi selatan.' },
     { q: 'Di sebelah selatan Indonesia berbatasan dengan...', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan Negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
     { q: 'Koordinat geografis Indonesia adalah...', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° Lintang Utara (LU) sampai 11° Lintang Selatan (LS) dan 95° Bujur Timur (BT) sampai 141° Bujur Timur (BT).' },
@@ -4645,7 +4697,7 @@ const soalEvaluasi = [
     pertanyaan: 'Indonesia dikenal sebagai negara kepulauan yang memiliki dua julukan sekaligus, yaitu negara maritim dan negara agraris. Tentukan apakah alasan di balik julukan tersebut Tepat atau Tidak Tepat!',
     kolom: ['Tepat', 'Tidak Tepat'],
     pernyataan: [
-      '1. Indonesia disebut negara kepulauan karena memiliki 17.508 pulau yang tersebar dari Sabang sampai Merauke.',
+      '1. Indonesia disebut negara kepulauan karena memiliki 17.380 pulau yang tersebar dari Sabang sampai Merauke.',
       '2. Julukan negara maritim diberikan karena luas wilayah daratan Indonesia lebih besar daripada luas wilayah lautannya.',
       '3. Julukan negara agraris muncul karena Indonesia memiliki daratan luas dengan tanah subur yang dimanfaatkan sebagian besar penduduk untuk bercocok tanam.'
     ],
@@ -4715,7 +4767,7 @@ const soalEvaluasi = [
   {
     id: 20, tipe: 'pg',
     level: 'C4 – Menganalisis Peran Laut pada Negara Kepulauan',
-    konteks: 'Perhatikan pernyataan sebab-akibat berikut!\nPernyataan: Sebagai negara kepulauan dengan 17.508 pulau, keberadaan sarana transportasi laut dan pelabuhan sangat vital bagi perekonomian Indonesia.\nSEBAB\nAlasan: Wilayah perairan laut di Indonesia berfungsi sebagai penghubung distribusi barang dan mobilitas penduduk antarpulau yang terpisah oleh lautan.',
+    konteks: 'Perhatikan pernyataan sebab-akibat berikut!\nPernyataan: Sebagai negara kepulauan dengan 17.380 pulau, keberadaan sarana transportasi laut dan pelabuhan sangat vital bagi perekonomian Indonesia.\nSEBAB\nAlasan: Wilayah perairan laut di Indonesia berfungsi sebagai penghubung distribusi barang dan mobilitas penduduk antarpulau yang terpisah oleh lautan.',
     pertanyaan: 'Hubungan yang tepat antara pernyataan dan alasan tersebut adalah ....',
     pilihan: [
       'A. Pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
@@ -6147,7 +6199,7 @@ const LEVEL_B_DATA = {
   },
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
-    title: 'Sahabat 17.508 Pulau! <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-title">',
+    title: 'Sahabat 17.380 Pulau! <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-title">',
     msg: 'Mantap! Kamu sudah mengenal batas 4 penjuru mata angin dan fakta negara kepulauan. Ayo pelajari pengaruhnya di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-pengaruh',
@@ -6633,7 +6685,7 @@ const GLOSARIUM_DATA = [
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Lintang', arti: 'Garis khayal mendatar (horizontal) di permukaan Bumi yang digunakan untuk menentukan letak utara-selatan dan pembagian iklim.' },
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Bujur', arti: 'Garis khayal tegak (vertikal) dari kutub utara ke kutub selatan yang digunakan untuk menentukan letak barat-timur dan pembagian zona waktu (WIB, WITA, WIT).' },
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Khatulistiwa (Ekuator)', arti: 'Garis lintang 0° yang membelah Bumi menjadi belahan utara dan selatan, melewati wilayah Indonesia sehingga beriklim tropis.' },
-  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Negara Kepulauan (<i>Archipelago</i>)', arti: 'Negara yang wilayahnya terdiri atas kumpulan ribuan pulau yang dihubungkan oleh perairan laut, seperti Indonesia yang memiliki 17.508 pulau.' },
+  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Negara Kepulauan (<i>Archipelago</i>)', arti: 'Negara yang wilayahnya terdiri atas kumpulan ribuan pulau yang dihubungkan oleh perairan laut, seperti Indonesia yang memiliki 17.380 pulau.' },
   { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Negara Maritim', arti: 'Negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan kekayaan lautnya untuk kesejahteraan rakyat, perdagangan, serta pertahanan.' },
   { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Negara Agraris', arti: 'Negara yang sebagian besar penduduknya bermata pencaharian di bidang pertanian, perkebunan, dan bercocok tanam.' },
   { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Cincin Api Pasifik (<i>Ring of Fire</i>)', arti: 'Jalur rangkaian gunung berapi aktif yang melintasi Indonesia; selain berisiko erupsi, abu vulkaniknya menyuburkan tanah pertanian.' },
