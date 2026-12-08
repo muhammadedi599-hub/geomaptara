@@ -2800,6 +2800,40 @@ body.eval-cbt-active #fullscreen-toggle {
   line-height: 1.55;
 }
 
+/* Perataan titik dua (:) sejajar & baris lanjutan rata setelah (:) */
+.kv-aligned-item {
+  display: grid !important;
+  grid-template-columns: auto var(--kv-label-w, 200px) auto minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+}
+
+.kv-aligned-item .kv-ico {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.55;
+  padding-top: 2px;
+}
+
+.kv-aligned-item .kv-label {
+  font-weight: 800;
+}
+
+.kv-aligned-item .kv-colon {
+  font-weight: 800;
+}
+
+.kv-aligned-item .kv-val {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .kv-aligned-item {
+    grid-template-columns: auto minmax(110px, 40%) auto minmax(0, 1fr);
+    column-gap: 6px;
+  }
+}
+
 .materi-ringkasan {
   background: linear-gradient(135deg, #F0F8FF 0%, #E3F2FD 100%) !important;
   border: 2px solid #90CAF9 !important;
