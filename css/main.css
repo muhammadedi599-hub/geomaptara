@@ -40,7 +40,7 @@ html {
 }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -136,7 +136,7 @@ body.eval-cbt-active #fullscreen-toggle {
   -webkit-backdrop-filter: blur(8px);
   border: 2px solid var(--primary);
   color: var(--primary);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 800;
   padding: 8px 18px;
@@ -1105,7 +1105,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   border-radius: 50px;
   background: transparent;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   color: #1565C0;
@@ -1184,7 +1184,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 1.5px solid #BBDEFB;
   background: #FFFFFF;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 12px;
   cursor: pointer;
@@ -1294,7 +1294,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 2.5px solid var(--primary);
   border-radius: 14px;
   padding: 10px 14px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   box-shadow: 0 8px 24px rgba(21, 101, 192, .22);
   max-width: 200px;
   z-index: 9000;
@@ -1389,7 +1389,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   border-radius: 20px;
   padding: 8px 18px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -1441,7 +1441,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   background: #F5F5F5;
   padding: 8px 4px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -1634,7 +1634,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 2.5px solid #E0E0E0;
   border-radius: var(--radius-sm);
   padding: 12px 16px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -2962,7 +2962,7 @@ body.eval-cbt-active #fullscreen-toggle {
 
 .yt-thumb-label {
   color: #fff;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 14px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
@@ -3036,7 +3036,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #1565C0;
   border-radius: 50px;
   padding: 7px 18px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -3443,7 +3443,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 2px solid #BBDEFB;
   border-radius: 16px;
   background: var(--card);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: #1A237E;
@@ -3882,7 +3882,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #FFF;
   border-radius: 50px;
   padding: 7px 14px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 12px;
   cursor: pointer;
@@ -5296,7 +5296,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #D32F2F;
   border-radius: 50px;
   padding: 9px 22px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -5703,7 +5703,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 2.5px solid #E3F2FD;
   border-radius: var(--radius-sm);
   padding: 11px 14px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
@@ -5742,7 +5742,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: var(--muted);
   border-radius: 50px;
   padding: 10px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -5755,7 +5755,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #fff;
   border-radius: 50px;
   padding: 10px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 13px;
   cursor: pointer;
@@ -5943,7 +5943,7 @@ body.eval-cbt-active #fullscreen-toggle {
   cursor: pointer;
   background: #FFFFFF;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
@@ -5989,7 +5989,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .mt-tab-text {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   color: #546E7A;
@@ -6694,7 +6694,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: #FFFFFF;
   border: 2px solid #BBDEFB;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 800;
   padding: 10px 24px;
@@ -6816,7 +6816,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: linear-gradient(135deg, #2E7D32, #43A047);
   border: none;
   color: #fff;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   padding: 9px 18px;
@@ -7140,7 +7140,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .ev-tf-btn span {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
 }
@@ -7234,7 +7234,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border-radius: 50px;
   border: none;
   cursor: pointer;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   transition: all .18s;
@@ -7286,7 +7286,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   padding: 10px 22px;
   border-radius: 50px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
@@ -8539,7 +8539,7 @@ body.eval-cbt-active #fullscreen-toggle {
 .cfg-btn {
   padding: 8px 16px;
   border-radius: 50px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-weight: 800;
   font-size: 12px;
   cursor: pointer;
@@ -8953,7 +8953,7 @@ body.eval-cbt-active #fullscreen-toggle {
   display: inline-block;
   background: linear-gradient(135deg, #FFB300, #FF8F00);
   color: #fff;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 11px;
   font-weight: 900;
   padding: 3px 12px;
@@ -8972,7 +8972,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .tutorial-message {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: #455A64;
@@ -9022,7 +9022,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: 2px solid #E0E0E0;
   border-radius: 50px;
   padding: 8px 18px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   color: #90A4AE;
@@ -9041,7 +9041,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   border-radius: 50px;
   padding: 10px 28px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 900;
   color: #fff;
@@ -9205,7 +9205,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .pp-maskot-bubble p {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: #5D4037;
@@ -9509,7 +9509,7 @@ body.eval-cbt-active #fullscreen-toggle {
 
 .mt-btn-next-level .mt-btn-text {
   font-weight: 700;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
 }
 
@@ -9686,7 +9686,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .level-celebrate-message {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14.5px;
   font-weight: 700;
   color: #455A64;
@@ -9707,7 +9707,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   border-radius: 14px;
   padding: 10px 16px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
@@ -9753,7 +9753,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #FFF;
   padding: 12px 24px;
   border-radius: 50px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 800;
   display: flex;
@@ -9923,7 +9923,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .mt-lock-card-sub {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13.5px;
   color: #546E7A;
   font-weight: 700;
@@ -10019,7 +10019,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .tara-ajakan-text {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13.8px;
   font-weight: 700;
   color: #263238;
@@ -10078,7 +10078,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .buku-cerita-content {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: #37474F;
@@ -10201,7 +10201,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #4A148C;
   border-radius: 12px;
   padding: 10px 14px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
@@ -10573,7 +10573,7 @@ body.eval-cbt-active #fullscreen-toggle {
   padding: 9px 16px;
   border-radius: 50px;
   border: none;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
@@ -10638,7 +10638,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: #FFFFFF;
   border: 2px solid #BBDEFB;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   padding: 8px 16px;
@@ -10658,7 +10658,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: linear-gradient(135deg, #FFF8E1, #FFE082);
   color: #E65100;
   border: 1.5px solid #FFD54F;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 900;
   padding: 7px 14px;
@@ -10816,7 +10816,7 @@ body.eval-cbt-active #fullscreen-toggle {
   border: none;
   border-radius: 50px;
   padding: 7px 16px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 900;
   cursor: pointer;
@@ -10848,7 +10848,7 @@ body.eval-cbt-active #fullscreen-toggle {
   color: #1565C0;
   border-radius: 50px;
   padding: 12px 20px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
@@ -10888,7 +10888,7 @@ body.eval-cbt-active #fullscreen-toggle {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 50px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   text-decoration: none;
@@ -10925,7 +10925,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: #FFF8E1;
   border: 1.5px solid #FFD54F;
   color: #E65100;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   padding: 7px 14px;
@@ -11014,7 +11014,7 @@ body.eval-cbt-active #fullscreen-toggle {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 50px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
@@ -11276,7 +11276,7 @@ body.eval-cbt-active #fullscreen-toggle {
   background: #FFF3E0;
   color: #E65100;
   border: 1.5px solid #FFB74D;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   padding: 7px 14px;
@@ -11895,7 +11895,7 @@ button:active:not(:disabled),
   border: 1.5px solid #E3F2FD;
   background: #F4F9FF;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   cursor: pointer;
@@ -11939,7 +11939,7 @@ button:active:not(:disabled),
   border: 2px solid #FFB300;
   background: linear-gradient(135deg, #FFF8E1, #FFECB3);
   color: #E65100;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 900;
   cursor: pointer;
@@ -12000,7 +12000,7 @@ button:active:not(:disabled),
   background: #FFFFFF;
   border: 1.5px solid #FFB300;
   color: #E65100;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 11.5px;
   font-weight: 800;
   padding: 4px 12px;
@@ -12031,7 +12031,7 @@ button:active:not(:disabled),
   background: #FFFFFF;
   border: 1.5px solid #FFD54F;
   color: #4E342E;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 11.5px;
   font-weight: 800;
   padding: 4px 11px;
@@ -12303,7 +12303,7 @@ button:active:not(:disabled),
   background: #E3F2FD;
   border: 1.5px solid #64B5F6;
   color: #1565C0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 11.5px;
   font-weight: 800;
   padding: 4px 12px;
@@ -12389,7 +12389,7 @@ button:active:not(:disabled),
   background: #F4F9F9;
   border: 1.5px solid #B2DFDB;
   color: #00695C;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   padding: 9px 12px;
@@ -12488,7 +12488,7 @@ button:active:not(:disabled),
   border: 1.5px solid #FFCCBC;
   background: #FFF3E0;
   color: #BF360C;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -12666,7 +12666,7 @@ button:active:not(:disabled),
   border: 1.5px solid #C7D2FE;
   background: #FFFFFF;
   color: #1E293B;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
@@ -12757,7 +12757,7 @@ button:active:not(:disabled),
   border: none;
   outline: none;
   background: transparent;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: var(--text);
@@ -12773,7 +12773,7 @@ button:active:not(:disabled),
   background: #EFF6FF;
   border: 1.5px solid #BBDEFB;
   color: var(--primary);
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   padding: 6px 12px;
@@ -13487,7 +13487,7 @@ button:active:not(:disabled),
   padding: 9px 12px;
   border-radius: 12px;
   border: 1.5px solid #BBDEFB;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Mulish', sans-serif;
   font-size: 13px;
   font-weight: 800;
   color: #1A237E;
