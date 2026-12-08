@@ -1149,7 +1149,7 @@ function initMap() {
             .attr('x', pt[0])
             .attr('y', pt[1])
             .attr('text-anchor', 'middle')
-            .attr('font-family', 'Nunito, sans-serif')
+            .attr('font-family', 'Mulish, sans-serif')
             .attr('font-weight', '900')
             .attr('font-size', lbl.size)
             .attr('letter-spacing', '1.2px')
@@ -1282,7 +1282,7 @@ function initMap() {
     .catch(err => {
       console.warn('GeoJSON load error:', err);
       document.getElementById('map-loading').innerHTML =
-        `<div style="text-align:center;padding:20px;font-family:'Nunito',sans-serif;color:#1565C0;">
+        `<div style="text-align:center;padding:20px;font-family:'Mulish',sans-serif;color:#1565C0;">
           <div style="margin-bottom:10px;"><img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-card"></div>
           <div style="font-weight:800;font-size:16px;">Peta memerlukan koneksi internet</div>
           <div style="font-size:13px;margin-top:6px;color:#546E7A;">Data peta di-load dari GitHub.<br>Pastikan perangkat terhubung ke internet,<br>lalu refresh halaman.</div>
@@ -1360,19 +1360,19 @@ function addCompassRose(W, H) {
   // Label arah mata angin: U (atas), S (bawah), B (kiri), T (kanan)
   g.append('text').attr('x', 0).attr('y', -28)
     .attr('text-anchor', 'middle').attr('dominant-baseline', 'auto')
-    .attr('font-family', 'Nunito,sans-serif').attr('font-weight', '900')
+    .attr('font-family', 'Mulish,sans-serif').attr('font-weight', '900')
     .attr('font-size', 10).attr('fill', '#E53935').attr('pointer-events', 'none').text('U');
   g.append('text').attr('x', 0).attr('y', 37)
     .attr('text-anchor', 'middle').attr('dominant-baseline', 'auto')
-    .attr('font-family', 'Nunito,sans-serif').attr('font-weight', '900')
+    .attr('font-family', 'Mulish,sans-serif').attr('font-weight', '900')
     .attr('font-size', 10).attr('fill', '#1565C0').attr('pointer-events', 'none').text('S');
   g.append('text').attr('x', -33).attr('y', 4)
     .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-    .attr('font-family', 'Nunito,sans-serif').attr('font-weight', '900')
+    .attr('font-family', 'Mulish,sans-serif').attr('font-weight', '900')
     .attr('font-size', 10).attr('fill', '#1565C0').attr('pointer-events', 'none').text('B');
   g.append('text').attr('x', 33).attr('y', 4)
     .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-    .attr('font-family', 'Nunito,sans-serif').attr('font-weight', '900')
+    .attr('font-family', 'Mulish,sans-serif').attr('font-weight', '900')
     .attr('font-size', 10).attr('fill', '#1565C0').attr('pointer-events', 'none').text('T');
 }
 
@@ -1417,7 +1417,7 @@ function addSeaLabels(W, H) {
       .attr('x', x).attr('y', y)
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'middle')
-      .attr('font-family', 'Nunito, sans-serif')
+      .attr('font-family', 'Mulish, sans-serif')
       .attr('font-weight', '600')
       .attr('font-size', 6)
       .attr('stroke', 'rgba(255,255,255,0.85)')
@@ -1431,7 +1431,7 @@ function addSeaLabels(W, H) {
       .attr('x', x).attr('y', y)
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'middle')
-      .attr('font-family', 'Nunito, sans-serif')
+      .attr('font-family', 'Mulish, sans-serif')
       .attr('font-weight', '600')
       .attr('font-size', 6)
       .attr('fill', '#0277BD')
@@ -1469,7 +1469,7 @@ function addScaleBar(W, H) {
     .attr('x', 91)
     .attr('y', 11)
     .attr('text-anchor', 'middle')
-    .attr('font-family', 'Nunito,sans-serif')
+    .attr('font-family', 'Mulish,sans-serif')
     .attr('font-weight', '900')
     .attr('font-size', 8.5)
     .attr('fill', '#1565C0')
@@ -1492,7 +1492,7 @@ function addScaleBar(W, H) {
     .attr('x', 85)
     .attr('y', 30)
     .attr('text-anchor', 'middle')
-    .attr('font-family', 'Nunito,sans-serif')
+    .attr('font-family', 'Mulish,sans-serif')
     .attr('font-weight', '800')
     .attr('font-size', 8)
     .attr('fill', '#37474F')
@@ -1974,7 +1974,7 @@ function buildThematicLayersSVG(W, H) {
     gB.append('text')
       .attr('x', 0).attr('y', isMobTz ? 8 : 9)
       .attr('text-anchor', 'middle')
-      .attr('font-family', 'Nunito, sans-serif')
+      .attr('font-family', 'Mulish, sans-serif')
       .attr('font-weight', '800')
       .attr('font-size', isMobTz ? 5.5 : 6.5)
       .attr('fill', 'rgba(255,255,255,0.92)')
@@ -2036,7 +2036,7 @@ function buildThematicLayersSVG(W, H) {
       gEqLbl.append('text')
         .attr('x', 0).attr('y', 2)
         .attr('text-anchor', 'middle')
-        .attr('font-family', 'Nunito, sans-serif')
+        .attr('font-family', 'Mulish, sans-serif')
         .attr('font-weight', '900')
         .attr('font-size', 8)
         .attr('fill', '#FFFFFF')
@@ -2080,7 +2080,7 @@ function buildThematicLayersSVG(W, H) {
     gPin.append('text')
       .attr('x', 0).attr('y', isTopLbl ? -18.5 : 23.5)
       .attr('text-anchor', 'middle')
-      .attr('font-family', 'Nunito, sans-serif')
+      .attr('font-family', 'Mulish, sans-serif')
       .attr('font-weight', '800')
       .attr('font-size', 7)
       .attr('fill', '#FFFFFF')
@@ -2164,7 +2164,7 @@ function buildThematicLayersSVG(W, H) {
     gV.append('text')
       .attr('x', 0).attr('y', 22.8)
       .attr('text-anchor', 'middle')
-      .attr('font-family', 'Nunito, sans-serif')
+      .attr('font-family', 'Mulish, sans-serif')
       .attr('font-weight', '800')
       .attr('font-size', 6.5)
       .attr('fill', '#FFFFFF')
@@ -5044,7 +5044,7 @@ function renderSoal(soal, idx) {
       const active = jawArr[ri] === ki;
       return `<td style="padding:10px;text-align:center;">
                   <button type="button" onclick="pilihPGKKategori(${idx},${ri},${ki})"
-                    style="padding:7px 14px;border-radius:10px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;transition:all .18s;border:2px solid ${active ? '#FF9100' : '#CFD8DC'};background:${active ? '#FFF8E1' : '#FFFFFF'};color:${active ? '#E65100' : '#546E7A'};">
+                    style="padding:7px 14px;border-radius:10px;cursor:pointer;font-family:'Mulish',sans-serif;font-weight:800;font-size:12px;transition:all .18s;border:2px solid ${active ? '#FF9100' : '#CFD8DC'};background:${active ? '#FFF8E1' : '#FFFFFF'};color:${active ? '#E65100' : '#546E7A'};">
                     ${active ? '✓ ' + k : k}
                   </button>
                 </td>`;
@@ -5648,49 +5648,49 @@ const TUTORIAL_STEPS = [
   {
     img: 'terbang menghadap ke kiri.webp',
     title: 'Halo, Petualang! <img src="iconapp/iconsapa.png" alt="Sapa" class="icon-sapa-inline">',
-    msg: 'Selamat datang di GeoMapTara! Aku Tara, burung Cenderawasih yang akan menemanimu menjelajahi Indonesia. Yuk, aku tunjukkan cara menggunakan aplikasi ini!',
+    msg: 'Selamat datang di GeoMapTara. Aku Tara, burung cenderawasih yang akan menemanimu menjelajahi Indonesia. Ayo, aku tunjukkan cara menggunakan aplikasi ini.',
     target: null
   },
   {
     img: 'bawa buku.webp',
-    title: 'Menu Belajar (7-Pos) <img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline">',
-    msg: 'Di menu Belajar, kamu akan menaklukkan 7-Pos materi secara bertahap tentang komponen peta, letak geografis, dan kekayaan Indonesia. Setiap sub materi ada mini game & kuis seru lho!',
+    title: 'Menu Belajar (7 Pos) <img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline">',
+    msg: 'Di menu Belajar, kamu akan menyelesaikan 7 Pos materi secara bertahap tentang komponen peta, letak geografis, dan kekayaan Indonesia. Setiap submateri dilengkapi <i>mini game</i> dan kuis.',
     target: '.card-belajar'
   },
   {
     img: 'mengarahkan v2.webp',
     title: 'Jelajah Peta <img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-inline">',
-    msg: 'Di Jelajah Peta, kamu bisa klik pulau-pulau, ubah 4 mode peta tematik, dan ukur jarak antarpulau! Aku akan muncul dan ceritakan fakta menarik tentang setiap pulau.',
+    msg: 'Di Jelajah Peta, kamu dapat mengklik pulau-pulau, mengubah empat mode peta tematik, dan mengukur jarak antarpulau. Aku akan muncul dan menceritakan fakta menarik tentang setiap pulau.',
     target: '.card-peta'
   },
   {
     img: 'mengarahkan.webp',
     title: 'Evaluasi HOTS',
-    msg: 'Setelah belajar, uji pemahamanmu di menu Evaluasi! Jawab soal-soal HOTS dan raih nilai terbaik. Kamu pasti bisa!',
+    msg: 'Setelah belajar, uji pemahamanmu di menu Evaluasi. Jawab soal-soal HOTS dan raih nilai terbaik. Kamu pasti bisa!',
     target: '.card-kuis'
   },
   {
     img: 'pose jempol bagus.webp',
-    title: 'Mini Game Nusantara <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline">',
-    msg: 'Ingin bermain sambil mengasah pengetahuan? Coba Mini Game Tebas Buah Nusantara di sini untuk tantangan seru!',
+    title: '<i>Mini Game</i> Nusantara <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline">',
+    msg: 'Ingin bermain sambil mengasah pengetahuan? Coba <i>Mini Game</i> Tebas Buah Nusantara di sini sebagai tantangan belajar.',
     target: '.card-side-game'
   },
   {
     img: 'yeay benar.webp',
     title: 'Jurnal Pencapaian <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">',
-    msg: 'Pantau pangkat petualangmu, koleksi stempel paspor 7 pulau, dan cetak Sertifikat Kelulusan di menu Pencapaian!',
+    msg: 'Pantau pangkat petualangmu, koleksi stempel paspor tujuh pulau, dan unduh sertifikat kelulusan di menu Pencapaian.',
     target: '.menu-top-btn[onclick*="pencapaian"]'
   },
   {
     img: 'bawa buku.webp',
     title: 'Gabung Kelas (Opsional) <img src="iconapp/iconbukutiga.png" alt="Kelas" class="icon-bukutiga-inline">',
-    msg: 'Jika gurumu memberikan Kode Kelas, klik di sini agar progres dan nilaimu terhubung ke Dasbor Guru. Jika belajar mandiri, kamu bisa langsung melewatinya!',
+    msg: 'Jika gurumu memberikan kode kelas, klik di sini agar progres dan nilaimu terhubung ke Dasbor Guru. Jika belajar mandiri, kamu dapat langsung melewatinya.',
     target: '#menu-kelas-btn'
   },
   {
     img: 'yeay benar.webp',
     title: 'Siap Menjelajah!',
-    msg: 'Kamu sudah siap memulai petualangan! Kalau butuh bantuan lagi, klik tombol <img src="iconapp/icontandatanya.png" alt="Bantuan" class="icon-tanya-inline"> Bantuan di menu utama ya. Selamat belajar, Petualang!',
+    msg: 'Kamu sudah siap memulai petualangan. Jika membutuhkan bantuan lagi, klik tombol <img src="iconapp/icontandatanya.png" alt="Bantuan" class="icon-tanya-inline"> Bantuan di menu utama. Selamat belajar, Petualang!',
     target: '.help-btn'
   }
 ];
@@ -5931,7 +5931,7 @@ function _renderTutorialStep() {
   // Update button text
   const btnNext = document.getElementById('tutorial-btn-next');
   if (_tutorialStep === total - 1) {
-    btnNext.textContent = 'Mulai! \u{1F680}';
+    btnNext.textContent = 'Mulai Belajar!';
   } else {
     btnNext.textContent = 'Lanjut \u2192';
   }
