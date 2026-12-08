@@ -663,9 +663,9 @@ function mtRevealVisible() {
 ============================================================ */
 const UNSUR = {
   judul: { title:'Judul Peta', desc:'Dalam setiap peta perlu ada judul untuk menginformasikan jenis dan wilayah peta. Biasanya ditulis di bagian atas dengan huruf besar agar mudah dibaca oleh siapa pun yang mengamati peta.'},
-  legenda: { title: '<img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline"> Legenda / Keterangan', desc: 'Legenda menjelaskan keterangan simbol-simbol pada suatu peta. Dengan legenda, kita bisa memahami arti setiap warna, garis, atau simbol yang ada di dalam peta.' },
+  legenda: { title: '<img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline"> Legenda/Keterangan', desc: 'Legenda menjelaskan keterangan simbol-simbol pada suatu peta. Dengan legenda, kita bisa memahami arti setiap warna, garis, atau simbol yang ada di dalam peta.' },
   skala: { title: '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Skala Peta', desc: 'Skala adalah perbandingan ukuran besarnya gambar di peta dengan keadaan yang sebenarnya di lapangan. Contoh: skala 1:425.000 artinya setiap 1 cm di peta mewakili 425.000 cm atau 4,25 km sebenarnya.' },
-  kompas: { title: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> Arah Mata Angin', desc: 'Arah mata angin berfungsi sebagai alat bantu untuk menentukan orientasi arah dari peta (Utara, Selatan, Barat, dan Timur). Biasanya huruf U menunjuk ke arah atas.' },
+  kompas: { title: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> Arah Mata Angin', desc: 'Arah mata angin berfungsi sebagai alat bantu untuk menentukan orientasi arah dari peta (utara, selatan, barat, dan timur). Biasanya huruf U menunjuk ke arah atas.' },
   garis: { title: '<img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline"> Simbol & Garis Koordinat', desc: 'Simbol adalah tanda pada peta untuk mewakili kondisi sesungguhnya (contoh: simbol gunung, sungai, kota provinsi, kabupaten). Sedangkan garis lintang dan garis bujur membantu menentukan koordinat lokasi.' },
   tatawarna: { title:'Tata Warna', desc:'Tata warna adalah penjelasan simbol warna sebagai penggambaran keadaan tempat di sebuah peta. Warna biru untuk wilayah perairan, hijau untuk dataran rendah, dan kuning sampai coklat untuk dataran tinggi.'},
   sisipan: { title:'Peta Sisipan', desc:'Peta sisipan adalah peta yang lebih detail atau menunjukkan posisi wilayah pada peta utama yang lebih luas. Misalnya peta Pulau Jawa yang disisipkan di pojok Peta Provinsi Jawa Tengah.'}
@@ -684,8 +684,8 @@ function trackUnsurVisited(key) {
   if (trackerEl) {
     const count = _visitedUnsurSet.size;
     trackerEl.textContent = count >= 7
-      ?'7 / 7 Komponen Diamati (Lengkap!)'
-      : `${count} / 7 Komponen Diamati`;
+      ?'7/7 Komponen Diamati (Lengkap!)'
+      : `${count}/7 Komponen Diamati`;
     if (!wasVisited) {
       trackerEl.classList.remove('skala-pulse');
       void trackerEl.offsetWidth;
@@ -708,8 +708,8 @@ function _restoreVisitedUnsur() {
     if (trackerEl) {
       const count = _visitedUnsurSet.size;
       trackerEl.textContent = count >= 7
-        ?'7 / 7 Komponen Diamati (Lengkap!)'
-        : `${count} / 7 Komponen Diamati`;
+        ?'7/7 Komponen Diamati (Lengkap!)'
+        : `${count}/7 Komponen Diamati`;
     }
   } catch { }
 }
@@ -760,7 +760,7 @@ function updateSkalaSim(cmVal) {
   const realCmStr = realCm.toLocaleString('id-ID');
   const out = document.getElementById('skala-sim-output');
   if (out) {
-    out.innerHTML = `Jarak di Peta: <b>${cm} cm</b> ➔ Jarak Sebenarnya: <b>${realCmStr} cm</b> = <b>${realKm} km</b> di dunia nyata!`;
+    out.innerHTML = `Jarak di peta: <b>${cm} cm</b> ➔ Jarak sebenarnya: <b>${realCmStr} cm</b> = <b>${realKm} km</b> di dunia nyata.`;
     out.classList.remove('skala-pulse');
     void out.offsetWidth;
     out.classList.add('skala-pulse');
@@ -1532,7 +1532,7 @@ const PULAU_BATAS = {
     { arah: 'T', label: 'Selat Bali (memisahkan dari Pulau Bali)', warna: '#1565C0' },
   ],
   Kalimantan: [
-    { arah: 'U', label: 'Laut Cina Selatan & Malaysia / Brunei', warna: '#1565C0' },
+    { arah: 'U', label: 'Laut China Selatan dan Malaysia/Brunei', warna: '#1565C0' },
     { arah: 'S', label: 'Laut Jawa', warna: '#1565C0' },
     { arah: 'B', label: 'Laut Natuna & Selat Karimata', warna: '#1565C0' },
     { arah: 'T', label: 'Selat Makassar (memisahkan dari Sulawesi)', warna: '#1565C0' },
@@ -1595,7 +1595,7 @@ function showStempelToast(cat) {
   };
 
   if (iconEl) iconEl.innerHTML = icons[cat] || '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-card">';
-  if (nameEl) nameEl.textContent = `Pulau ${getPulauDisplayName(cat)} berhasil dicap di Paspor Jurnalmu!`;
+  if (nameEl) nameEl.textContent = `Pulau ${getPulauDisplayName(cat)} berhasil dicap di paspor jurnalmu.`;
 
   toast.style.display = 'flex';
   if (toastTimer) clearTimeout(toastTimer);
@@ -1749,8 +1749,8 @@ const ASTRO_PINS_DATA = {
     labelPos: 'top',
     icon:'', label:'6° LU (P. Rondo)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING UTARA (6° LU)',
-    title: 'Pulau Rondo / Sabang (Aceh) – 6°04\' Lintang Utara',
-    desc: 'Titik paling utara wilayah Indonesia berada pada koordinat <b>6°04\' Lintang Utara (LU)</b> di Pulau Rondo (wilayah Sabang, Provinsi Aceh). Wilayah ini berbatasan langsung dengan Laut Andaman dan pintu masuk Selat Malaka.'
+    title: 'Pulau Rondo/Sabang (Aceh) – 6°04\' Lintang Utara',
+    desc: 'Titik paling utara wilayah Indonesia berada pada koordinat <b>6°04\' lintang utara (LU)</b> di Pulau Rondo (wilayah Sabang, Provinsi Aceh). Wilayah ini berbatasan langsung dengan Laut Andaman dan pintu masuk Selat Malaka.'
   },
   selatan: {
     id: 'selatan',
@@ -1758,7 +1758,7 @@ const ASTRO_PINS_DATA = {
     icon:'', label:'11° LS (P. Rote)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING SELATAN (11° LS)',
     title: 'Pulau Rote (Pulau Ndana, NTT) – 11° Lintang Selatan',
-    desc: 'Titik paling selatan Indonesia terletak pada koordinat <b>11° Lintang Selatan (LS)</b> di Pulau Ndana, gugus Pulau Rote, Provinsi Nusa Tenggara Timur. Di sebelah selatannya terbentang Samudra Hindia dan Benua Australia.'
+    desc: 'Titik paling selatan Indonesia terletak pada koordinat <b>11° lintang selatan (LS)</b> di Pulau Ndana, gugus Pulau Rote, Provinsi Nusa Tenggara Timur. Di sebelah selatannya terbentang Samudra Hindia dan Benua Australia.'
   },
   barat: {
     id: 'barat',
@@ -1865,9 +1865,9 @@ const VOLCANO_POTENSI_DATA = [
     icon:'',
     shortName: 'Puncak Jaya',
     tag:'PUNCAK TERTINGGI DI INDONESIA • 4.884 M',
-    title: 'Puncak Jaya / Pegunungan Jayawijaya (Papua Tengah)',
+    title: 'Puncak Jaya/Pegunungan Jayawijaya (Papua Tengah)',
     desc: 'Bukan gunung berapi, melainkan pegunungan lipatan tertinggi di Indonesia (4.884 mdpl). Karena puncaknya sangat tinggi, suhu udaranya sangat dingin hingga terdapat salju atau gletser abadi meski berada di negara tropis.',
-    meta: '<img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-inline"> Tata Warna Peta: Digambarkan dengan warna cokelat sangat tua / putih di tengah Pulau Papua.'
+    meta: '<img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-inline"> Tata Warna Peta: Digambarkan dengan warna cokelat sangat tua/putih di tengah Pulau Papua.'
   },
   {
     id: 'natuna',
@@ -2627,7 +2627,7 @@ function updateRulerCalcPanel(nameA, nameB, realKm, zoomK = 1) {
   if (formEl) {
     formEl.innerHTML = `<img src="iconapp/iconlampu.png" alt="Tips" class="icon-lampu-inline"> <b>Cara Menghitung Rumus Skala Peta (Zoom ${zoomStr}):</b><br>
     Sesuai kotak skala di pojok kanan bawah peta (<b>1 : ${scaleDenom}</b>), setiap <b>1 cm</b> mewakili <b>${kmPerCm.toLocaleString('id-ID')} km</b>.<br>
-    ➔ <b>Jarak Sebenarnya</b> = ${mapCmStr} cm × ${kmPerCm.toLocaleString('id-ID')} km ≈ <b>${realKmFormatted} km</b>!`;
+    ➔ <b>Jarak sebenarnya</b> = ${mapCmStr} cm × ${kmPerCm.toLocaleString('id-ID')} km ≈ <b>${realKmFormatted} km</b>.`;
   }
   if (travelEl) {
     const flightHours = (realKm / 800).toFixed(1).replace('.', ',');
@@ -2665,7 +2665,7 @@ function drawRulerPin(x, y, letter, label, color, invScale = 1) {
 const SOAL_BANK = [
   { q: 'Apa yang dimaksud dengan legenda dalam peta?', opts: ['Nama peta di bagian atas', 'Kumpulan simbol beserta penjelasannya', 'Perbandingan jarak di peta dengan aslinya', 'Tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
   { q: 'Indonesia terletak di antara dua samudra, yaitu...', opts: ['Atlantik & Pasifik', 'Hindia & Atlantik', 'Hindia & Pasifik', 'Arktik & Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
-  { q: 'Tanda arah mata angin / kompas dalam peta berfungsi untuk...', opts: ['Menunjukkan nama peta', 'Menjelaskan simbol warna', 'Menunjukkan orientasi/arah peta', 'Menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama Utara agar pembaca tahu orientasi peta.' },
+  { q: 'Tanda arah mata angin/kompas dalam peta berfungsi untuk...', opts: ['Menunjukkan nama peta', 'Menjelaskan simbol warna', 'Menunjukkan orientasi/arah peta', 'Menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama utara agar pembaca tahu orientasi peta.' },
   { q: 'Indonesia memiliki lebih dari berapa pulau?', opts: ['5.000 pulau', '10.000 pulau', '17.000 pulau', '20.000 pulau'], ans: 2, exp: 'Indonesia memiliki lebih dari 17.000 pulau, negara kepulauan terbesar di dunia.' },
   { q: 'Skala 1:1.000.000 artinya...', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1 : 1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
   { q: 'Pulau terbesar di Indonesia adalah...', opts: ['Jawa', 'Sumatra', 'Kalimantan', 'Papua'], ans: 3, exp: 'Papua adalah pulau terbesar di Indonesia (±786.000 km²), terbesar ke-2 di dunia.' },
@@ -3211,11 +3211,11 @@ const SOAL = {
     { q: 'Apa yang dimaksud dengan peta?', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
     { q: 'Fungsi legenda pada peta adalah....', o: ['menunjukkan arah utara', 'menjelaskan arti simbol-simbol di peta', 'menentukan jarak antarkota', 'menunjukkan nama pembuat peta'], j: 1, pembahasan: 'Legenda berfungsi sebagai kotak keterangan yang menjelaskan arti simbol dan warna pada peta agar mudah dibaca.' },
     { q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1 : 500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
-    { q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin / kompas', 'judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah utara, selatan, barat, dan timur agar pembaca tahu posisi wilayah di peta.' },
+    { q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin/kompas', 'judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah utara, selatan, barat, dan timur agar pembaca tahu posisi wilayah di peta.' },
     { q: 'Warna biru pada tata warna peta menggambarkan....', o: ['dataran tinggi', 'dataran rendah', 'wilayah perairan', 'hutan lebat'], j: 2, pembahasan: 'Dalam tata warna peta, warna biru digunakan untuk menggambarkan wilayah perairan seperti laut, danau, dan sungai.' },
     { q: 'Peta sisipan adalah....', o: ['peta yang sengaja disobek', 'peta detail yang disisipkan pada peta utama', 'peta kuno yang disimpan di museum', 'peta yang dibuat murid sekolah'], j: 1, pembahasan: 'Peta sisipan (<i>inset</i>) adalah peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
     { q: 'Informasi apa yang bisa kita dapatkan dari peta?', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
-    { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat / lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di bumi.' },
+    { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat/lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di bumi.' },
     { q: 'Warna hijau pada tata warna peta biasanya menggambarkan....', o: ['wilayah perairan', 'dataran tinggi', 'dataran rendah', 'gurun pasir'], j: 2, pembahasan: 'Warna hijau pada peta menggambarkan wilayah dataran rendah (ketinggian 0–200 meter di atas permukaan laut).' },
     { q: 'Bagian peta yang berisi nama atau topik peta disebut....', o: ['legenda', 'skala', 'judul peta', 'peta sisipan'], j: 2, pembahasan: 'Judul peta memuat nama wilayah dan topik peta agar pembaca langsung mengetahui isi peta tersebut.' }
   ],
@@ -4475,7 +4475,7 @@ function doResetProgress() {
   _visitedUnsurSet.clear();
   document.querySelectorAll('.unsur-btn.visited-unsur').forEach(b => b.classList.remove('visited-unsur'));
   const trackerEl = document.getElementById('komponen-tracker-text');
-  if (trackerEl) trackerEl.textContent = '0 / 7 Komponen Diamati';
+  if (trackerEl) trackerEl.textContent = '0/7 Komponen Diamati';
   // Reset sesi evaluasi CBT yang sedang berjalan
   clearInterval(evState.interval);
   evState.aktif = false;
@@ -4951,7 +4951,7 @@ function tampilSoal(idx) {
     pg: 'Pilihan Ganda',
     pgk_centang: 'Pilihan Ganda Kompleks (Kotak Centang)',
     pgk_kategori: 'Pilihan Ganda Kompleks (Kategori)',
-    tf: 'Benar / Salah',
+    tf: 'Benar/Salah',
     jodoh: 'Menjodohkan'
   };
   const labelTipe = tipeLbl[soal.tipe] || soal.tipe;
@@ -5131,7 +5131,7 @@ function renderJodoh(soal, idx) {
   }
 
   // Hitung progress jodoh
-  const prog = js.matched.length + ' / ' + n + ' pasangan cocok';
+  const prog = js.matched.length + '/' + n + ' pasangan cocok';
   if (js.matched.length === n) {
     evState.jawaban[idx] = js.matched;
   }
@@ -5491,7 +5491,7 @@ function devUnlockAllLevels() {
   if (typeof initLevelSystem === 'function') initLevelSystem();
   if (typeof renderAllKuisLaunchpads === 'function') renderAllKuisLaunchpads();
   if (typeof refreshAllPosGateButtons === 'function') refreshAllPosGateButtons();
-  _showDevFeedback('Semua Pos Materi (Pos 1–7) pada Submateri A, B, dan C sekarang terbuka dan tuntas!');
+  _showDevFeedback('Semua pos materi (Pos 1–7) pada Submateri A, B, dan C sekarang terbuka dan tuntas.');
 }
 
 function devCompleteAllStamps() {
@@ -5583,7 +5583,7 @@ function devQuickReset() {
   _visitedUnsurSet.clear();
   document.querySelectorAll('.unsur-btn.visited-unsur').forEach(b => b.classList.remove('visited-unsur'));
   const trackerEl = document.getElementById('komponen-tracker-text');
-  if (trackerEl) trackerEl.textContent = '0 / 7 Komponen Diamati';
+  if (trackerEl) trackerEl.textContent = '0/7 Komponen Diamati';
   clearInterval(evState.interval);
   evState.aktif = false;
   refreshPencapaian();
@@ -5654,7 +5654,7 @@ const TUTORIAL_STEPS = [
   {
     img: 'bawa buku.webp',
     title: 'Menu Belajar (7 Pos) <img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline">',
-    msg: 'Di menu Belajar, kamu akan menyelesaikan 7 Pos materi secara bertahap tentang komponen peta, letak geografis, dan kekayaan Indonesia. Setiap submateri dilengkapi <i>mini game</i> dan kuis.',
+    msg: 'Di menu Belajar, kamu akan menyelesaikan tujuh pos materi secara bertahap tentang komponen peta, letak geografis, dan kekayaan Indonesia. Setiap submateri dilengkapi <i>mini game</i> dan kuis.',
     target: '.card-belajar'
   },
   {
@@ -5899,7 +5899,7 @@ function _renderTutorialStep() {
 
   // Update badge
   document.getElementById('tutorial-step-badge').textContent =
-    'Langkah ' + (_tutorialStep + 1) + ' / ' + total;
+    'Langkah ' + (_tutorialStep + 1) + '/' + total;
 
   // Update mascot image
   const img = document.getElementById('tutorial-mascot-img');
@@ -6165,7 +6165,7 @@ const LEVEL_A_DATA = {
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
     title: 'Juara Teka-Teki Silang! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Wah, jempolan! Seluruh kata kunci komponen peta berhasil kamu pecahkan. Pos Kuis Akhir sekarang resmi terbuka.',
+    msg: 'Wah, jempolan! Seluruh kata kunci komponen peta berhasil kamu pecahkan. Pos kuis akhir sekarang resmi terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-kuis',
     nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
@@ -6232,7 +6232,7 @@ const LEVEL_B_DATA = {
   7: {
     badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI B TUNTAS!',
     title: 'Navigator Nusantara! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
-    msg: 'Hebat! Seluruh tantangan Submateri B tentang Letak Geografis Indonesia berhasil kamu selesaikan.',
+    msg: 'Hebat! Seluruh tantangan Submateri B tentang letak geografis Indonesia berhasil kamu selesaikan.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-ringkasan',
     nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
