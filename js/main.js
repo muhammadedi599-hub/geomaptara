@@ -770,10 +770,10 @@ function updateSkalaSim(cmVal) {
 
 /* ── Detail Posisi Geografis Sub B ── */
 const GEO_DETAIL_DATA = {
-  benua: '<b>Dua Benua (Asia & Australia):</b> Indonesia terletak di antara Benua Asia (di sebelah Utara) dan Benua Australia (di sebelah Selatan). Hal ini membuat Indonesia menjadi jembatan penghubung dua benua besar!',
-  samudra: '<b>Dua Samudra (Hindia & Pasifik):</b> Indonesia berada di antara Samudra Hindia (di sebelah Barat dan Selatan) serta Samudra Pasifik (di sebelah Timur dan Utara).',
-  khatulistiwa: '<img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline"> <b>Garis Khatulistiwa (Lintang 0°):</b> Garis khayal yang membagi Bumi menjadi belahan Utara dan Selatan. Karena dilalui garis khatulistiwa, Indonesia beriklim tropis dan mendapat sinar matahari sepanjang tahun!',
-  astronomis: '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> <b>Letak Astronomis (6°LU–11°LS dan 95°BT–141°BT):</b> Posisi Indonesia berdasarkan garis lintang dan garis bujur yang membuat Indonesia terbagi menjadi 3 zona waktu (WIB, WITA, dan WIT).'
+  benua: '<b>Dua Benua (Asia dan Australia):</b> Indonesia terletak di antara Benua Asia (di sebelah utara) dan Benua Australia (di sebelah selatan). Hal ini membuat Indonesia menjadi jembatan penghubung dua benua besar.',
+  samudra: '<b>Dua Samudra (Hindia dan Pasifik):</b> Indonesia berada di antara Samudra Hindia (di sebelah barat dan selatan) serta Samudra Pasifik (di sebelah timur dan utara).',
+  khatulistiwa: '<img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline"> <b>Garis Khatulistiwa (Lintang 0°):</b> Garis khayal yang membagi bumi menjadi belahan utara dan selatan. Karena dilalui garis khatulistiwa, Indonesia beriklim tropis dan mendapat sinar matahari sepanjang tahun.',
+  astronomis: '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> <b>Letak Astronomis (6°LU–11°LS dan 95°BT–141°BT):</b> Posisi Indonesia berdasarkan garis lintang dan garis bujur yang membuat Indonesia terbagi menjadi tiga zona waktu (WIB, WITA, dan WIT).'
 };
 function showGeoDetail(key) {
   playClick();
@@ -928,7 +928,7 @@ const PULAU_INFO = {
     tagline: 'Pulau Terbesar Ketiga di Indonesia',
     letak: 'Di sebelah barat berbatasan dengan Samudra Hindia, di sebelah timur dengan Selat Malaka, di utara dengan Laut Andaman, dan di selatan dengan Selat Sunda.',
     geografi: 'Membentang ±1.790 km dari barat laut ke tenggara. Di tengahnya terdapat Pegunungan Bukit Barisan yang panjang.',
-    fakta: ['Barat: Samudra Hindia', 'Timur: Selat Malaka', 'Utara: Laut Andaman', 'Selatan: Selat Sunda', 'Gunung Kerinci (3.805 m), tertinggi di Sumatra', 'Danau Toba (danau vulkanik terbesar di dunia)', '<img src="iconapp/iconmacan.png" alt="Harimau" class="icon-fauna-inline"> Harimau Sumatra (terancam punah)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±473.481 km²'],
+    fakta: ['Barat: Samudra Hindia', 'Timur: Selat Malaka', 'Utara: Laut Andaman', 'Selatan: Selat Sunda', 'Gunung Kerinci (3.805 m), tertinggi di Sumatra', 'Danau Toba (danau vulkanik terbesar di dunia)', '<img src="iconapp/iconmacan.png" alt="Harimau" class="icon-fauna-inline"> harimau sumatra (terancam punah)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±473.481 km²'],
     provinsi: '10 provinsi: Aceh, Sumut, Sumbar, Riau, Kepri, Jambi, Sumsel, Babel, Bengkulu, Lampung'
   },
   'Jawa': {
@@ -936,39 +936,39 @@ const PULAU_INFO = {
     tagline: 'Pulau Terpadat di Indonesia',
     letak: 'Di sebelah utara berbatasan dengan Laut Jawa, di sebelah selatan dengan Samudra Hindia, di barat dengan Selat Sunda, dan di timur dengan Selat Bali.',
     geografi: 'Pulau paling subur di Indonesia karena banyak gunung berapi aktif yang menyuburkan tanah. Dihuni sekitar 150 juta jiwa.',
-    fakta: ['Utara: Laut Jawa', 'Selatan: Samudra Hindia', 'Barat: Selat Sunda', 'Timur: Selat Bali', 'Jakarta: Ibu Kota Indonesia', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> 29 gunung berapi aktif', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Gunung Semeru (3.676 m)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±138.793 km²'],
+    fakta: ['Utara: Laut Jawa', 'Selatan: Samudra Hindia', 'Barat: Selat Sunda', 'Timur: Selat Bali', 'Jakarta: ibu kota Indonesia', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> 29 gunung berapi aktif', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Gunung Semeru (3.676 m)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±138.793 km²'],
     provinsi: '6 provinsi: DKI Jakarta, Banten, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur'
   },
   'Kalimantan': {
     emoji: '',
     tagline: 'Pulau Terbesar Ketiga di Dunia',
-    letak: 'Di sebelah utara berbatasan dengan Laut Cina Selatan, di selatan dengan Laut Jawa, di barat dengan Laut Natuna & Selat Karimata, di timur dengan Selat Makassar.',
-    geografi: 'Dibagi 3 negara: Indonesia (Kalimantan), Malaysia (Sabah & Sarawak), dan Brunei Darussalam. Bagian Indonesia adalah yang terluas.',
-    fakta: ['Utara: Laut Cina Selatan', 'Selatan: Laut Jawa', 'Barat: Laut Natuna & Selat Karimata', 'Timur: Selat Makassar', '<img src="iconapp/iconorangutan.png" alt="Orangutan" class="icon-fauna-inline"> Rumah orangutan & bekantan', '70% hutan hujan tropis', 'Sungai Kapuas (1.143 km), sungai terpanjang di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±539.460 km²'],
+    letak: 'Di sebelah utara berbatasan dengan Laut Cina Selatan, di selatan dengan Laut Jawa, di barat dengan Laut Natuna dan Selat Karimata, dan di timur dengan Selat Makassar.',
+    geografi: 'Dibagi tiga negara: Indonesia (Kalimantan), Malaysia (Sabah dan Sarawak), dan Brunei Darussalam. Bagian Indonesia adalah yang terluas.',
+    fakta: ['Utara: Laut Cina Selatan', 'Selatan: Laut Jawa', 'Barat: Laut Natuna dan Selat Karimata', 'Timur: Selat Makassar', '<img src="iconapp/iconorangutan.png" alt="Orangutan" class="icon-fauna-inline"> Rumah orangutan dan bekantan', '70% hutan hujan tropis', 'Sungai Kapuas (1.143 km), sungai terpanjang di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±539.460 km²'],
     provinsi: '5 provinsi: Kalbar, Kalteng, Kalsel, Kaltim (Ibu Kota Nusantara), Kaltara'
   },
   'Sulawesi': {
     emoji: '',
     tagline: 'Pulau Berbentuk Unik Seperti Huruf K',
-    letak: 'Di sebelah barat berbatasan dengan Selat Makassar, di utara dengan Laut Sulawesi, di timur dengan Laut Banda & Laut Maluku, di selatan dengan Laut Flores.',
-    geografi: 'Bentuknya sangat unik karena terdiri dari 4 semenanjung. Tidak ada wilayah Sulawesi yang lebih dari 90 km dari pantai!',
-    fakta: ['Barat: Selat Makassar', 'Utara: Laut Sulawesi & Laut Filipina', 'Timur: Laut Banda & Laut Maluku', 'Selatan: Laut Flores & Teluk Bone', 'Anoa (kerbau kecil endemik Sulawesi)', 'Babirusa (babi unik dengan taring melengkung)', 'Danau Matano (terdalam ke-8 di dunia)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±180.681 km²'],
+    letak: 'Di sebelah barat berbatasan dengan Selat Makassar, di utara dengan Laut Sulawesi, di timur dengan Laut Banda dan Laut Maluku, dan di selatan dengan Laut Flores.',
+    geografi: 'Bentuknya sangat unik karena terdiri atas empat semenanjung. Tidak ada wilayah Sulawesi yang berjarak lebih dari 90 km dari pantai.',
+    fakta: ['Barat: Selat Makassar', 'Utara: Laut Sulawesi dan Laut Filipina', 'Timur: Laut Banda dan Laut Maluku', 'Selatan: Laut Flores dan Teluk Bone', 'anoa (kerbau kecil endemik Sulawesi)', 'babirusa (babi unik dengan taring melengkung)', 'Danau Matano (terdalam ke-8 di dunia)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±180.681 km²'],
     provinsi: '6 provinsi: Sulut, Gorontalo, Sulteng, Sulbar, Sulsel, Sultra'
   },
   'Papua': {
     emoji: '',
     tagline: 'Pulau Terbesar di Indonesia, Ke-2 di Dunia',
-    letak: 'Di sebelah utara berbatasan dengan Samudra Pasifik, di selatan dengan Laut Arafura, di barat dengan Laut Seram & Teluk Cenderawasih, di timur berbatasan darat dengan Papua Nugini.',
-    geografi: 'Bagian barat pulau Papua adalah Indonesia, bagian timurnya adalah Papua Nugini. Di tengah terbentang Pegunungan Jayawijaya yang bersalju.',
-    fakta: ['Utara: Samudra Pasifik', 'Selatan: Laut Arafura', 'Barat: Laut Seram & Teluk Cenderawasih', 'Timur: Perbatasan Papua Nugini', 'Puncak Jaya (4.884 m), tertinggi di Indonesia!', 'Satu-satunya tempat bersalju di Indonesia', 'Burung Cenderawasih ("burung surga")', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±416.990 km²'],
+    letak: 'Di sebelah utara berbatasan dengan Samudra Pasifik, di selatan dengan Laut Arafura, di barat dengan Laut Seram dan Teluk Cenderawasih, dan di timur berbatasan darat dengan Papua Nugini.',
+    geografi: 'Bagian barat Pulau Papua adalah Indonesia, sedangkan bagian timurnya adalah Papua Nugini. Di tengah terbentang Pegunungan Jayawijaya yang bersalju.',
+    fakta: ['Utara: Samudra Pasifik', 'Selatan: Laut Arafura', 'Barat: Laut Seram dan Teluk Cenderawasih', 'Timur: Perbatasan Papua Nugini', 'Puncak Jaya (4.884 m), tertinggi di Indonesia', 'Satu-satunya tempat bersalju di Indonesia', 'burung cenderawasih ("burung surga")', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±416.990 km²'],
     provinsi: '6 provinsi: Papua, Papua Barat, Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya'
   },
   'Maluku': {
     emoji: '',
     tagline: 'Kepulauan Rempah-Rempah Dunia',
-    letak: 'Di sebelah barat berbatasan dengan Laut Banda, di utara dengan Laut Maluku & Laut Filipina, di selatan dengan Laut Timor & Laut Arafura, di timur dengan Laut Seram.',
-    geografi: 'Terdiri dari ribuan pulau kecil di Laut Banda dan Laut Maluku. Dahulu disebut "<i>Spice Islands</i>" karena kaya cengkih dan pala.',
-    fakta: ['Barat: Laut Banda', 'Utara: Laut Maluku & Laut Filipina', 'Selatan: Laut Timor & Laut Arafura', 'Timur: Laut Seram', 'Penghasil cengkih & pala terbaik dunia', 'Laut Banda (surga menyelam kelas dunia)', '<img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-inline"> Terdiri dari 1.027 pulau', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±78.897 km²'],
+    letak: 'Di sebelah barat berbatasan dengan Laut Banda, di utara dengan Laut Maluku dan Laut Filipina, di selatan dengan Laut Timor dan Laut Arafura, dan di timur dengan Laut Seram.',
+    geografi: 'Terdiri atas ribuan pulau kecil di Laut Banda dan Laut Maluku. Dahulu disebut "<i>Spice Islands</i>" karena kaya cengkih dan pala.',
+    fakta: ['Barat: Laut Banda', 'Utara: Laut Maluku dan Laut Filipina', 'Selatan: Laut Timor dan Laut Arafura', 'Timur: Laut Seram', 'Penghasil cengkih dan pala terbaik dunia', 'Laut Banda (surga menyelam kelas dunia)', '<img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-inline"> Terdiri atas 1.027 pulau', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±78.897 km²'],
     provinsi: '2 provinsi: Maluku (ibu kota: Ambon), Maluku Utara (ibu kota: Sofifi)'
   },
   'Bali': {
@@ -976,7 +976,7 @@ const PULAU_INFO = {
     tagline: 'Pulau Dewata, Ikon Wisata Indonesia',
     letak: 'Di sebelah utara berbatasan dengan Laut Bali, di selatan dengan Samudra Hindia, di barat dengan Selat Bali (memisahkan dari Jawa), di timur dengan Selat Lombok.',
     geografi: 'Pulau kecil namun terkenal di seluruh dunia. Di kelompok ini termasuk juga kepulauan Nusa Tenggara (NTB dan NTT) yang membentang ke timur.',
-    fakta: ['Utara: Laut Bali', 'Selatan: Samudra Hindia', 'Barat: Selat Bali (dari Jawa)', 'Timur: Selat Lombok (ke Lombok)', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Gunung Agung (3.031 m), gunung berapi aktif', 'Mayoritas penduduk Pulau Bali beragama Hindu (NTB & NTT beragam budaya & agama)', 'Seni & budaya terkaya di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas Bali: ±5.780 km²'],
+    fakta: ['Utara: Laut Bali', 'Selatan: Samudra Hindia', 'Barat: Selat Bali (dari Jawa)', 'Timur: Selat Lombok (ke Lombok)', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Gunung Agung (3.031 m), gunung berapi aktif', 'Mayoritas penduduk Pulau Bali beragama Hindu (NTB dan NTT beragam budaya serta agama)', 'Seni dan budaya terkaya di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas Bali: ±5.780 km²'],
     provinsi: '3 provinsi: Bali (Denpasar), Nusa Tenggara Barat (Mataram), Nusa Tenggara Timur (Kupang)'
   }
 };
@@ -1741,7 +1741,7 @@ const ASTRO_PINS_DATA = {
     icon:'', label:'Tugu Khatulistiwa (0°)',
     badge:'GARIS KHATULISTIWA (LINTANG 0°)',
     title: 'Tugu Khatulistiwa (Pontianak & Bonjol) – Lintang 0°',
-    desc: 'Garis Khatulistiwa (Ekuator 0°) membelah Bumi menjadi belahan Utara dan Selatan. Di Indonesia, garis ini melewati <b>Bonjol (Sumatra Barat), Pontianak (Kalimantan Barat), Sulawesi Tengah, dan Halmahera (Maluku Utara)</b>. Akibatnya, Indonesia beriklim <b>Tropis</b> dengan sinar matahari sepanjang tahun dan hanya memiliki 2 musim (hujan & kemarau)!'
+    desc: 'Garis khatulistiwa (ekuator 0°) membelah bumi menjadi belahan utara dan selatan. Di Indonesia, garis ini melewati Bonjol (Sumatra Barat), Pontianak (Kalimantan Barat), Sulawesi Tengah, dan Halmahera (Maluku Utara). Akibatnya, Indonesia beriklim tropis dengan sinar matahari sepanjang tahun dan hanya memiliki dua musim (hujan dan kemarau).'
   },
   utara: {
     id: 'utara',
@@ -1767,7 +1767,7 @@ const ASTRO_PINS_DATA = {
     icon:'', label:'95° BT (Sabang)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING BARAT (95° BT)',
     title: 'Ujung Barat Nusantara – 95° Bujur Timur',
-    desc: 'Batas paling barat kepulauan Indonesia berada pada garis bujur <b>95° Bujur Timur (BT)</b> di ujung barat Aceh (Pulau Breueh & Sabang). Dari titik inilah ungkapan <i>"Dari Sabang sampai Merauke"</i> dimulai!'
+    desc: 'Batas paling barat kepulauan Indonesia berada pada garis bujur 95° Bujur Timur (BT) di ujung barat Aceh (Pulau Breueh dan Sabang). Dari titik inilah ungkapan "Dari Sabang sampai Merauke" dimulai.'
   },
   timur: {
     id: 'timur',
@@ -1775,7 +1775,7 @@ const ASTRO_PINS_DATA = {
     icon:'', label:'141° BT (Merauke)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING TIMUR (141° BT)',
     title: 'Perbatasan Merauke & Jayapura (Papua) – 141° Bujur Timur',
-    desc: 'Batas paling timur Indonesia adalah garis lurus vertikal pada koordinat <b>141° Bujur Timur (BT)</b> yang memisahkan wilayah Papua (Indonesia) dengan negara tetangga Papua Nugini. Rentang 95°BT hingga 141°BT (46° bujur) inilah yang membuat Indonesia memiliki 3 zona waktu!'
+    desc: 'Batas paling timur Indonesia adalah garis lurus vertikal pada koordinat 141° Bujur Timur (BT) yang memisahkan wilayah Papua (Indonesia) dengan negara tetangga Papua Nugini. Rentang 95°BT hingga 141°BT (46° bujur) inilah yang membuat Indonesia memiliki tiga zona waktu.'
   }
 };
 
@@ -1789,7 +1789,7 @@ const VOLCANO_POTENSI_DATA = [
     shortName: 'Gn. Kerinci',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> GUNUNG BERAPI TERTINGGI DI INDONESIA • 3.805 M',
     title: 'Gunung Kerinci (Sumatra Barat & Jambi)',
-    desc: 'Gunung berapi aktif tertinggi di Indonesia (3.805 mdpl) di jajaran Pegunungan Bukit Barisan. Abu vulkanik Gunung Kerinci membuat tanah di lerengnya sangat subur sehingga menjadi perkebunan teh dan kopi Kayu Aro yang terkenal di dunia!',
+    desc: 'Gunung berapi aktif tertinggi di Indonesia (3.805 mdpl) di jajaran Pegunungan Bukit Barisan. Abu vulkanik Gunung Kerinci membuat tanah di lerengnya sangat subur sehingga menjadi perkebunan teh dan kopi Kayu Aro yang terkenal di dunia.',
     meta:'Kaitan Agraris: Menyuburkan lahan perkebunan teh, kopi, dan kayu manis di Sumatra.'
   },
   {
@@ -1811,7 +1811,7 @@ const VOLCANO_POTENSI_DATA = [
     shortName: 'Gn. Merapi',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> GUNUNG BERAPI PALING AKTIF • 2.930 M',
     title: 'Gunung Merapi (Jawa Tengah & DI Yogyakarta)',
-    desc: 'Salah satu gunung berapi paling aktif di dunia. Meskipun warga harus selalu waspada saat erupsi, material abu vulkanik Merapi membawa mineral alami yang membuat tanah persawahan dan kebun sayur di sekitarnya luar biasa subur!',
+    desc: 'Salah satu gunung berapi paling aktif di dunia. Meskipun warga harus selalu waspada saat erupsi, material abu vulkanik Gunung Merapi membawa mineral alami yang membuat tanah persawahan dan kebun sayur di sekitarnya sangat subur.',
     meta:'Jawaban Soal HOTS: Abu vulkanik gunung berapi menyuburkan tanah sehingga lerengnya menjadi pusat kegiatan agraris.'
   },
   {
@@ -1844,7 +1844,7 @@ const VOLCANO_POTENSI_DATA = [
     shortName: 'Gn. Rinjani',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> IKON PETA PROVINSI NTB • 3.726 M',
     title: 'Gunung Rinjani (Pulau Lombok, NTB)',
-    desc: 'Gunung berapi tertinggi kedua di Indonesia (3.726 mdpl) dengan danau kawah Segara Anak. Pada Peta Provinsi NTB di buku paket (Sub-Materi A), Gunung Rinjani ditandai dengan simbol segitiga merah pada area tata warna cokelat tua!',
+    desc: 'Gunung berapi tertinggi kedua di Indonesia (3.726 mdpl) dengan danau kawah Segara Anak. Pada Peta Provinsi NTB di buku paket (Submateri A), Gunung Rinjani ditandai dengan simbol segitiga merah pada area tata warna cokelat tua.',
     meta: '<img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-inline"> Kaitan Membaca Peta: Contoh nyata simbol segitiga gunung api dan warna cokelat dataran tinggi.'
   },
   {
@@ -1855,8 +1855,8 @@ const VOLCANO_POTENSI_DATA = [
     shortName: 'Gn. Gamalama',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> GUNUNG API KEPULAUAN REMPAH • 1.715 M',
     title: 'Gunung Gamalama (Pulau Ternate, Maluku Utara)',
-    desc: 'Gunung berapi yang membentuk seluruh Pulau Ternate. Berkat tanah vulkaniknya yang kaya mineral dan iklim laut tropis, Maluku menjadi penghasil rempah cengkih dan pala terbaik di dunia sejak berabad-abad lalu!',
-    meta:'Kaitan Sejarah & Agraris: Tanah vulkanik kepulauan yang melahirkan kejayaan rempah Nusantara.'
+    desc: 'Gunung berapi yang membentuk seluruh Pulau Ternate. Berkat tanah vulkaniknya yang kaya mineral dan iklim laut tropis, Maluku menjadi penghasil rempah cengkih dan pala terbaik di dunia sejak berabad-abad lalu.',
+    meta:'Kaitan Sejarah dan Agraris: Tanah vulkanik kepulauan yang melahirkan kejayaan rempah Nusantara.'
   },
   {
     id: 'jayawijaya',
@@ -1866,7 +1866,7 @@ const VOLCANO_POTENSI_DATA = [
     shortName: 'Puncak Jaya',
     tag:'PUNCAK TERTINGGI DI INDONESIA • 4.884 M',
     title: 'Puncak Jaya / Pegunungan Jayawijaya (Papua Tengah)',
-    desc: 'Bukan gunung berapi, melainkan pegunungan lipatan tertinggi di Indonesia (4.884 mdpl)! Karena puncaknya sangat tinggi, suhu udaranya sangat dingin hingga terdapat salju/gletser abadi meski berada di negara tropis!',
+    desc: 'Bukan gunung berapi, melainkan pegunungan lipatan tertinggi di Indonesia (4.884 mdpl). Karena puncaknya sangat tinggi, suhu udaranya sangat dingin hingga terdapat salju atau gletser abadi meski berada di negara tropis.',
     meta: '<img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-inline"> Tata Warna Peta: Digambarkan dengan warna cokelat sangat tua / putih di tengah Pulau Papua.'
   },
   {
@@ -2784,7 +2784,7 @@ const TTS_CONFIG = {
     words: [
       { id: 'a1', num: 1, dir: 'down', r: 0, c: 2, ans: 'SIMBOL', clue: 'Tanda atau gambar pada peta untuk mewakili kondisi sesungguhnya (seperti gunung atau sungai).' },
       { id: 'a2', num: 1, dir: 'across', r: 0, c: 2, ans: 'SISIPAN', clue: 'Peta kecil yang lebih detail yang disisipkan pada peta utama.' },
-      { id: 'a3', num: 2, dir: 'across', r: 2, c: 0, ans: 'KOMPAS', clue: 'Alat bantu penunjuk arah mata angin (Utara, Selatan, Timur, Barat) pada peta.' },
+      { id: 'a3', num: 2, dir: 'across', r: 2, c: 0, ans: 'KOMPAS', clue: 'Alat bantu penunjuk arah mata angin (utara, selatan, timur, barat) pada peta.' },
       { id: 'a4', num: 3, dir: 'across', r: 5, c: 2, ans: 'LEGENDA', clue: 'Kotak keterangan yang menjelaskan arti simbol-simbol pada suatu peta.' },
       { id: 'a5', num: 4, dir: 'down', r: 3, c: 7, ans: 'JUDUL', clue: 'Nama di bagian atas peta yang menginformasikan isi atau jenis peta.' },
       { id: 'a6', num: 5, dir: 'across', r: 7, c: 4, ans: 'SKALA', clue: 'Perbandingan ukuran jarak pada peta dengan keadaan sebenarnya di lapangan.' }
@@ -3208,48 +3208,48 @@ document.addEventListener('DOMContentLoaded', () => { initAllTTS(); });
 ============================================================ */
 const SOAL = {
   a: [
-    { q: 'Apa yang dimaksud dengan peta?', o: ['Gambar indah sebuah kota', 'Gambaran permukaan Bumi pada bidang datar dengan skala tertentu', 'Foto udara dari pesawat terbang', 'Lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan Bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
-    { q: 'Fungsi legenda pada peta adalah...', o: ['Menunjukkan arah utara', 'Menjelaskan arti simbol-simbol di peta', 'Menentukan jarak antarkota', 'Menunjukkan nama pembuat peta'], j: 1, pembahasan: 'Legenda berfungsi sebagai kotak keterangan yang menjelaskan arti simbol dan warna pada peta agar mudah dibaca.' },
-    { q: 'Skala peta 1:500.000 artinya...', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1 : 500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
-    { q: 'Komponen peta yang menunjukkan arah Utara, Selatan, Barat, dan Timur disebut...', o: ['Legenda', 'Skala', 'Arah mata angin / kompas', 'Judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah Utara, Selatan, Barat, dan Timur agar pembaca tahu posisi wilayah di peta.' },
-    { q: 'Warna biru pada tata warna peta menggambarkan...', o: ['Dataran tinggi', 'Dataran rendah', 'Wilayah perairan', 'Hutan lebat'], j: 2, pembahasan: 'Dalam tata warna peta, warna biru digunakan untuk menggambarkan wilayah perairan seperti laut, danau, dan sungai.' },
-    { q: 'Peta sisipan adalah...', o: ['Peta yang sengaja disobek', 'Peta detail yang disisipkan pada peta utama', 'Peta kuno yang disimpan di museum', 'Peta yang dibuat murid sekolah'], j: 1, pembahasan: 'Peta sisipan (<i>inset</i>) adalah peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
-    { q: 'Informasi apa yang bisa kita dapatkan dari peta?', o: ['Bau udara di suatu tempat', 'Suhu udara harian', 'Lokasi dan batas wilayah suatu tempat', 'Jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
-    { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk...', o: ['Memperindah tampilan peta', 'Menentukan koordinat / lokasi tepat suatu tempat', 'Menunjukkan batas antarnegara', 'Menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di Bumi.' },
-    { q: 'Warna hijau pada tata warna peta biasanya menggambarkan...', o: ['Wilayah perairan', 'Dataran tinggi', 'Dataran rendah', 'Gurun pasir'], j: 2, pembahasan: 'Warna hijau pada peta menggambarkan wilayah dataran rendah (ketinggian 0–200 meter di atas permukaan laut).' },
-    { q: 'Bagian peta yang berisi nama atau topik peta disebut...', o: ['Legenda', 'Skala', 'Judul peta', 'Peta sisipan'], j: 2, pembahasan: 'Judul peta memuat nama wilayah dan topik peta agar pembaca langsung mengetahui isi peta tersebut.' }
+    { q: 'Apa yang dimaksud dengan peta?', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
+    { q: 'Fungsi legenda pada peta adalah....', o: ['menunjukkan arah utara', 'menjelaskan arti simbol-simbol di peta', 'menentukan jarak antarkota', 'menunjukkan nama pembuat peta'], j: 1, pembahasan: 'Legenda berfungsi sebagai kotak keterangan yang menjelaskan arti simbol dan warna pada peta agar mudah dibaca.' },
+    { q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1 : 500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
+    { q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin / kompas', 'judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah utara, selatan, barat, dan timur agar pembaca tahu posisi wilayah di peta.' },
+    { q: 'Warna biru pada tata warna peta menggambarkan....', o: ['dataran tinggi', 'dataran rendah', 'wilayah perairan', 'hutan lebat'], j: 2, pembahasan: 'Dalam tata warna peta, warna biru digunakan untuk menggambarkan wilayah perairan seperti laut, danau, dan sungai.' },
+    { q: 'Peta sisipan adalah....', o: ['peta yang sengaja disobek', 'peta detail yang disisipkan pada peta utama', 'peta kuno yang disimpan di museum', 'peta yang dibuat murid sekolah'], j: 1, pembahasan: 'Peta sisipan (<i>inset</i>) adalah peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
+    { q: 'Informasi apa yang bisa kita dapatkan dari peta?', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
+    { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat / lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di bumi.' },
+    { q: 'Warna hijau pada tata warna peta biasanya menggambarkan....', o: ['wilayah perairan', 'dataran tinggi', 'dataran rendah', 'gurun pasir'], j: 2, pembahasan: 'Warna hijau pada peta menggambarkan wilayah dataran rendah (ketinggian 0–200 meter di atas permukaan laut).' },
+    { q: 'Bagian peta yang berisi nama atau topik peta disebut....', o: ['legenda', 'skala', 'judul peta', 'peta sisipan'], j: 2, pembahasan: 'Judul peta memuat nama wilayah dan topik peta agar pembaca langsung mengetahui isi peta tersebut.' }
   ],
   b: [
-    { q: 'Letak geografis adalah...', o: ['Jarak suatu tempat dari ibu kota', 'Lokasi suatu tempat berdasarkan keadaannya di permukaan Bumi', 'Ketinggian suatu tempat dari permukaan laut', 'Jumlah penduduk di suatu wilayah'], j: 1, pembahasan: 'Letak geografis adalah posisi suatu wilayah berdasarkan kenyataannya di permukaan Bumi (dibatasi oleh benua, samudra, atau negara sekitar).' },
-    { q: 'Indonesia berada di antara dua benua, yaitu...', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'], j: 2, pembahasan: 'Secara geografis, Indonesia berada pada posisi silang di antara Benua Asia (di sebelah barat laut) dan Benua Australia (di sebelah tenggara).' },
-    { q: 'Indonesia berada di antara dua samudra, yaitu...', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'], j: 1, pembahasan: 'Indonesia diapit oleh dua samudra besar dunia, yaitu Samudra Hindia di sebelah barat/selatan dan Samudra Pasifik di sebelah timur/utara.' },
+    { q: 'Letak geografis adalah....', o: ['jarak suatu tempat dari ibu kota', 'lokasi suatu tempat berdasarkan keadaannya di permukaan bumi', 'ketinggian suatu tempat dari permukaan laut', 'jumlah penduduk di suatu wilayah'], j: 1, pembahasan: 'Letak geografis adalah posisi suatu wilayah berdasarkan kenyataannya di permukaan bumi (dibatasi oleh benua, samudra, atau negara sekitar).' },
+    { q: 'Indonesia berada di antara dua benua, yaitu....', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'], j: 2, pembahasan: 'Secara geografis, Indonesia berada pada posisi silang di antara Benua Asia (di sebelah barat laut) dan Benua Australia (di sebelah tenggara).' },
+    { q: 'Indonesia berada di antara dua samudra, yaitu....', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'], j: 1, pembahasan: 'Indonesia diapit oleh dua samudra besar dunia, yaitu Samudra Hindia di sebelah barat/selatan dan Samudra Pasifik di sebelah timur/utara.' },
     { q: 'Indonesia memiliki berapa jumlah pulau?', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
-    { q: 'Garis khatulistiwa adalah garis yang...', o: ['Membagi Bumi menjadi Barat dan Timur', 'Membagi Bumi menjadi Utara dan Selatan', 'Menunjukkan batas negara', 'Menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah Bumi menjadi belahan Bumi utara dan belahan Bumi selatan.' },
-    { q: 'Di sebelah selatan Indonesia berbatasan dengan...', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan Negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
-    { q: 'Koordinat geografis Indonesia adalah...', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° Lintang Utara (LU) sampai 11° Lintang Selatan (LS) dan 95° Bujur Timur (BT) sampai 141° Bujur Timur (BT).' },
-    { q: 'Salah satu pengaruh letak geografis Indonesia adalah...', o: ['Indonesia memiliki 4 musim', 'Indonesia beriklim tropis dengan 2 musim', 'Indonesia tidak pernah hujan', 'Indonesia selalu dingin sepanjang tahun'], j: 1, pembahasan: 'Karena berada di sekitar garis khatulistiwa dan diapit dua benua serta dua samudra, Indonesia beriklim tropis dengan dua musim: musim hujan dan musim kemarau.' },
-    { q: 'Indonesia disebut negara kepulauan karena...', o: ['Memiliki banyak gunung berapi', 'Wilayahnya terdiri atas ribuan pulau', 'Berada di dekat khatulistiwa', 'Memiliki wilayah laut yang luas'], j: 1, pembahasan: 'Negara kepulauan (archipelago) adalah negara yang wilayahnya terdiri atas gugusan ribuan pulau yang dipisahkan dan dihubungkan oleh laut.' },
-    { q: 'Di sebelah utara Indonesia berbatasan dengan...', o: ['Australia', 'Samudra Hindia', 'Malaysia, Singapura, Filipina, dan Laut China Selatan', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah utara, Indonesia berbatasan dengan Malaysia (di Pulau Kalimantan), Singapura, Filipina, serta perairan Laut China Selatan.' }
+    { q: 'Garis khatulistiwa adalah garis yang....', o: ['membagi bumi menjadi barat dan timur', 'membagi bumi menjadi utara dan selatan', 'menunjukkan batas negara', 'menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah bumi menjadi belahan bumi utara dan belahan bumi selatan.' },
+    { q: 'Di sebelah selatan Indonesia berbatasan dengan....', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
+    { q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° Lintang Utara (LU) sampai 11° Lintang Selatan (LS) dan 95° Bujur Timur (BT) sampai 141° Bujur Timur (BT).' },
+    { q: 'Salah satu pengaruh letak geografis Indonesia adalah....', o: ['Indonesia memiliki empat musim', 'Indonesia beriklim tropis dengan dua musim', 'Indonesia tidak pernah hujan', 'Indonesia selalu dingin sepanjang tahun'], j: 1, pembahasan: 'Karena berada di sekitar garis khatulistiwa dan diapit dua benua serta dua samudra, Indonesia beriklim tropis dengan dua musim: musim hujan dan musim kemarau.' },
+    { q: 'Indonesia disebut negara kepulauan karena....', o: ['memiliki banyak gunung berapi', 'wilayahnya terdiri atas ribuan pulau', 'berada di dekat khatulistiwa', 'memiliki wilayah laut yang luas'], j: 1, pembahasan: 'Negara kepulauan (<i>archipelago</i>) adalah negara yang wilayahnya terdiri atas gugusan ribuan pulau yang dipisahkan dan dihubungkan oleh laut.' },
+    { q: 'Di sebelah utara Indonesia berbatasan dengan....', o: ['Australia', 'Samudra Hindia', 'Malaysia, Singapura, Filipina, dan Laut China Selatan', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah utara, Indonesia berbatasan dengan Malaysia (di Pulau Kalimantan), Singapura, Filipina, serta perairan Laut China Selatan.' }
   ],
   c: [
-    { q: 'Negara maritim adalah negara yang...', o: ['Sebagian besar rakyatnya bertani', 'Wilayahnya sebagian besar berupa perairan', 'Memiliki banyak pegunungan', 'Tidak memiliki pantai'], j: 1, pembahasan: 'Negara maritim adalah negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan potensi lautnya untuk kesejahteraan rakyat.' },
-    { q: 'Negara agraris adalah negara yang...', o: ['Memiliki banyak laut', 'Rakyatnya sebagian besar bermata pencaharian bercocok tanam', 'Memiliki teknologi canggih', 'Rakyatnya bekerja di pabrik'], j: 1, pembahasan: 'Negara agraris adalah negara yang sebagian besar penduduknya bermata pencaharian di sektor pertanian dan bercocok tanam.' },
-    { q: 'Salah satu manfaat laut Indonesia adalah...', o: ['Tempat menanam padi', 'Sumber ikan dan makanan laut', 'Lahan perkebunan sawit', 'Tempat beternak sapi'], j: 1, pembahasan: 'Laut Indonesia kaya akan sumber daya hayati seperti ikan, udang, cumi-cumi, dan rumput laut sebagai sumber pangan bergizi.' },
-    { q: 'Mengapa tanah di Indonesia sangat subur untuk pertanian?', o: ['Karena banyak hujan es', 'Karena abu vulkanik gunung berapi menyuburkan tanah', 'Karena tanahnya berpasir', 'Karena banyak sungai besar'], j: 1, pembahasan: 'Indonesia dilalui jalur gunung berapi aktif (Ring of Fire); abu vulkanik hasil letusan gunung berapi mengandung mineral alami yang menyuburkan tanah.' },
-    { q: 'Ciri khas negara maritim adalah...', o: ['Memiliki sawah yang luas', 'Memiliki transportasi laut dan armada kapal', 'Memiliki hutan yang lebat', 'Memiliki banyak ternak'], j: 1, pembahasan: 'Negara maritim memiliki armada kapal, pelabuhan, serta transportasi laut yang menghubungkan antarpulau dan mendukung perdagangan.' },
-    { q: 'Kegiatan berikut yang termasuk ciri negara agraris adalah...', o: ['Menangkap ikan di laut', 'Berdagang lewat jalur laut', 'Memanen padi di sawah', 'Membuat garam dari air laut'], j: 2, pembahasan: 'Memanen padi di sawah merupakan kegiatan utama masyarakat agraris yang mengolah tanah subur untuk menghasilkan pangan.' },
-    { q: 'Indonesia disebut negara maritim sekaligus agraris karena...', o: ['Hanya memiliki laut yang luas', 'Hanya memiliki tanah yang subur', 'Memiliki laut yang luas DAN daratan yang subur', 'Tidak memiliki gunung berapi'], j: 2, pembahasan: 'Indonesia memiliki kedua keunggulan sekaligus: dua pertiga wilayahnya berupa lautan yang luas (maritim) dan daratannya memiliki tanah vulkanik yang subur (agraris).' },
-    { q: 'Salah satu manfaat laut sebagai energi alternatif adalah...', o: ['Pertanian lahan basah', 'Pembangkit listrik tenaga angin di lepas pantai', 'Budidaya padi sawah', 'Pembuatan pupuk organik'], j: 1, pembahasan: 'Angin laut yang bertiup kencang di lepas pantai dan gelombang laut dapat dimanfaatkan sebagai sumber energi alternatif pembangkit listrik.' },
-    { q: 'Kegiatan bercocok tanam yang umum di negara agraris adalah...', o: ['Menangkap ikan', 'Membuat kapal', 'Berkebun dan bersawah', 'Membuat garam'], j: 2, pembahasan: 'Berkebun dan bersawah merupakan aktivitas bercocok tanam utama penduduk di negara agraris.' },
-    { q: 'Pasar ikan merupakan contoh budaya masyarakat...', o: ['Agraris', 'Maritim', 'Industri', 'Perkotaan'], j: 1, pembahasan: 'Pasar ikan berkembang di kawasan pesisir sebagai pusat distribusi hasil tangkapan nelayan, sehingga menjadi ciri budaya masyarakat maritim.' }
+    { q: 'Negara maritim adalah negara yang....', o: ['sebagian besar rakyatnya bertani', 'wilayahnya sebagian besar berupa perairan', 'memiliki banyak pegunungan', 'tidak memiliki pantai'], j: 1, pembahasan: 'Negara maritim adalah negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan potensi lautnya untuk kesejahteraan rakyat.' },
+    { q: 'Negara agraris adalah negara yang....', o: ['memiliki banyak laut', 'rakyatnya sebagian besar bermata pencaharian bercocok tanam', 'memiliki teknologi canggih', 'rakyatnya bekerja di pabrik'], j: 1, pembahasan: 'Negara agraris adalah negara yang sebagian besar penduduknya bermata pencaharian di sektor pertanian dan bercocok tanam.' },
+    { q: 'Salah satu manfaat laut Indonesia adalah....', o: ['tempat menanam padi', 'sumber ikan dan makanan laut', 'lahan perkebunan sawit', 'tempat beternak sapi'], j: 1, pembahasan: 'Laut Indonesia kaya akan sumber daya hayati seperti ikan, udang, cumi-cumi, dan rumput laut sebagai sumber pangan bergizi.' },
+    { q: 'Mengapa tanah di Indonesia sangat subur untuk pertanian?', o: ['karena banyak hujan es', 'karena abu vulkanik gunung berapi menyuburkan tanah', 'karena tanahnya berpasir', 'karena banyak sungai besar'], j: 1, pembahasan: 'Indonesia dilalui jalur gunung berapi aktif (<i>Ring of Fire</i>); abu vulkanik hasil letusan gunung berapi mengandung mineral alami yang menyuburkan tanah.' },
+    { q: 'Ciri khas negara maritim adalah....', o: ['memiliki sawah yang luas', 'memiliki transportasi laut dan armada kapal', 'memiliki hutan yang lebat', 'memiliki banyak ternak'], j: 1, pembahasan: 'Negara maritim memiliki armada kapal, pelabuhan, serta transportasi laut yang menghubungkan antarpulau dan mendukung perdagangan.' },
+    { q: 'Kegiatan berikut yang termasuk ciri negara agraris adalah....', o: ['menangkap ikan di laut', 'berdagang lewat jalur laut', 'memanen padi di sawah', 'membuat garam dari air laut'], j: 2, pembahasan: 'Memanen padi di sawah merupakan kegiatan utama masyarakat agraris yang mengolah tanah subur untuk menghasilkan pangan.' },
+    { q: 'Indonesia disebut negara maritim sekaligus agraris karena....', o: ['hanya memiliki laut yang luas', 'hanya memiliki tanah yang subur', 'memiliki laut yang luas dan daratan yang subur', 'tidak memiliki gunung berapi'], j: 2, pembahasan: 'Indonesia memiliki kedua keunggulan sekaligus: dua pertiga wilayahnya berupa lautan yang luas (maritim) dan daratannya memiliki tanah vulkanik yang subur (agraris).' },
+    { q: 'Salah satu manfaat laut sebagai energi alternatif adalah....', o: ['pertanian lahan basah', 'pembangkit listrik tenaga angin di lepas pantai', 'budi daya padi sawah', 'pembuatan pupuk organik'], j: 1, pembahasan: 'Angin laut yang bertiup kencang di lepas pantai dan gelombang laut dapat dimanfaatkan sebagai sumber energi alternatif pembangkit listrik.' },
+    { q: 'Kegiatan bercocok tanam yang umum di negara agraris adalah....', o: ['menangkap ikan', 'membuat kapal', 'berkebun dan bersawah', 'membuat garam'], j: 2, pembahasan: 'Berkebun dan bersawah merupakan aktivitas bercocok tanam utama penduduk di negara agraris.' },
+    { q: 'Pasar ikan merupakan contoh budaya masyarakat....', o: ['agraris', 'maritim', 'industri', 'perkotaan'], j: 1, pembahasan: 'Pasar ikan berkembang di kawasan pesisir sebagai pusat distribusi hasil tangkapan nelayan, sehingga menjadi ciri budaya masyarakat maritim.' }
   ]
 };
 
 const KUIS_SUB_META = {
   a: {
     code: 'a',
-    label: 'Sub Materi A',
-    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Sub Materi A: Membaca Peta',
+    label: 'Submateri A',
+    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Submateri A: Membaca Peta',
     subtitle: 'Ada Apa Saja di Peta? • 10 Soal Pilihan Ganda',
     icon: '<img src="iconapp/iconpetanekuk.png" alt="Peta" class="icon-peta-card">',
     accent: '#1565C0',
@@ -3257,8 +3257,8 @@ const KUIS_SUB_META = {
   },
   b: {
     code: 'b',
-    label: 'Sub Materi B',
-    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Sub Materi B: Letak Geografis',
+    label: 'Submateri B',
+    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Submateri B: Letak Geografis',
     subtitle: 'Bagaimana Bentuk Negaraku? • 10 Soal Pilihan Ganda',
     icon: '<img src="iconapp/iconglobe.png" alt="Globe" class="icon-globe-card">',
     accent: '#2E7D32',
@@ -3266,9 +3266,9 @@ const KUIS_SUB_META = {
   },
   c: {
     code: 'c',
-    label: 'Sub Materi C',
-    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Sub Materi C: Maritim & Agraris',
-    subtitle: 'Negara Kepulauan, Maritim & Agraris • 10 Soal Pilihan Ganda',
+    label: 'Submateri C',
+    title: '<img src="iconapp/icontask.png" alt="Kuis" class="icon-task-title"> Kuis Submateri C: Maritim dan Agraris',
+    subtitle: 'Negara Kepulauan, Maritim, dan Agraris • 10 Soal Pilihan Ganda',
     icon: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-card">',
     accent: '#E65100',
     bgLight: '#FFF3E0'
@@ -4505,10 +4505,10 @@ const soalEvaluasi = [
     level: 'C4 – Menganalisis Fungsi Skala Peta',
     pertanyaan: 'Rafi sedang mengamati peta Provinsi Nusa Tenggara Barat yang memiliki skala 1 : 425.000. Ia mengukur jarak lurus antara Kota Mataram dan sebuah kota kabupaten di peta tersebut menggunakan penggaris dan mendapati jaraknya adalah 4 cm. Apabila Rafi ingin menempuh perjalanan darat antara kedua kota tersebut, kesimpulan yang paling tepat mengenai jarak tempuhnya adalah ....',
     pilihan: [
-      'A. Jarak sebenarnya tepat 17 km karena garis lurus di peta selalu sama dengan panjang jalan raya',
-      'B. Jarak sebenarnya lebih dari 17 km karena jalur darat di permukaan Bumi berbelok-belok mengikuti kontur wilayah',
-      'C. Jarak sebenarnya kurang dari 17 km karena peta menggambarkan wilayah pada bidang datar',
-      'D. Jarak sebenarnya adalah 1.700 km karena setiap 1 cm pada peta mewakili 425 km'
+      'A. jarak sebenarnya tepat 17 km karena garis lurus di peta selalu sama dengan panjang jalan raya',
+      'B. jarak sebenarnya lebih dari 17 km karena jalur darat di permukaan bumi berbelok-belok mengikuti kontur wilayah',
+      'C. jarak sebenarnya kurang dari 17 km karena peta menggambarkan wilayah pada bidang datar',
+      'D. jarak sebenarnya adalah 1.700 km karena setiap 1 cm pada peta mewakili 425 km'
     ],
     jawaban: 1,
     pembahasan: 'Pada skala 1 : 425.000, jarak lurus 4 cm setara dengan 4 × 425.000 cm = 1.700.000 cm = 17 km. Karena jalan darat berbelok-belok mengikuti kontur wilayah, jarak tempuh sebenarnya lebih dari 17 km.'
@@ -4519,10 +4519,10 @@ const soalEvaluasi = [
     gambar: 'assets/soal/soal2.jpg',
     pertanyaan: 'Seorang turis asing ingin mendaki gunung tertinggi di Pulau Jawa menggunakan peta seperti pada gambar di atas. Kendala utama yang akan dialami turis tersebut saat menggunakan peta itu adalah ....',
     pilihan: [
-      'A. Tidak dapat menentukan arah utara dan selatan wilayah Pulau Jawa',
-      'B. Tidak mengetahui nama provinsi yang sedang ia kunjungi',
-      'C. Tidak dapat membedakan arti simbol gunung berapi dan gagal memperkirakan jarak tempuh pendakian',
-      'D. Tidak dapat melihat batas antara wilayah daratan dan wilayah lautan di sekitar Pulau Jawa'
+      'A. tidak dapat menentukan arah utara dan selatan wilayah Pulau Jawa',
+      'B. tidak mengetahui nama provinsi yang sedang ia kunjungi',
+      'C. tidak dapat membedakan arti simbol gunung berapi dan gagal memperkirakan jarak tempuh pendakian',
+      'D. tidak dapat melihat batas antara wilayah daratan dan wilayah lautan di sekitar Pulau Jawa'
     ],
     jawaban: 2,
     pembahasan: 'Tanpa legenda (keterangan simbol) dan skala, pembaca peta tidak dapat membedakan jenis simbol gunung berapi maupun memperkirakan jarak tempuh pendakian.'
@@ -4532,10 +4532,10 @@ const soalEvaluasi = [
     level: 'C4 – Menganalisis Tata Warna Peta',
     pertanyaan: 'Dalam tata warna peta, wilayah perairan digambarkan dengan warna biru, dataran rendah dengan warna hijau, dan dataran tinggi dengan warna kuning hingga cokelat. Jika sebuah kabupaten di Indonesia pada peta didominasi oleh warna hijau muda di bagian utara dan warna cokelat tua di bagian selatan, mata pencaharian penduduk yang paling sesuai dikembangkan secara berurutan dari utara ke selatan adalah ....',
     pilihan: [
-      'A. Perkebunan teh di utara dan pertambangan garam di selatan',
-      'B. Tambak ikan bandeng di utara dan perkebunan sayuran dataran tinggi di selatan',
-      'C. Peternakan sapi perah di utara dan budidaya rumput laut di selatan',
-      'D. Perdagangan antarpulau di utara dan penangkapan ikan tuna di selatan'
+      'A. perkebunan teh di utara dan pertambangan garam di selatan',
+      'B. tambak ikan bandeng di utara dan perkebunan sayuran dataran tinggi di selatan',
+      'C. peternakan sapi perah di utara dan budi daya rumput laut di selatan',
+      'D. perdagangan antarpulau di utara dan penangkapan ikan tuna di selatan'
     ],
     jawaban: 1,
     pembahasan: 'Warna hijau menunjukkan dataran rendah/pesisir (cocok untuk tambak ikan bandeng), sedangkan warna cokelat tua menunjukkan dataran tinggi (cocok untuk perkebunan sayuran dataran tinggi).'
@@ -4545,10 +4545,10 @@ const soalEvaluasi = [
     level: 'C4 – Menganalisis Letak Geografis Indonesia',
     pertanyaan: 'Indonesia terletak di posisi silang antara Benua Asia dan Benua Australia serta di antara Samudra Hindia dan Samudra Pasifik. Dampak logis dari posisi strategis tersebut terhadap kondisi sosial budaya masyarakat Indonesia adalah ....',
     pilihan: [
-      'A. Masyarakat Indonesia hanya berinteraksi dengan negara-negara yang memiliki daratan yang menyatu',
-      'B. Terjadinya percampuran budaya (akulturasi) akibat banyaknya pedagang asing yang singgah di pelabuhan Nusantara sejak dahulu',
-      'C. Seluruh wilayah Indonesia memiliki iklim dingin karena diapit oleh dua samudra yang sangat luas',
-      'D. Budaya asli daerah pesisir menjadi hilang sepenuhnya karena digantikan oleh budaya dari Benua Australia'
+      'A. masyarakat Indonesia hanya berinteraksi dengan negara-negara yang memiliki daratan yang menyatu',
+      'B. terjadinya percampuran budaya (akulturasi) akibat banyaknya pedagang asing yang singgah di pelabuhan Nusantara sejak dahulu',
+      'C. seluruh wilayah Indonesia memiliki iklim dingin karena diapit oleh dua samudra yang sangat luas',
+      'D. budaya asli daerah pesisir menjadi hilang sepenuhnya karena digantikan oleh budaya dari Benua Australia'
     ],
     jawaban: 1,
     pembahasan: 'Posisi silang Indonesia di jalur pelayaran perdagangan dunia menyebabkan banyak pedagang asing singgah sehingga memicu percampuran budaya (akulturasi).'
@@ -4557,12 +4557,12 @@ const soalEvaluasi = [
     id: 5, tipe: 'pg',
     level: 'C4 – Menganalisis Hubungan Kondisi Geografis dengan Kesuburan Tanah',
     gambar: 'assets/soal/soal5.jpg',
-    pertanyaan: 'Perhatikan peta persebaran gunung berapi di Indonesia! Meskipun keberadaan gunung berapi aktif sering menimbulkan risiko bencana erupsi, mengapa wilayah di sekitar lereng gunung berapi di Indonesia tetap padat penduduk dan menjadi pusat kegiatan agraris?',
+    pertanyaan: 'Perhatikan peta persebaran gunung berapi di Indonesia. Meskipun keberadaan gunung berapi aktif sering menimbulkan risiko bencana erupsi, mengapa wilayah di sekitar lereng gunung berapi di Indonesia tetap padat penduduk dan menjadi pusat kegiatan agraris?',
     pilihan: [
-      'A. Wilayah lereng gunung berapi memiliki curah hujan yang sangat rendah sehingga cocok untuk menjemur hasil panen',
-      'B. Abu vulkanik yang dikeluarkan gunung berapi mengandung mineral yang mampu menyuburkan tanah untuk pertanian dan perkebunan',
-      'C. Suhu udara di puncak gunung berapi sangat panas sehingga mempercepat pertumbuhan tanaman padi',
-      'D. Lereng gunung berapi selalu berdekatan dengan pantai sehingga memudahkan distribusi hasil tani lewat laut'
+      'A. wilayah lereng gunung berapi memiliki curah hujan yang sangat rendah sehingga cocok untuk menjemur hasil panen',
+      'B. abu vulkanik yang dikeluarkan gunung berapi mengandung mineral yang mampu menyuburkan tanah untuk pertanian dan perkebunan',
+      'C. suhu udara di puncak gunung berapi sangat panas sehingga mempercepat pertumbuhan tanaman padi',
+      'D. lereng gunung berapi selalu berdekatan dengan pantai sehingga memudahkan distribusi hasil tani lewat laut'
     ],
     jawaban: 1,
     pembahasan: 'Abu vulkanik gunung berapi mengandung mineral yang menyuburkan tanah di sekitarnya sehingga mendukung kegiatan pertanian dan perkebunan.'
@@ -4572,10 +4572,10 @@ const soalEvaluasi = [
     level: 'C5 – Mengevaluasi Potensi Maritim',
     pertanyaan: 'Pulau X merupakan pulau kecil yang dikelilingi lautan luas dengan gelombang yang cukup kuat dan angin laut yang bertiup kencang sepanjang tahun. Namun, pulau tersebut belum memiliki jaringan listrik dari pulau utama. Berdasarkan materi pemanfaatan laut Indonesia, solusi paling tepat untuk mengatasi masalah energi di Pulau X adalah ....',
     pilihan: [
-      'A. Membangun pembangkit listrik tenaga uap berbahan bakar batu bara dari luar negeri',
-      'B. Memanfaatkan angin laut untuk membangun pembangkit listrik tenaga angin sebagai energi alternatif',
-      'C. Mengimpor baterai raksasa setiap minggu menggunakan kapal layar tradisional',
-      'D. Memindahkan seluruh penduduk Pulau X ke pulau besar agar mendapatkan listrik'
+      'A. membangun pembangkit listrik tenaga uap berbahan bakar batu bara dari luar negeri',
+      'B. memanfaatkan angin laut untuk membangun pembangkit listrik tenaga angin sebagai energi alternatif',
+      'C. mengimpor baterai raksasa setiap minggu menggunakan kapal layar tradisional',
+      'D. memindahkan seluruh penduduk Pulau X ke pulau besar agar mendapatkan listrik'
     ],
     jawaban: 1,
     pembahasan: 'Laut Indonesia memiliki potensi energi alternatif berupa pembangkit listrik tenaga angin di kawasan pesisir yang berangin kencang.'
@@ -4584,12 +4584,12 @@ const soalEvaluasi = [
     id: 7, tipe: 'pg',
     level: 'C4 – Menganalisis Perubahan Budaya Agraris',
     gambar: 'assets/soal/soal7.jpg',
-    pertanyaan: 'Perhatikan gambar perubahan alat pertanian tersebut! Dampak positif yang paling dirasakan masyarakat agraris akibat pergeseran penggunaan alat tradisional menjadi mesin modern adalah ....',
+    pertanyaan: 'Perhatikan gambar perubahan alat pertanian tersebut. Dampak positif yang paling dirasakan masyarakat agraris akibat pergeseran penggunaan alat tradisional menjadi mesin modern adalah ....',
     pilihan: [
-      'A. Hilangnya tradisi gotong royong dan pesta panen di desa',
-      'B. Proses panen dan pengolahan padi menjadi jauh lebih cepat selesai sehingga menghemat waktu dan tenaga petani',
-      'C. Lahan persawahan menjadi semakin sempit karena terpakai untuk parkir mesin',
-      'D. Petani tidak lagi membutuhkan tanah yang subur untuk menanam padi'
+      'A. hilangnya tradisi gotong royong dan pesta panen di desa',
+      'B. proses panen dan pengolahan padi menjadi jauh lebih cepat selesai sehingga menghemat waktu dan tenaga petani',
+      'C. lahan persawahan menjadi semakin sempit karena terpakai untuk parkir mesin',
+      'D. petani tidak lagi membutuhkan tanah yang subur untuk menanam padi'
     ],
     jawaban: 1,
     pembahasan: 'Mesin modern mempercepat proses panen dan pengolahan hasil pertanian sehingga menghemat waktu dan tenaga petani.'
@@ -4597,12 +4597,12 @@ const soalEvaluasi = [
   {
     id: 8, tipe: 'pg',
     level: 'C5 – Mengevaluasi Masalah Alih Fungsi Lahan Agraris',
-    pertanyaan: 'Kabupaten Sukamaju terletak di dataran rendah yang sangat subur dan menjadi lumbung padi utama. Namun, dalam 5 tahun terakhir, banyak lahan sawah diubah menjadi kawasan pabrik dan perumahan padat penduduk. Kebijakan paling bijak yang harus diambil pemerintah daerah agar pembangunan tetap berjalan tanpa menghilangkan identitas agrarisnya adalah ....',
+    pertanyaan: 'Kabupaten Sukamaju terletak di dataran rendah yang sangat subur dan menjadi lumbung padi utama. Namun, dalam lima tahun terakhir, banyak lahan sawah diubah menjadi kawasan pabrik dan perumahan padat penduduk. Kebijakan paling bijak yang harus diambil pemerintah daerah agar pembangunan tetap berjalan tanpa menghilangkan identitas agrarisnya adalah ....',
     pilihan: [
-      'A. Melarang seluruh pembangunan gedung dan pabrik di seluruh wilayah kabupaten selamanya',
-      'B. Mengubah seluruh sisa sawah menjadi pusat perbelanjaan agar pendapatan daerah meningkat cepat',
-      'C. Menetapkan kawasan lahan pertanian berkelanjutan yang dilindungi dan mengarahkan pabrik ke tanah yang kurang subur',
-      'D. Meminta petani beralih profesi menjadi nelayan meskipun wilayahnya jauh dari pantai'
+      'A. melarang seluruh pembangunan gedung dan pabrik di seluruh wilayah kabupaten selamanya',
+      'B. mengubah seluruh sisa sawah menjadi pusat perbelanjaan agar pendapatan daerah meningkat cepat',
+      'C. menetapkan kawasan lahan pertanian berkelanjutan yang dilindungi dan mengarahkan pabrik ke tanah yang kurang subur',
+      'D. meminta petani beralih profesi menjadi nelayan meskipun wilayahnya jauh dari pantai'
     ],
     jawaban: 2,
     pembahasan: 'Penetapan lahan pertanian berkelanjutan melindungi area subur sebagai lumbung pangan sekaligus tetap memberi ruang pembangunan industri di area yang kurang subur.'
@@ -4651,7 +4651,7 @@ const soalEvaluasi = [
   },
   {
     id: 12, tipe: 'pgk_centang',
-    level: 'C4 – Menganalisis Budaya Maritim & Agraris',
+    level: 'C4 – Menganalisis Budaya Maritim dan Agraris',
     pertanyaan: 'Masyarakat Indonesia memiliki beragam tradisi budaya yang lahir dari rasa syukur atas kondisi alam tempat tinggalnya. Manakah pasangan antara tradisi budaya dan latar belakang geografis masyarakatnya yang tepat? (Pilih lebih dari satu jawaban yang benar)',
     pilihan: [
       'Pesta Hajat Laut di Pantai Pangandaran → Budaya masyarakat maritim sebagai ungkapan syukur atas tangkapan ikan',
@@ -4667,7 +4667,7 @@ const soalEvaluasi = [
   {
     id: 13, tipe: 'pgk_kategori',
     level: 'C4 – Menganalisis Keterkaitan Komponen Peta',
-    pertanyaan: 'Perhatikan tabel pernyataan mengenai fungsi komponen peta berikut! Tentukan apakah pernyataan tersebut Benar atau Salah berdasarkan kaidah pembacaan peta!',
+    pertanyaan: 'Perhatikan tabel pernyataan mengenai fungsi komponen peta berikut. Tentukan apakah pernyataan tersebut Benar atau Salah berdasarkan kaidah pembacaan peta.',
     kolom: ['Benar', 'Salah'],
     pernyataan: [
       '1. Jika ingin membuat peta tematik persebaran gunung berapi, kita wajib mencantumkan seluruh simbol jalan raya dan rel kereta api agar peta terlihat ramai.',
@@ -4681,12 +4681,12 @@ const soalEvaluasi = [
     id: 14, tipe: 'pgk_kategori',
     level: 'C5 – Mengevaluasi Ancaman dan Pelestarian Wilayah Maritim',
     konteks: 'Di Desa Pesisir Indah, sebagian nelayan mulai menggunakan pukat harimau dan bom ikan agar mendapatkan tangkapan dalam jumlah besar dalam waktu singkat. Akibatnya, terumbu karang di sekitar pantai rusak parah dan jumlah ikan kecil menurun drastis.',
-    pertanyaan: 'Tentukan apakah pernyataan evaluasi berikut Sesuai atau Tidak Sesuai dengan upaya menjaga kelestarian wilayah maritim!',
+    pertanyaan: 'Tentukan apakah pernyataan evaluasi berikut Sesuai atau Tidak Sesuai dengan upaya menjaga kelestarian wilayah maritim.',
     kolom: ['Sesuai', 'Tidak Sesuai'],
     pernyataan: [
       '1. Penggunaan bom ikan diperbolehkan selama hasil tangkapan dijual di pasar ikan lokal untuk memenuhi kebutuhan warga.',
       '2. Kerusakan terumbu karang akan mengancam keberlanjutan mata pencaharian nelayan itu sendiri di masa depan.',
-      '3. Pelestarian wilayah maritim dapat dilakukan dengan menanam kembali hutan bakau (mangrove) dan menggunakan jaring ramah lingkungan.'
+      '3. Pelestarian wilayah maritim dapat dilakukan dengan menanam kembali hutan bakau (<i>mangrove</i>) dan menggunakan jaring ramah lingkungan.'
     ],
     jawaban: [1, 0, 0],
     pembahasan: 'Pernyataan 1: Tidak Sesuai. Pernyataan 2: Sesuai. Pernyataan 3: Sesuai.'
@@ -4694,7 +4694,7 @@ const soalEvaluasi = [
   {
     id: 15, tipe: 'pgk_kategori',
     level: 'C4 – Menganalisis Identitas Ganda Indonesia',
-    pertanyaan: 'Indonesia dikenal sebagai negara kepulauan yang memiliki dua julukan sekaligus, yaitu negara maritim dan negara agraris. Tentukan apakah alasan di balik julukan tersebut Tepat atau Tidak Tepat!',
+    pertanyaan: 'Indonesia dikenal sebagai negara kepulauan yang memiliki dua julukan sekaligus, yaitu negara maritim dan negara agraris. Tentukan apakah alasan di balik julukan tersebut Tepat atau Tidak Tepat.',
     kolom: ['Tepat', 'Tidak Tepat'],
     pernyataan: [
       '1. Indonesia disebut negara kepulauan karena memiliki 17.380 pulau yang tersebar dari Sabang sampai Merauke.',
@@ -4709,7 +4709,7 @@ const soalEvaluasi = [
   {
     id: 16, tipe: 'pg',
     level: 'C4 – Mengelompokkan Manfaat Laut Indonesia',
-    konteks: 'Perhatikan beberapa aktivitas ekonomi berikut!\n1) Pengeboran minyak bumi dan gas alam di lepas pantai Laut Jawa\n2) Budidaya tanaman teh dan kopi di lereng pegunungan\n3) Penguapan air laut di tambak pesisir Madura untuk menghasilkan garam\n4) Wisata menyelam (<i>snorkeling</i>) untuk melihat keindahan taman laut di Raja Ampat\n5) Pengolahan jerami padi menjadi pakan ternak sapi',
+    konteks: 'Perhatikan beberapa aktivitas ekonomi berikut.\n1) Pengeboran minyak bumi dan gas alam di lepas pantai Laut Jawa\n2) Budi daya tanaman teh dan kopi di lereng pegunungan\n3) Penguapan air laut di tambak pesisir Madura untuk menghasilkan garam\n4) Wisata menyelam (<i>snorkeling</i>) untuk melihat keindahan taman laut di Raja Ampat\n5) Pengolahan jerami padi menjadi pakan ternak sapi',
     pertanyaan: 'Aktivitas yang menunjukkan pemanfaatan potensi wilayah maritim Indonesia ditunjukkan oleh nomor ....',
     pilihan: [
       'A. 1, 2, dan 3',
@@ -4753,13 +4753,13 @@ const soalEvaluasi = [
     id: 19, tipe: 'pg',
     level: 'C4 – Menganalisis Perbandingan Skala Peta',
     gambar: 'assets/soal/soal19.jpg',
-    konteks: 'Perhatikan pernyataan sebab-akibat berikut!\nPernyataan: Untuk mengamati jalur sungai dan jalan antardesa secara lebih jelas dan rinci, Dara sebaiknya memilih Peta A (1 : 100.000) dibandingkan Peta B (1 : 1.000.000).\nSEBAB\nAlasan: Semakin kecil angka penyebut pada skala peta, semakin besar dan detail kenampakan wilayah yang digambarkan pada bidang peta.',
+    konteks: 'Perhatikan pernyataan sebab-akibat berikut.\nPernyataan: Untuk mengamati jalur sungai dan jalan antardesa secara lebih jelas dan rinci, Dara sebaiknya memilih Peta A (1 : 100.000) dibandingkan Peta B (1 : 1.000.000).\nSEBAB\nAlasan: Semakin kecil angka penyebut pada skala peta, semakin besar dan detail kenampakan wilayah yang digambarkan pada bidang peta.',
     pertanyaan: 'Hubungan yang tepat antara pernyataan dan alasan tersebut adalah ....',
     pilihan: [
-      'A. Pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
-      'B. Pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
-      'C. Pernyataan benar, tetapi alasan salah',
-      'D. Pernyataan salah, tetapi alasan benar'
+      'A. pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
+      'B. pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
+      'C. pernyataan benar, tetapi alasan salah',
+      'D. pernyataan salah, tetapi alasan benar'
     ],
     jawaban: 0,
     pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (skala 1 : 100.000 lebih besar daripada 1 : 1.000.000 sehingga objek peta tampak lebih detail).'
@@ -4767,13 +4767,13 @@ const soalEvaluasi = [
   {
     id: 20, tipe: 'pg',
     level: 'C4 – Menganalisis Peran Laut pada Negara Kepulauan',
-    konteks: 'Perhatikan pernyataan sebab-akibat berikut!\nPernyataan: Sebagai negara kepulauan dengan 17.380 pulau, keberadaan sarana transportasi laut dan pelabuhan sangat vital bagi perekonomian Indonesia.\nSEBAB\nAlasan: Wilayah perairan laut di Indonesia berfungsi sebagai penghubung distribusi barang dan mobilitas penduduk antarpulau yang terpisah oleh lautan.',
+    konteks: 'Perhatikan pernyataan sebab-akibat berikut.\nPernyataan: Sebagai negara kepulauan dengan 17.380 pulau, keberadaan sarana transportasi laut dan pelabuhan sangat vital bagi perekonomian Indonesia.\nSEBAB\nAlasan: Wilayah perairan laut di Indonesia berfungsi sebagai penghubung distribusi barang dan mobilitas penduduk antarpulau yang terpisah oleh lautan.',
     pertanyaan: 'Hubungan yang tepat antara pernyataan dan alasan tersebut adalah ....',
     pilihan: [
-      'A. Pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
-      'B. Pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
-      'C. Pernyataan benar, tetapi alasan salah',
-      'D. Pernyataan salah, tetapi alasan benar'
+      'A. pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
+      'B. pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
+      'C. pernyataan benar, tetapi alasan salah',
+      'D. pernyataan salah, tetapi alasan benar'
     ],
     jawaban: 0,
     pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (laut di negara kepulauan berperan sebagai penghubung antarpulau).'
@@ -5491,7 +5491,7 @@ function devUnlockAllLevels() {
   if (typeof initLevelSystem === 'function') initLevelSystem();
   if (typeof renderAllKuisLaunchpads === 'function') renderAllKuisLaunchpads();
   if (typeof refreshAllPosGateButtons === 'function') refreshAllPosGateButtons();
-  _showDevFeedback('Semua Pos Materi (Pos 1–7) pada Sub Materi A, B, dan C sekarang terbuka dan tuntas!');
+  _showDevFeedback('Semua Pos Materi (Pos 1–7) pada Submateri A, B, dan C sekarang terbuka dan tuntas!');
 }
 
 function devCompleteAllStamps() {
@@ -5624,13 +5624,13 @@ function testSoundEffect() {
    MASKOT – Pesan per pulau (Jelajah Peta)
 ============================================================ */
 const PULAU_MASKOT_MSG = {
-  'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu? Di sini ada Danau Toba, danau vulkanik terbesar di dunia! Dan Harimau Sumatra yang gagah tinggal di hutan-hutannya!',
-  'Jawa': 'Ini dia Pulau Jawa! Pulau terpadat di Indonesia dengan 150 juta penduduk! Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif lho!',
-  'Kalimantan': 'Ayo ke Kalimantan! Pulau terbesar ketiga di dunia ini punya hutan hujan tropis super luas dan menjadi rumah orangutan liar!',
-  'Sulawesi': 'Lihat Pulau Sulawesi! Bentuknya unik seperti huruf K! Di sini tinggal Anoa, kerbau kecil langka yang hanya ada di Sulawesi!',
-  'Papua': 'Ini Pulau Papua! Pulau terbesar di Indonesia! Ada Puncak Jaya yang bersalju dan Burung Cenderawasih, si Burung dari Surga! Itu keluargaku!',
-  'Maluku': 'Selamat datang di Kepulauan Maluku! Dulu disebut Spice Islands karena kaya rempah-rempah cengkih dan pala terbaik dunia!',
-  'Bali': 'Ini Pulau Bali yang mendunia! Dikenal sebagai Pulau Dewata dengan seni dan budaya yang luar biasa kaya!'
+  'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu, di sini ada Danau Toba, danau vulkanik terbesar di dunia, serta harimau sumatra yang gagah tinggal di hutan-hutannya.',
+  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk! Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lho.',
+  'Kalimantan': 'Ayo ke Kalimantan! Pulau terbesar ketiga di dunia ini memiliki hutan hujan tropis yang sangat luas dan menjadi rumah orangutan liar.',
+  'Sulawesi': 'Lihat Pulau Sulawesi. Bentuknya unik seperti huruf K! Di sini tinggal anoa, kerbau kecil langka yang hanya ada di Sulawesi.',
+  'Papua': 'Ini Pulau Papua, pulau terbesar di Indonesia. Ada Puncak Jaya yang bersalju dan burung cenderawasih, si burung surga. Itu keluargaku!',
+  'Maluku': 'Selamat datang di Kepulauan Maluku. Dahulu disebut <i>Spice Islands</i> karena kaya rempah-rempah cengkih dan pala terbaik dunia.',
+  'Bali': 'Ini Pulau Bali yang mendunia. Dikenal sebagai Pulau Dewata dengan seni dan budaya yang sangat kaya.'
 };
 
 /* ============================================================
@@ -6125,7 +6125,7 @@ const LEVEL_A_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title: 'Yeay, Bioskop Peta Selesai! <img src="iconapp/iconrollonvideo.png" alt="Video" class="icon-video-title">',
-    msg: 'Keren sekali! Kamu sudah menyimak video pembelajaran dan kosakata baru. Sekarang Pos 2: Cerita & Materi Inti telah terbuka!',
+    msg: 'Keren sekali! Kamu sudah menyimak video pembelajaran dan kosakata baru. Sekarang Pos 2: Cerita dan Materi Inti telah terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-materi1',
     nextBtnText: 'Lanjut ke Pos 2 (Materi Inti) ➔'
@@ -6133,15 +6133,15 @@ const LEVEL_A_DATA = {
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
     title: 'Hebat, Pemahaman Mantap! <img src="iconapp/iconbukuterbuka.png" alt="Buku" class="icon-buku-inline">',
-    msg: 'Bagus sekali! Sekarang kamu sudah menganalisis cerita Raka & Siti tentang fungsi peta. Ayo lanjut ke Pos 3: Eksplorasi 7 Komponen Peta!',
+    msg: 'Bagus sekali! Sekarang kamu sudah menganalisis cerita Raka dan Siti tentang fungsi peta. Ayo lanjut ke Pos 3: Eksplorasi Tujuh Komponen Peta.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-komponen',
     nextBtnText: 'Lanjut ke Pos 3 (Komponen Peta) ➔'
   },
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
-    title: 'Detektif Peta Handal! <img src="iconapp/iconkacapembesar.png" alt="Detektif" class="icon-kaca-title">',
-    msg: 'Bagus sekali! Kamu sudah mengenal 7 komponen penting dalam peta. Sekarang giliran mencoba simulasi skala di Pos 4.',
+    title: 'Detektif Peta Andal! <img src="iconapp/iconkacapembesar.png" alt="Detektif" class="icon-kaca-title">',
+    msg: 'Bagus sekali! Kamu sudah mengenal tujuh komponen penting dalam peta. Sekarang giliran mencoba simulasi skala di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-cara',
     nextBtnText: 'Lanjut ke Pos 4 (Simulasi Skala) ➔'
@@ -6149,7 +6149,7 @@ const LEVEL_A_DATA = {
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
     title: 'Kartografer Cilik! <img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-title">',
-    msg: 'Mantap! Kamu sudah paham cara membaca arah, simbol, dan rumus skala. Mari tinjau ringkasan singkat sebelum bermain Teka-Teki Silang!',
+    msg: 'Mantap! Kamu sudah paham cara membaca arah, simbol, dan rumus skala. Mari tinjau ringkasan singkat sebelum bermain teka-teki silang.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-ringkasan',
     nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
@@ -6157,7 +6157,7 @@ const LEVEL_A_DATA = {
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
     title: 'Ringkasan Dikuasai! <img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline">',
-    msg: 'Semua poin penting sudah kamu kuasai dengan baik! Sekarang saatnya menguji ketangkasanmu di Teka-Teki Silang (TTS) Komponen Peta!',
+    msg: 'Semua poin penting sudah kamu kuasai dengan baik. Sekarang saatnya menguji ketangkasanmu di Teka-Teki Silang (TTS) Komponen Peta.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-a-game',
     nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
@@ -6165,18 +6165,18 @@ const LEVEL_A_DATA = {
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
     title: 'Juara Teka-Teki Silang! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Wuih jempolan! Seluruh kata kunci komponen peta berhasil kamu pecahkan. Pos Kuis Akhir sekarang resmi terbuka!',
+    msg: 'Wah, jempolan! Seluruh kata kunci komponen peta berhasil kamu pecahkan. Pos Kuis Akhir sekarang resmi terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-kuis',
     nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
-    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUB MATERI A TUNTAS!',
+    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI A TUNTAS!',
     title: 'Selamat, Master Peta! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
-    msg: 'Selamat! Kamu berhasil menuntaskan seluruh tantangan di Sub Materi A. Lencana Bintang Ahli Membaca Peta resmi kamu peroleh.',
+    msg: 'Selamat! Kamu berhasil menuntaskan seluruh tantangan di Submateri A. Lencana Bintang Ahli Membaca Peta resmi kamu peroleh.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-ringkasan',
-    nextBtnText: 'Selesai & Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6184,7 +6184,7 @@ const LEVEL_B_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title:'Penjelajah Globe Hebat!',
-    msg: 'Keren! Kamu sudah menganalisis cerita Dafa tentang arti letak geografis. Yuk lanjut ke Pos 2: Posisi Silang Indonesia di Dunia!',
+    msg: 'Keren! Kamu sudah menganalisis cerita Dafa tentang arti letak geografis. Yuk, lanjut ke Pos 2: Posisi Silang Indonesia di Dunia.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-posisi',
     nextBtnText: 'Lanjut ke Pos 2 (Posisi RI) ➔'
@@ -6192,7 +6192,7 @@ const LEVEL_B_DATA = {
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
     title: 'Ahli Persilangan Dunia! <img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline">',
-    msg: 'Mantap! Kamu sudah mengamati posisi Indonesia di antara 2 benua dan 2 samudra. Sekarang Pos 3: Batas Wilayah & Kepulauan telah terbuka!',
+    msg: 'Mantap! Kamu sudah mengamati posisi Indonesia di antara dua benua dan dua samudra. Sekarang Pos 3: Batas Wilayah dan Kepulauan telah terbuka.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-batas',
     nextBtnText: 'Lanjut ke Pos 3 (Batas Wilayah) ➔'
@@ -6200,7 +6200,7 @@ const LEVEL_B_DATA = {
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
     title: 'Sahabat 17.380 Pulau! <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-title">',
-    msg: 'Mantap! Kamu sudah mengenal batas 4 penjuru mata angin dan fakta negara kepulauan. Ayo pelajari pengaruhnya di Pos 4.',
+    msg: 'Mantap! Kamu sudah mengenal batas empat penjuru mata angin dan fakta negara kepulauan. Ayo pelajari pengaruhnya di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-pengaruh',
     nextBtnText: 'Lanjut ke Pos 4 (Pengaruh) ➔'
@@ -6208,7 +6208,7 @@ const LEVEL_B_DATA = {
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
     title:'Analisis Iklim Mantap!',
-    msg: 'Hebat! Kamu sudah menalar hubungan garis khatulistiwa, angin muson, dan gunung berapi. Yuk baca ringkasannya di Pos 5!',
+    msg: 'Hebat! Kamu sudah menalar hubungan garis khatulistiwa, angin muson, dan gunung berapi. Yuk, baca ringkasannya di Pos 5.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-ringkasan',
     nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
@@ -6216,7 +6216,7 @@ const LEVEL_B_DATA = {
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
     title: 'Ringkasan Sub B Dikuasai! <img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline">',
-    msg: 'Semua konsep letak geografis sudah di tanganmu! Sekarang waktunya menaklukkan Teka-Teki Silang (TTS) di Pos 6!',
+    msg: 'Semua konsep letak geografis sudah di tanganmu. Sekarang waktunya menaklukkan Teka-Teki Silang (TTS) di Pos 6.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-b-game',
     nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
@@ -6224,18 +6224,18 @@ const LEVEL_B_DATA = {
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
     title: 'Juara TTS Geografis! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Hebat sekali! Semua kata kunci letak geografis Indonesia terjawab benar. Kuis Akhir Sub Materi B kini terbuka!',
+    msg: 'Hebat sekali! Semua kata kunci letak geografis Indonesia terjawab benar. Kuis Akhir Submateri B kini terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-kuis',
     nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
-    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUB MATERI B TUNTAS!',
+    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI B TUNTAS!',
     title: 'Navigator Nusantara! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
-    msg: 'Hebat! Seluruh tantangan Sub Materi B tentang Letak Geografis Indonesia berhasil kamu selesaikan.',
+    msg: 'Hebat! Seluruh tantangan Submateri B tentang Letak Geografis Indonesia berhasil kamu selesaikan.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-ringkasan',
-    nextBtnText: 'Selesai & Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6243,7 +6243,7 @@ const LEVEL_C_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title: 'Pelaut Nusantara Tangguh! <img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline">',
-    msg: 'Bagus sekali! Kamu sudah menganalisis cerita Bayu dan mengenal 5 ciri Negara Maritim. Yuk lanjut ke Pos 2: 7 Manfaat Laut!',
+    msg: 'Bagus sekali! Kamu sudah menganalisis cerita Bayu dan mengenal lima ciri negara maritim. Yuk, lanjut ke Pos 2: Tujuh Manfaat Laut.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-c-manfaat',
     nextBtnText: 'Lanjut ke Pos 2 (Manfaat Laut) ➔'
@@ -6251,7 +6251,7 @@ const LEVEL_C_DATA = {
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
     title:'Penjelajah Kekayaan Laut!',
-    msg: 'Keren! Ketujuh manfaat laut Indonesia sudah kamu pelajari. Sekarang mari kita ke daratan untuk mengenal Negara Agraris di Pos 3!',
+    msg: 'Keren! Ketujuh manfaat laut Indonesia sudah kamu pelajari. Sekarang mari kita ke daratan untuk mengenal negara agraris di Pos 3.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-agraris',
     nextBtnText: 'Lanjut ke Pos 3 (Negara Agraris) ➔'
@@ -6267,7 +6267,7 @@ const LEVEL_C_DATA = {
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
     title:'Analis Ulung!',
-    msg: 'Mantap! Kamu berhasil membandingkan ciri Negara Maritim dan Negara Agraris. Mari simak ringkasan di Pos 5!',
+    msg: 'Mantap! Kamu berhasil membandingkan ciri negara maritim dan negara agraris. Mari simak ringkasan di Pos 5.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-ringkasan',
     nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
@@ -6275,26 +6275,26 @@ const LEVEL_C_DATA = {
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
     title: 'Ringkasan Sub C Tuntas! <img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline">',
-    msg: 'Seluruh rangkuman Maritim & Agraris sudah kamu kuasai. Sekarang waktunya bermain Teka-Teki Silang di Pos 6!',
+    msg: 'Seluruh rangkuman maritim dan agraris sudah kamu kuasai. Sekarang waktunya bermain teka-teki silang di Pos 6.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-c-game',
     nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
   },
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
-    title: 'Juara TTS Maritim & Agraris! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Jempolan! Seluruh kata pada TTS Maritim & Agraris berhasil kamu pecahkan. Kuis Evaluasi Sub Materi C kini terbuka!',
+    title: 'Juara TTS Maritim dan Agraris! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
+    msg: 'Jempolan! Seluruh kata pada TTS Maritim dan Agraris berhasil kamu pecahkan. Kuis Evaluasi Submateri C kini terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-c-kuis',
     nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
-    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUB MATERI C TUNTAS!',
-    title: 'Kapten Maritim & Agraris! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
-    msg: 'Selamat! Kamu berhasil menuntaskan seluruh pos di Sub Materi C. Jangan lupa cek perkembanganmu di Menu Pencapaian.',
+    badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI C TUNTAS!',
+    title: 'Kapten Maritim dan Agraris! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
+    msg: 'Selamat! Kamu berhasil menuntaskan seluruh pos di Submateri C. Jangan lupa cek perkembanganmu di menu Pencapaian.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-ringkasan',
-    nextBtnText: 'Selesai & Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6672,24 +6672,24 @@ function keluarMiniGame() {
    GLOSARIUM ISTILAH GEOGRAFI & IPAS (M-P0-2)
 ============================================================ */
 const GLOSARIUM_DATA = [
-  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Peta', arti: 'Gambaran permukaan Bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
+  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Peta', arti: 'Gambaran permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Judul Peta', arti: 'Tulisan di bagian atas peta yang menunjukkan isi, tema, dan wilayah yang digambarkan.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Legenda', arti: 'Kotak keterangan yang menjelaskan arti simbol-simbol dan warna pada peta agar mudah dibaca.' },
-  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Skala Peta', arti: 'Perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan Bumi.' },
-  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Arah Mata Angin (Orientasi)', arti: 'Petunjuk arah pada peta (Utara, Selatan, Barat, Timur) yang umumnya mengarah ke Utara di bagian atas.' },
+  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Skala Peta', arti: 'Perbandingan antara jarak pada peta dengan jarak sebenarnya di permukaan bumi.' },
+  { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Arah Mata Angin (Orientasi)', arti: 'Petunjuk arah pada peta (utara, selatan, barat, timur) yang umumnya mengarah ke utara di bagian atas.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Simbol Peta', arti: 'Tanda atau gambar khusus (seperti segitiga gunung berapi, titik ibu kota, atau garis sungai) yang mewakili objek di lapangan.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Tata Warna Peta', arti: 'Penggunaan warna khusus untuk menggambarkan keadaan alam, seperti biru untuk perairan, hijau untuk dataran rendah, dan cokelat untuk dataran tinggi.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Peta Sisipan (<i>Inset</i>)', arti: 'Peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
-  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Letak Geografis', arti: 'Letak suatu wilayah berdasarkan kenyataannya di permukaan Bumi, yaitu Indonesia berada di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik.' },
+  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Letak Geografis', arti: 'Letak suatu wilayah berdasarkan kenyataannya di permukaan bumi, yaitu Indonesia berada di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik.' },
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Letak Astronomis', arti: 'Letak suatu wilayah berdasarkan garis lintang dan garis bujur; Indonesia terletak pada 6° LU – 11° LS dan 95° BT – 141° BT.' },
-  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Lintang', arti: 'Garis khayal mendatar (horizontal) di permukaan Bumi yang digunakan untuk menentukan letak utara-selatan dan pembagian iklim.' },
+  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Lintang', arti: 'Garis khayal mendatar (horizontal) di permukaan bumi yang digunakan untuk menentukan letak utara-selatan dan pembagian iklim.' },
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Bujur', arti: 'Garis khayal tegak (vertikal) dari kutub utara ke kutub selatan yang digunakan untuk menentukan letak barat-timur dan pembagian zona waktu (WIB, WITA, WIT).' },
-  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Khatulistiwa (Ekuator)', arti: 'Garis lintang 0° yang membelah Bumi menjadi belahan utara dan selatan, melewati wilayah Indonesia sehingga beriklim tropis.' },
+  { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Garis Khatulistiwa (Ekuator)', arti: 'Garis lintang 0° yang membelah bumi menjadi belahan utara dan selatan, melewati wilayah Indonesia sehingga beriklim tropis.' },
   { kat: 'b', katLabel: 'B. Letak Geografis', istilah: 'Negara Kepulauan (<i>Archipelago</i>)', arti: 'Negara yang wilayahnya terdiri atas kumpulan ribuan pulau yang dihubungkan oleh perairan laut, seperti Indonesia yang memiliki 17.380 pulau.' },
-  { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Negara Maritim', arti: 'Negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan kekayaan lautnya untuk kesejahteraan rakyat, perdagangan, serta pertahanan.' },
-  { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Negara Agraris', arti: 'Negara yang sebagian besar penduduknya bermata pencaharian di bidang pertanian, perkebunan, dan bercocok tanam.' },
-  { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Cincin Api Pasifik (<i>Ring of Fire</i>)', arti: 'Jalur rangkaian gunung berapi aktif yang melintasi Indonesia; selain berisiko erupsi, abu vulkaniknya menyuburkan tanah pertanian.' },
-  { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: 'Akulturasi', arti: 'Percampuran dua kebudayaan atau lebih yang saling bertemu dan memengaruhi tanpa menghilangkan ciri khas budaya asli.' },
+  { kat: 'c', katLabel: 'C. Maritim dan Agraris', istilah: 'Negara Maritim', arti: 'Negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan kekayaan lautnya untuk kesejahteraan rakyat, perdagangan, serta pertahanan.' },
+  { kat: 'c', katLabel: 'C. Maritim dan Agraris', istilah: 'Negara Agraris', arti: 'Negara yang sebagian besar penduduknya bermata pencaharian di bidang pertanian, perkebunan, dan bercocok tanam.' },
+  { kat: 'c', katLabel: 'C. Maritim dan Agraris', istilah: 'Cincin Api Pasifik (<i>Ring of Fire</i>)', arti: 'Jalur rangkaian gunung berapi aktif yang melintasi Indonesia; selain berisiko erupsi, abu vulkaniknya menyuburkan tanah pertanian.' },
+  { kat: 'c', katLabel: 'C. Maritim dan Agraris', istilah: 'Akulturasi', arti: 'Percampuran dua kebudayaan atau lebih yang saling bertemu dan memengaruhi tanpa menghilangkan ciri khas budaya asli.' },
   { kat: 'c', katLabel: 'C. Maritim & Agraris', istilah: '<i>Subak</i>', arti: 'Sistem irigasi persawahan tradisional masyarakat Bali yang mengatur pembagian air secara adil dan harmonis dengan alam.' }
 ];
 
@@ -6765,17 +6765,17 @@ const POS_GATE_CONFIG = {
   'a-2': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
   'a-3': { type: 'interactive', targetCount: 7, label: 'Amati 7 Komponen Peta di atas dulu' },
   'a-4': { type: 'interactive', targetCount: 2, label: 'Coba geser Penggaris Skala minimal 2 kali' },
-  'a-5': { type: 'timer', waitSeconds: 35, labelTimer: 'Baca Ringkasan Sub Materi A dulu' },
+  'a-5': { type: 'timer', waitSeconds: 35, labelTimer: 'Baca Ringkasan Submateri A dulu' },
   'b-1': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
-  'b-2': { type: 'interactive', targetCount: 4, label: 'Klik ke-4 tombol Posisi Geografis di atas' },
-  'b-3': { type: 'timer', waitSeconds: 60, labelTimer: 'Baca materi Batas & Kepulauan RI dulu' },
-  'b-4': { type: 'interactive', targetCount: 4, label: 'Buka semua 4 Kartu Sebab-Akibat di atas' },
-  'b-5': { type: 'timer', waitSeconds: 35, labelTimer: 'Baca Ringkasan Sub Materi B dulu' },
+  'b-2': { type: 'interactive', targetCount: 4, label: 'Klik keempat tombol Posisi Geografis di atas' },
+  'b-3': { type: 'timer', waitSeconds: 60, labelTimer: 'Baca materi Batas dan Kepulauan RI dulu' },
+  'b-4': { type: 'interactive', targetCount: 4, label: 'Buka semua empat Kartu Sebab-Akibat di atas' },
+  'b-5': { type: 'timer', waitSeconds: 35, labelTimer: 'Baca Ringkasan Submateri B dulu' },
   'c-1': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
-  'c-2': { type: 'interactive', targetCount: 7, label: 'Klik semua 7 chip Manfaat Laut di atas' },
+  'c-2': { type: 'interactive', targetCount: 7, label: 'Klik semua tujuh chip Manfaat Laut di atas' },
   'c-3': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
   'c-4': { type: 'timer', waitSeconds: 60, labelTimer: 'Baca perbandingan Maritim vs Agraris dulu' },
-  'c-5': { type: 'timer', waitSeconds: 45, labelTimer: 'Baca Ringkasan & Kelestarian Alam dulu' }
+  'c-5': { type: 'timer', waitSeconds: 45, labelTimer: 'Baca Ringkasan dan Kelestarian Alam dulu' }
 };
 
 function _loadPosGateState() {
