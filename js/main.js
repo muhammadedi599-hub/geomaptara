@@ -2237,7 +2237,7 @@ function switchMapLayer(layerName) {
     if (bimoBubble) bimoBubble.innerHTML = 'Klik pulau di peta atau tombol pulau di bawah untuk melihat profil 7 Pulau Besar! <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-inline">';
     if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconnunjuk.png" alt="Tunjuk" class="icon-nunjuk-inline"> Klik <b>pulau di peta</b> atau tombol pulau di atas untuk melihat informasi geografis &amp; mengoleksi Stempel Paspor!';
   } else if (layerName === 'zonawaktu') {
-    if (bimoBubble) bimoBubble.innerHTML ='Indonesia terbagi menjadi <b>3 Zona Waktu (WIB, WITA, WIT)</b>! Coba geser slider jam di bawah peta!';
+    if (bimoBubble) bimoBubble.innerHTML = 'Indonesia terbagi menjadi tiga zona waktu (WIB, WITA, WIT). Coba geser <i>slider</i> jam di bawah peta.';
     if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconjam.png" alt="Jam" class="icon-jam-inline"> <b>Biru = WIB (UTC+7)</b> • <b>Kuning = WITA (UTC+8)</b> • <b>Ungu = WIT (UTC+9)</b>. Geser slider jam di bawah untuk simulasi!';
     updateTimezoneSimulator(document.getElementById('tz-hour-slider')?.value || 7);
   } else if (layerName === 'astronomis') {
@@ -2252,15 +2252,15 @@ function switchMapLayer(layerName) {
 /* ── LOGIKA LAYER 2: SIMULATOR 3 ZONA WAKTU ── */
 function getPeriodInfo(hour) {
   const h = ((hour % 24) + 24) % 24;
-  if (h >= 5 && h < 11) return { icon:'', label:'Pagi Hari'};
-  if (h >= 11 && h < 15) return { icon:'', label:'Siang Hari'};
-  if (h >= 15 && h < 18) return { icon:'', label:'Sore Hari'};
-  return { icon:'', label:'Malam Hari'};
+  if (h >= 5 && h < 11) return { icon:'', label:'Pagi hari'};
+  if (h >= 11 && h < 15) return { icon:'', label:'Siang hari'};
+  if (h >= 15 && h < 18) return { icon:'', label:'Sore hari'};
+  return { icon:'', label:'Malam hari'};
 }
 
 function formatHourStr(hour, minStr = '00') {
   const h = ((hour % 24) + 24) % 24;
-  return String(h).padStart(2, '0') + ':' + minStr;
+  return String(h).padStart(2, '0') + '.' + minStr;
 }
 
 function updateTimezoneSimulator(wibHourVal, customMinStr = '00') {
@@ -2290,11 +2290,11 @@ function updateTimezoneSimulator(wibHourVal, customMinStr = '00') {
     let activity = 'sedang beraktivitas';
     if (wibH >= 6 && wibH <= 7) activity = 'bersiap berangkat ke sekolah';
     else if (wibH >= 8 && wibH <= 12) activity = 'sedang belajar di kelas';
-    else if (wibH >= 13 && wibH <= 16) activity = 'pulang sekolah & bermain';
-    else if (wibH >= 18 && wibH <= 20) activity = 'makan malam & belajar malam';
+    else if (wibH >= 13 && wibH <= 16) activity = 'pulang sekolah dan bermain';
+    else if (wibH >= 18 && wibH <= 20) activity = 'makan malam dan belajar malam';
     else if (wibH >= 21 || wibH <= 4) activity = 'sedang tidur nyenyak';
 
-    storyEl.innerHTML = `<b>Kata Tara:</b> Saat anak-anak di <b>Jakarta &amp; Sumatra (WIB)</b> pukul <b>${formatHourStr(wibH, customMinStr)} (${pWib.label})</b> ${activity}, teman-teman di <b>Bali, Kalimantan Timur, &amp; Sulawesi (WITA)</b> sudah pukul <b>${formatHourStr(witaH, customMinStr)} (${pWita.label})</b>, dan di <b>Maluku &amp; Papua (WIT)</b> sudah pukul <b>${formatHourStr(witH, customMinStr)} (${pWit.label})</b>!`;
+    storyEl.innerHTML = `<b>Kata Tara:</b> Saat anak-anak di Jakarta dan Sumatra (WIB) pukul ${formatHourStr(wibH, customMinStr)} (${pWib.label.toLowerCase()}) ${activity}, teman-teman di Bali, Kalimantan Timur, dan Sulawesi (WITA) sudah pukul ${formatHourStr(witaH, customMinStr)} (${pWita.label.toLowerCase()}), dan di Maluku dan Papua (WIT) sudah pukul ${formatHourStr(witH, customMinStr)} (${pWit.label.toLowerCase()}).`;
   }
 }
 
@@ -5552,7 +5552,7 @@ function devCompleteAllMissions() {
   if (typeof initLevelSystem === 'function') initLevelSystem();
   if (typeof renderAllKuisLaunchpads === 'function') renderAllKuisLaunchpads();
   refreshPencapaian();
-  _showDevFeedback('Semua misi, 7 pulau, kuis, dan Sertifikat Emas sudah terbuka!');
+  _showDevFeedback('Semua misi, tujuh pulau, kuis, dan Sertifikat Emas sudah terbuka.');
 }
 
 function devSimulateEvaluasi() {
@@ -5653,7 +5653,7 @@ const TUTORIAL_STEPS = [
   },
   {
     img: 'bawa buku.webp',
-    title: 'Menu Belajar (7 Pos) <img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline">',
+    title: 'Menu Belajar (Tujuh Pos) <img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline">',
     msg: 'Di menu Belajar, kamu akan menyelesaikan tujuh pos materi secara bertahap tentang komponen peta, letak geografis, dan kekayaan Indonesia. Setiap submateri dilengkapi <i>mini game</i> dan kuis.',
     target: '.card-belajar'
   },
@@ -6125,18 +6125,18 @@ const LEVEL_A_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title: 'Yeay, Bioskop Peta Selesai! <img src="iconapp/iconrollonvideo.png" alt="Video" class="icon-video-title">',
-    msg: 'Keren sekali! Kamu sudah menyimak video pembelajaran dan kosakata baru. Sekarang Pos 2: Cerita dan Materi Inti telah terbuka.',
+    msg: 'Keren sekali! Kamu sudah menyimak video pembelajaran dan kosakata baru. Sekarang Pos 2 (cerita dan materi inti) telah terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-materi1',
-    nextBtnText: 'Lanjut ke Pos 2 (Materi Inti) ➔'
+    nextBtnText: 'Lanjut ke Pos 2 (materi inti) ➔'
   },
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
     title: 'Hebat, Pemahaman Mantap! <img src="iconapp/iconbukuterbuka.png" alt="Buku" class="icon-buku-inline">',
-    msg: 'Bagus sekali! Sekarang kamu sudah menganalisis cerita Raka dan Siti tentang fungsi peta. Ayo lanjut ke Pos 3: Eksplorasi Tujuh Komponen Peta.',
+    msg: 'Bagus sekali! Sekarang kamu sudah menganalisis cerita Raka dan Siti tentang fungsi peta. Ayo lanjut ke Pos 3 (eksplorasi tujuh komponen peta).',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-komponen',
-    nextBtnText: 'Lanjut ke Pos 3 (Komponen Peta) ➔'
+    nextBtnText: 'Lanjut ke Pos 3 (komponen peta) ➔'
   },
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
@@ -6144,7 +6144,7 @@ const LEVEL_A_DATA = {
     msg: 'Bagus sekali! Kamu sudah mengenal tujuh komponen penting dalam peta. Sekarang giliran mencoba simulasi skala di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-cara',
-    nextBtnText: 'Lanjut ke Pos 4 (Simulasi Skala) ➔'
+    nextBtnText: 'Lanjut ke Pos 4 (simulasi skala) ➔'
   },
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
@@ -6152,15 +6152,15 @@ const LEVEL_A_DATA = {
     msg: 'Mantap! Kamu sudah paham cara membaca arah, simbol, dan rumus skala. Mari tinjau ringkasan singkat sebelum bermain teka-teki silang.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-ringkasan',
-    nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
+    nextBtnText: 'Lanjut ke Pos 5 (ringkasan) ➔'
   },
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
     title: 'Ringkasan Dikuasai! <img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline">',
-    msg: 'Semua poin penting sudah kamu kuasai dengan baik. Sekarang saatnya menguji ketangkasanmu di Teka-Teki Silang (TTS) Komponen Peta.',
+    msg: 'Semua poin penting sudah kamu kuasai dengan baik. Sekarang saatnya menguji ketangkasanmu di teka-teki silang (TTS) komponen peta.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-a-game',
-    nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
+    nextBtnText: 'Buka teka-teki silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
   },
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
@@ -6168,15 +6168,15 @@ const LEVEL_A_DATA = {
     msg: 'Wah, jempolan! Seluruh kata kunci komponen peta berhasil kamu pecahkan. Pos kuis akhir sekarang resmi terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-a-kuis',
-    nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
+    nextBtnText: 'Menuju kuis akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
     badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI A TUNTAS!',
     title: 'Selamat, Master Peta! <img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline">',
-    msg: 'Selamat! Kamu berhasil menuntaskan seluruh tantangan di Submateri A. Lencana Bintang Ahli Membaca Peta resmi kamu peroleh.',
+    msg: 'Selamat! Kamu berhasil menuntaskan seluruh tantangan di Submateri A. Lencana bintang ahli membaca peta resmi kamu peroleh.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-a-ringkasan',
-    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6184,18 +6184,18 @@ const LEVEL_B_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title:'Penjelajah Globe Hebat!',
-    msg: 'Keren! Kamu sudah menganalisis cerita Dafa tentang arti letak geografis. Yuk, lanjut ke Pos 2: Posisi Silang Indonesia di Dunia.',
+    msg: 'Keren! Kamu sudah menganalisis cerita Dafa tentang arti letak geografis. Yuk, lanjut ke Pos 2 (posisi silang Indonesia di dunia).',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-posisi',
-    nextBtnText: 'Lanjut ke Pos 2 (Posisi RI) ➔'
+    nextBtnText: 'Lanjut ke Pos 2 (posisi RI) ➔'
   },
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
     title: 'Ahli Persilangan Dunia! <img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline">',
-    msg: 'Mantap! Kamu sudah mengamati posisi Indonesia di antara dua benua dan dua samudra. Sekarang Pos 3: Batas Wilayah dan Kepulauan telah terbuka.',
+    msg: 'Mantap! Kamu sudah mengamati posisi Indonesia di antara dua benua dan dua samudra. Sekarang Pos 3 (batas wilayah dan kepulauan) telah terbuka.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-batas',
-    nextBtnText: 'Lanjut ke Pos 3 (Batas Wilayah) ➔'
+    nextBtnText: 'Lanjut ke Pos 3 (batas wilayah) ➔'
   },
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
@@ -6203,7 +6203,7 @@ const LEVEL_B_DATA = {
     msg: 'Mantap! Kamu sudah mengenal batas empat penjuru mata angin dan fakta negara kepulauan. Ayo pelajari pengaruhnya di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-pengaruh',
-    nextBtnText: 'Lanjut ke Pos 4 (Pengaruh) ➔'
+    nextBtnText: 'Lanjut ke Pos 4 (pengaruh) ➔'
   },
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
@@ -6211,23 +6211,23 @@ const LEVEL_B_DATA = {
     msg: 'Hebat! Kamu sudah menalar hubungan garis khatulistiwa, angin muson, dan gunung berapi. Yuk, baca ringkasannya di Pos 5.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-ringkasan',
-    nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
+    nextBtnText: 'Lanjut ke Pos 5 (ringkasan) ➔'
   },
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
     title: 'Ringkasan Sub B Dikuasai! <img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline">',
-    msg: 'Semua konsep letak geografis sudah di tanganmu. Sekarang waktunya menaklukkan Teka-Teki Silang (TTS) di Pos 6.',
+    msg: 'Semua konsep letak geografis sudah di tanganmu. Sekarang waktunya menaklukkan teka-teki silang (TTS) di Pos 6.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-b-game',
-    nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
+    nextBtnText: 'Buka teka-teki silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
   },
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
     title: 'Juara TTS Geografis! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Hebat sekali! Semua kata kunci letak geografis Indonesia terjawab benar. Kuis Akhir Submateri B kini terbuka.',
+    msg: 'Hebat sekali! Semua kata kunci letak geografis Indonesia terjawab benar. Kuis akhir Submateri B kini terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-b-kuis',
-    nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
+    nextBtnText: 'Menuju kuis akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
     badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI B TUNTAS!',
@@ -6235,7 +6235,7 @@ const LEVEL_B_DATA = {
     msg: 'Hebat! Seluruh tantangan Submateri B tentang letak geografis Indonesia berhasil kamu selesaikan.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-b-ringkasan',
-    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6243,10 +6243,10 @@ const LEVEL_C_DATA = {
   1: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 1 Tuntas!',
     title: 'Pelaut Nusantara Tangguh! <img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline">',
-    msg: 'Bagus sekali! Kamu sudah menganalisis cerita Bayu dan mengenal lima ciri negara maritim. Yuk, lanjut ke Pos 2: Tujuh Manfaat Laut.',
+    msg: 'Bagus sekali! Kamu sudah menganalisis cerita Bayu dan mengenal lima ciri negara maritim. Yuk, lanjut ke Pos 2 (tujuh manfaat laut).',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-c-manfaat',
-    nextBtnText: 'Lanjut ke Pos 2 (Manfaat Laut) ➔'
+    nextBtnText: 'Lanjut ke Pos 2 (manfaat laut) ➔'
   },
   2: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 2 Tuntas!',
@@ -6254,7 +6254,7 @@ const LEVEL_C_DATA = {
     msg: 'Keren! Ketujuh manfaat laut Indonesia sudah kamu pelajari. Sekarang mari kita ke daratan untuk mengenal negara agraris di Pos 3.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-agraris',
-    nextBtnText: 'Lanjut ke Pos 3 (Negara Agraris) ➔'
+    nextBtnText: 'Lanjut ke Pos 3 (negara agraris) ➔'
   },
   3: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 3 Tuntas!',
@@ -6262,7 +6262,7 @@ const LEVEL_C_DATA = {
     msg: 'Tepat sekali! Kamu sudah memahami rahasia kesuburan tanah akibat abu vulkanik gunung berapi. Sekarang bandingkan negara maritim dan agraris di Pos 4.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-c-vs',
-    nextBtnText: 'Lanjut ke Pos 4 (Perbandingan) ➔'
+    nextBtnText: 'Lanjut ke Pos 4 (perbandingan) ➔'
   },
   4: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 4 Tuntas!',
@@ -6270,7 +6270,7 @@ const LEVEL_C_DATA = {
     msg: 'Mantap! Kamu berhasil membandingkan ciri negara maritim dan negara agraris. Mari simak ringkasan di Pos 5.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-ringkasan',
-    nextBtnText: 'Lanjut ke Pos 5 (Ringkasan) ➔'
+    nextBtnText: 'Lanjut ke Pos 5 (ringkasan) ➔'
   },
   5: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 5 Tuntas!',
@@ -6278,15 +6278,15 @@ const LEVEL_C_DATA = {
     msg: 'Seluruh rangkuman maritim dan agraris sudah kamu kuasai. Sekarang waktunya bermain teka-teki silang di Pos 6.',
     mascot: 'assets/maskot/terbang menghadap ke kiri.webp',
     nextTarget: 'mt-sec-c-game',
-    nextBtnText: 'Buka Teka-Teki Silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
+    nextBtnText: 'Buka teka-teki silang <img src="iconapp/icongame.png" alt="Game" class="icon-game-inline"> ➔'
   },
   6: {
     badge: '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-bintang-inline"> Pos 6 Tuntas!',
     title: 'Juara TTS Maritim dan Agraris! <img src="iconapp/icongame.png" alt="Game" class="icon-game-title">',
-    msg: 'Jempolan! Seluruh kata pada TTS Maritim dan Agraris berhasil kamu pecahkan. Kuis Evaluasi Submateri C kini terbuka.',
+    msg: 'Jempolan! Seluruh kata pada TTS maritim dan agraris berhasil kamu pecahkan. Kuis evaluasi Submateri C kini terbuka.',
     mascot: 'assets/maskot/yeay benar.webp',
     nextTarget: 'mt-sec-c-kuis',
-    nextBtnText: 'Menuju Kuis Akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
+    nextBtnText: 'Menuju kuis akhir <img src="iconapp/icontask.png" alt="Kuis" class="icon-task-inline"> ➔'
   },
   7: {
     badge: '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> SUBMATERI C TUNTAS!',
@@ -6294,7 +6294,7 @@ const LEVEL_C_DATA = {
     msg: 'Selamat! Kamu berhasil menuntaskan seluruh pos di Submateri C. Jangan lupa cek perkembanganmu di menu Pencapaian.',
     mascot: 'assets/maskot/pose jempol bagus.webp',
     nextTarget: 'mt-sec-c-ringkasan',
-    nextBtnText: 'Selesai dan Rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
+    nextBtnText: 'Selesai dan rayakan! <img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline">'
   }
 };
 
@@ -6551,7 +6551,7 @@ function completeMateriLevel(sub, lvl) {
     if (titleEl) titleEl.innerHTML = info.title;
     if (msgEl) msgEl.textContent = info.msg;
     if (imgEl) imgEl.src = info.mascot;
-    if (nextBtn) nextBtn.innerHTML = info.nextBtnText || 'Lanjut Petualangan ➔';
+    if (nextBtn) nextBtn.innerHTML = info.nextBtnText || 'Lanjut petualangan ➔';
 
     if (overlay) {
       overlay.style.display = 'flex';
@@ -6763,7 +6763,7 @@ function renderGlosarium() {
 const POS_GATE_CONFIG = {
   'a-1': { type: 'video_timer', waitSeconds: 60, labelWaitClick: 'Putar Video Pembelajaran di atas dulu ya!', labelTimer: 'Tonton video minimal 1 menit' },
   'a-2': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
-  'a-3': { type: 'interactive', targetCount: 7, label: 'Amati 7 Komponen Peta di atas dulu' },
+  'a-3': { type: 'interactive', targetCount: 7, label: 'Amati tujuh komponen peta di atas dulu' },
   'a-4': { type: 'interactive', targetCount: 2, label: 'Coba geser Penggaris Skala minimal 2 kali' },
   'a-5': { type: 'timer', waitSeconds: 35, labelTimer: 'Baca Ringkasan Submateri A dulu' },
   'b-1': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
