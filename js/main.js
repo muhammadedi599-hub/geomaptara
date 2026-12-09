@@ -666,7 +666,7 @@ const UNSUR = {
   legenda: { title: '<img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline"> Legenda/Keterangan', desc: 'Legenda menjelaskan keterangan simbol-simbol pada suatu peta. Dengan legenda, kita bisa memahami arti setiap warna, garis, atau simbol yang ada di dalam peta.' },
   skala: { title: '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Skala Peta', desc: 'Skala adalah perbandingan ukuran besarnya gambar di peta dengan keadaan yang sebenarnya di lapangan. Contoh: skala 1:425.000 artinya setiap 1 cm di peta mewakili 425.000 cm atau 4,25 km sebenarnya.' },
   kompas: { title: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> Arah Mata Angin', desc: 'Arah mata angin berfungsi sebagai alat bantu untuk menentukan orientasi arah dari peta (utara, selatan, barat, dan timur). Biasanya huruf U menunjuk ke arah atas.' },
-  garis: { title: '<img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline"> Simbol & Garis Koordinat', desc: 'Simbol adalah tanda pada peta untuk mewakili kondisi sesungguhnya (contoh: simbol gunung, sungai, kota provinsi, kabupaten). Sedangkan garis lintang dan garis bujur membantu menentukan koordinat lokasi.' },
+  garis: { title: '<img src="iconapp/iconpin.png" alt="Pin" class="icon-pin-inline"> Simbol dan Garis Koordinat', desc: 'Simbol adalah tanda pada peta untuk mewakili kondisi sesungguhnya (contoh: simbol gunung, sungai, kota provinsi, kabupaten). Sedangkan garis lintang dan garis bujur membantu menentukan koordinat lokasi.' },
   tatawarna: { title:'Tata Warna', desc:'Tata warna adalah penjelasan simbol warna sebagai penggambaran keadaan tempat di sebuah peta. Warna biru untuk wilayah perairan, hijau untuk dataran rendah, dan kuning sampai coklat untuk dataran tinggi.'},
   sisipan: { title:'Peta Sisipan', desc:'Peta sisipan adalah peta yang lebih detail atau menunjukkan posisi wilayah pada peta utama yang lebih luas. Misalnya peta Pulau Jawa yang disisipkan di pojok Peta Provinsi Jawa Tengah.'}
 };
@@ -942,9 +942,9 @@ const PULAU_INFO = {
   'Kalimantan': {
     emoji: '',
     tagline: 'Pulau Terbesar Ketiga di Dunia',
-    letak: 'Di sebelah utara berbatasan dengan Laut Cina Selatan, di selatan dengan Laut Jawa, di barat dengan Laut Natuna dan Selat Karimata, dan di timur dengan Selat Makassar.',
+    letak: 'Di sebelah utara berbatasan dengan Laut China Selatan, di selatan dengan Laut Jawa, di barat dengan Laut Natuna dan Selat Karimata, dan di timur dengan Selat Makassar.',
     geografi: 'Dibagi tiga negara: Indonesia (Kalimantan), Malaysia (Sabah dan Sarawak), dan Brunei Darussalam. Bagian Indonesia adalah yang terluas.',
-    fakta: ['Utara: Laut Cina Selatan', 'Selatan: Laut Jawa', 'Barat: Laut Natuna dan Selat Karimata', 'Timur: Selat Makassar', '<img src="iconapp/iconorangutan.png" alt="Orangutan" class="icon-fauna-inline"> Rumah orangutan dan bekantan', '70% hutan hujan tropis', 'Sungai Kapuas (1.143 km), sungai terpanjang di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±539.460 km²'],
+    fakta: ['Utara: Laut China Selatan', 'Selatan: Laut Jawa', 'Barat: Laut Natuna dan Selat Karimata', 'Timur: Selat Makassar', '<img src="iconapp/iconorangutan.png" alt="Orangutan" class="icon-fauna-inline"> Rumah orangutan dan bekantan', '70% hutan hujan tropis', 'Sungai Kapuas (1.143 km), sungai terpanjang di Indonesia', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±539.460 km²'],
     provinsi: '5 provinsi: Kalbar, Kalteng, Kalsel, Kaltim (Ibu Kota Nusantara), Kaltara'
   },
   'Sulawesi': {
@@ -1740,7 +1740,7 @@ const ASTRO_PINS_DATA = {
     lon: 109.34, lat: 0.0,
     icon:'', label:'Tugu Khatulistiwa (0°)',
     badge:'GARIS KHATULISTIWA (LINTANG 0°)',
-    title: 'Tugu Khatulistiwa (Pontianak & Bonjol) – Lintang 0°',
+    title: 'Tugu Khatulistiwa (Pontianak dan Bonjol) – Lintang 0°',
     desc: 'Garis khatulistiwa (ekuator 0°) membelah bumi menjadi belahan utara dan selatan. Di Indonesia, garis ini melewati Bonjol (Sumatra Barat), Pontianak (Kalimantan Barat), Sulawesi Tengah, dan Halmahera (Maluku Utara). Akibatnya, Indonesia beriklim tropis dengan sinar matahari sepanjang tahun dan hanya memiliki dua musim (hujan dan kemarau).'
   },
   utara: {
@@ -1767,15 +1767,15 @@ const ASTRO_PINS_DATA = {
     icon:'', label:'95° BT (Sabang)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING BARAT (95° BT)',
     title: 'Ujung Barat Nusantara – 95° Bujur Timur',
-    desc: 'Batas paling barat kepulauan Indonesia berada pada garis bujur 95° Bujur Timur (BT) di ujung barat Aceh (Pulau Breueh dan Sabang). Dari titik inilah ungkapan "Dari Sabang sampai Merauke" dimulai.'
+    desc: 'Batas paling barat kepulauan Indonesia berada pada garis bujur 95° bujur timur (BT) di ujung barat Aceh (Pulau Breueh dan Sabang). Dari titik inilah ungkapan "Dari Sabang sampai Merauke" dimulai.'
   },
   timur: {
     id: 'timur',
     lon: 141.0, lat: -7.50,
     icon:'', label:'141° BT (Merauke)',
     badge: '<img src="iconapp/iconkompas.png" alt="Kompas" class="icon-kompas-inline"> BATAS ASTRONOMIS PALING TIMUR (141° BT)',
-    title: 'Perbatasan Merauke & Jayapura (Papua) – 141° Bujur Timur',
-    desc: 'Batas paling timur Indonesia adalah garis lurus vertikal pada koordinat 141° Bujur Timur (BT) yang memisahkan wilayah Papua (Indonesia) dengan negara tetangga Papua Nugini. Rentang 95°BT hingga 141°BT (46° bujur) inilah yang membuat Indonesia memiliki tiga zona waktu.'
+    title: 'Perbatasan Merauke dan Jayapura (Papua) – 141° Bujur Timur',
+    desc: 'Batas paling timur Indonesia adalah garis lurus vertikal pada koordinat 141° bujur timur (BT) yang memisahkan wilayah Papua (Indonesia) dengan negara tetangga Papua Nugini. Rentang 95°BT hingga 141°BT (46° bujur) inilah yang membuat Indonesia memiliki tiga zona waktu.'
   }
 };
 
@@ -1788,7 +1788,7 @@ const VOLCANO_POTENSI_DATA = [
     icon: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline">',
     shortName: 'Gn. Kerinci',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> GUNUNG BERAPI TERTINGGI DI INDONESIA • 3.805 M',
-    title: 'Gunung Kerinci (Sumatra Barat & Jambi)',
+    title: 'Gunung Kerinci (Sumatra Barat dan Jambi)',
     desc: 'Gunung berapi aktif tertinggi di Indonesia (3.805 mdpl) di jajaran Pegunungan Bukit Barisan. Abu vulkanik Gunung Kerinci membuat tanah di lerengnya sangat subur sehingga menjadi perkebunan teh dan kopi Kayu Aro yang terkenal di dunia.',
     meta:'Kaitan Agraris: Menyuburkan lahan perkebunan teh, kopi, dan kayu manis di Sumatra.'
   },
@@ -1810,7 +1810,7 @@ const VOLCANO_POTENSI_DATA = [
     icon: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline">',
     shortName: 'Gn. Merapi',
     tag: '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> GUNUNG BERAPI PALING AKTIF • 2.930 M',
-    title: 'Gunung Merapi (Jawa Tengah & DI Yogyakarta)',
+    title: 'Gunung Merapi (Jawa Tengah dan DI Yogyakarta)',
     desc: 'Salah satu gunung berapi paling aktif di dunia. Meskipun warga harus selalu waspada saat erupsi, material abu vulkanik Gunung Merapi membawa mineral alami yang membuat tanah persawahan dan kebun sayur di sekitarnya sangat subur.',
     meta:'Jawaban Soal HOTS: Abu vulkanik gunung berapi menyuburkan tanah sehingga lerengnya menjadi pusat kegiatan agraris.'
   },
@@ -1874,11 +1874,11 @@ const VOLCANO_POTENSI_DATA = [
     type: 'maritim',
     lon: 108.00, lat: 4.00,
     icon:'',
-    shortName: 'Migas & Ikan Natuna',
+    shortName: 'Migas dan Ikan Natuna',
     tag: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline"> POTENSI NEGARA MARITIM • SUMBER DAYA LEPAS PANTAI',
-    title: 'Laut Natuna (Perikanan & Migas Lepas Pantai)',
+    title: 'Laut Natuna (Perikanan dan Migas Lepas Pantai)',
     desc: 'Perairan strategis di sebelah barat Kalimantan yang menyimpan cadangan gas alam terbesar serta kekayaan ikan laut lepas. Menunjukkan manfaat laut Indonesia sebagai sumber energi dan pangan.',
-    meta: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline"> Manfaat Laut #1 & #5: Sumber ikan laut melimpah serta cadangan minyak dan gas bumi lepas pantai.'
+    meta: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline"> Manfaat Laut #1 dan #5: Sumber ikan laut melimpah serta cadangan minyak dan gas bumi lepas pantai.'
   },
   {
     id: 'rajaampat',
@@ -1886,19 +1886,19 @@ const VOLCANO_POTENSI_DATA = [
     lon: 130.51, lat: -0.50,
     icon:'',
     shortName: 'Bahari Raja Ampat',
-    tag: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline"> POTENSI NEGARA MARITIM • WISATA & PENELITIAN LAUT',
+    tag: '<img src="iconapp/iconjangkar.png" alt="Jangkar" class="icon-jangkar-inline"> POTENSI NEGARA MARITIM • WISATA DAN PENELITIAN LAUT',
     title: 'Kepulauan Raja Ampat (Papua Barat Daya)',
-    desc: 'Rumah bagi 75% spesies terumbu karang dunia! Menjadi bukti nyata kekayaan Indonesia sebagai Negara Maritim untuk wisata bahari kelas dunia sekaligus laboratorium penelitian ilmu kelautan.',
-    meta:'Manfaat Laut #2 & #7: Tempat wisata bahari dan sumber penelitian ekosistem kelautan.'
+    desc: 'Rumah bagi 75% spesies terumbu karang dunia, menjadi bukti nyata kekayaan Indonesia sebagai negara maritim untuk wisata bahari kelas dunia sekaligus laboratorium penelitian ilmu kelautan.',
+    meta:'Manfaat Laut #2 dan #7: Tempat wisata bahari dan sumber penelitian ekosistem kelautan.'
   },
   {
     id: 'lumbungpadi',
     type: 'agraris',
     lon: 107.60, lat: -6.50,
     icon:'',
-    shortName: 'Lumbung Padi & Sawah',
+    shortName: 'Lumbung Padi dan Sawah',
     tag:'POTENSI NEGARA AGRARIS • DATARAN RENDAH SUBUR',
-    title: 'Dataran Rendah & Persawahan Subur Nusantara',
+    title: 'Dataran Rendah dan Persawahan Subur Nusantara',
     desc: 'Pada tata warna peta, wilayah dataran rendah digambarkan dengan warna hijau. Di sinilah sungai-sungai membawa endapan tanah vulkanik sehingga menjadi hamparan sawah penghasil beras utama bagi rakyat Indonesia.',
     meta:'Ciri Negara Agraris: Memiliki lahan sawah luas dan masyarakatnya bercocok tanam.'
   }
@@ -2234,18 +2234,18 @@ function switchMapLayer(layerName) {
   const bimoBubble = document.getElementById('map-bimo-bubble');
   const hintBar = document.getElementById('map-hint-bar');
   if (layerName === 'pulau') {
-    if (bimoBubble) bimoBubble.innerHTML = 'Klik pulau di peta atau tombol pulau di bawah untuk melihat profil 7 Pulau Besar! <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-inline">';
-    if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconnunjuk.png" alt="Tunjuk" class="icon-nunjuk-inline"> Klik <b>pulau di peta</b> atau tombol pulau di atas untuk melihat informasi geografis &amp; mengoleksi Stempel Paspor!';
+    if (bimoBubble) bimoBubble.innerHTML = 'Klik pulau di peta atau tombol pulau di bawah untuk melihat profil tujuh pulau besar. <img src="iconapp/iconpulau.png" alt="Pulau" class="icon-pulau-inline">';
+    if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconnunjuk.png" alt="Tunjuk" class="icon-nunjuk-inline"> Klik pulau di peta atau tombol pulau di atas untuk melihat informasi geografis dan mengoleksi stempel paspor.';
   } else if (layerName === 'zonawaktu') {
     if (bimoBubble) bimoBubble.innerHTML = 'Indonesia terbagi menjadi tiga zona waktu (WIB, WITA, WIT). Coba geser <i>slider</i> jam di bawah peta.';
-    if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconjam.png" alt="Jam" class="icon-jam-inline"> <b>Biru = WIB (UTC+7)</b> • <b>Kuning = WITA (UTC+8)</b> • <b>Ungu = WIT (UTC+9)</b>. Geser slider jam di bawah untuk simulasi!';
+    if (hintBar) hintBar.innerHTML = '<img src="iconapp/iconjam.png" alt="Jam" class="icon-jam-inline"> <b>Biru = WIB (UTC+7)</b> • <b>Kuning = WITA (UTC+8)</b> • <b>Ungu = WIT (UTC+9)</b>. Geser <i>slider</i> jam di bawah untuk simulasi.';
     updateTimezoneSimulator(document.getElementById('tz-hour-slider')?.value || 7);
   } else if (layerName === 'astronomis') {
-    if (bimoBubble) bimoBubble.innerHTML = 'Lihat <b>Garis Khatulistiwa (0°)</b> berwarna merah menyala yang membelah Nusantara!';
-    if (hintBar) hintBar.innerHTML = 'Klik <b>5 Pin Titik Astronomis</b> di atas peta untuk mempelajari batas 6°LU–11°LS dan 95°BT–141°BT!';
+    if (bimoBubble) bimoBubble.innerHTML = 'Lihat garis khatulistiwa (0°) berwarna merah menyala yang membelah Nusantara.';
+    if (hintBar) hintBar.innerHTML = 'Klik lima pin titik astronomis di atas peta untuk mempelajari batas 6°LU–11°LS dan 95°BT–141°BT.';
   } else if (layerName === 'gunungapi') {
-    if (bimoBubble) bimoBubble.innerHTML = 'Inilah jalur <b>Cincin Api (<i>Ring of Fire</i>)</b> yang membuat tanah pertanian Indonesia sangat subur! <img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline">';
-    if (hintBar) hintBar.innerHTML = '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Klik <b>simbol segitiga merah (▲)</b> gunung berapi atau ikon potensi maritim/agraris di atas peta!';
+    if (bimoBubble) bimoBubble.innerHTML = 'Inilah jalur Cincin Api (<i>Ring of Fire</i>) yang membuat tanah pertanian Indonesia sangat subur. <img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline">';
+    if (hintBar) hintBar.innerHTML = '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Klik simbol segitiga merah (▲) gunung berapi atau ikon potensi maritim/agraris di atas peta.';
   }
 }
 
@@ -2563,7 +2563,7 @@ function renderRulerOverlayAndCalc() {
 
     // Update UI Kalkulator Skala
     if (statusEl) {
-      statusEl.innerHTML =`Pengukuran selesai: <b>${pt1.name} ➔ ${pt2.name}</b>! Coba tekan tombol <b>Zoom (+ / −)</b>untuk melihat perubahan skala &amp; cm!`;
+      statusEl.innerHTML = `Pengukuran selesai: <b>${pt1.name} ➔ ${pt2.name}</b>. Coba tekan tombol <i>Zoom</i> (+/−) untuk melihat perubahan skala dan cm.`;
     }
     updateRulerCalcPanel(pt1.name, pt2.name, realKm, zoomK);
   }
@@ -2663,14 +2663,14 @@ function drawRulerPin(x, y, letter, label, color, invScale = 1) {
    KUIS
 ============================================================ */
 const SOAL_BANK = [
-  { q: 'Apa yang dimaksud dengan legenda dalam peta?', opts: ['Nama peta di bagian atas', 'Kumpulan simbol beserta penjelasannya', 'Perbandingan jarak di peta dengan aslinya', 'Tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
-  { q: 'Indonesia terletak di antara dua samudra, yaitu...', opts: ['Atlantik & Pasifik', 'Hindia & Atlantik', 'Hindia & Pasifik', 'Arktik & Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
-  { q: 'Tanda arah mata angin/kompas dalam peta berfungsi untuk...', opts: ['Menunjukkan nama peta', 'Menjelaskan simbol warna', 'Menunjukkan orientasi/arah peta', 'Menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama utara agar pembaca tahu orientasi peta.' },
+  { q: 'Apa yang dimaksud dengan legenda dalam peta?', opts: ['nama peta di bagian atas', 'kumpulan simbol beserta penjelasannya', 'perbandingan jarak di peta dengan aslinya', 'tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
+  { q: 'Indonesia terletak di antara dua samudra, yaitu....', opts: ['Atlantik dan Pasifik', 'Hindia dan Atlantik', 'Hindia dan Pasifik', 'Arktik dan Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
+  { q: 'Tanda arah mata angin/kompas dalam peta berfungsi untuk....', opts: ['menunjukkan nama peta', 'menjelaskan simbol warna', 'menunjukkan orientasi/arah peta', 'menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama utara agar pembaca tahu orientasi peta.' },
   { q: 'Indonesia memiliki lebih dari berapa pulau?', opts: ['5.000 pulau', '10.000 pulau', '17.000 pulau', '20.000 pulau'], ans: 2, exp: 'Indonesia memiliki lebih dari 17.000 pulau, negara kepulauan terbesar di dunia.' },
-  { q: 'Skala 1:1.000.000 artinya...', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1 : 1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
-  { q: 'Pulau terbesar di Indonesia adalah...', opts: ['Jawa', 'Sumatra', 'Kalimantan', 'Papua'], ans: 3, exp: 'Papua adalah pulau terbesar di Indonesia (±786.000 km²), terbesar ke-2 di dunia.' },
-  { q: 'Indonesia berada di antara dua benua, yaitu...', opts: ['Asia & Amerika', 'Afrika & Australia', 'Asia & Australia', 'Eropa & Asia'], ans: 2, exp: 'Secara geografis Indonesia berada di antara Benua Asia (utara) dan Australia (selatan).' },
-  { q: 'Garis khatulistiwa (0°) melewati wilayah...', opts: ['Hanya Jawa', 'Hanya Papua', 'Beberapa pulau Indonesia', 'Hanya Kalimantan'], ans: 2, exp: 'Garis khatulistiwa melewati beberapa pulau Indonesia seperti Kalimantan, Sulawesi, dan Sumatra.' },
+  { q: 'Skala 1:1.000.000 artinya....', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1 : 1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
+  { q: 'Pulau terbesar di Indonesia adalah....', opts: ['Jawa', 'Sumatra', 'Kalimantan', 'Papua'], ans: 3, exp: 'Papua adalah pulau terbesar di Indonesia (±786.000 km²), terbesar ke-2 di dunia.' },
+  { q: 'Indonesia berada di antara dua benua, yaitu....', opts: ['Asia dan Amerika', 'Afrika dan Australia', 'Asia dan Australia', 'Eropa dan Asia'], ans: 2, exp: 'Secara geografis Indonesia berada di antara Benua Asia (utara) dan Australia (selatan).' },
+  { q: 'Garis khatulistiwa (0°) melewati wilayah....', opts: ['hanya Jawa', 'hanya Papua', 'beberapa pulau Indonesia', 'hanya Kalimantan'], ans: 2, exp: 'Garis khatulistiwa melewati beberapa pulau Indonesia seperti Kalimantan, Sulawesi, dan Sumatra.' },
 ];
 
 let soalList = [], soalIdx = 0, skor = 0, answered = false;
@@ -2757,8 +2757,8 @@ function tampilHasil() {
   let msg, sub, bimo;
   if (skor === 100) { msg ='Sempurna!'; sub ='Nilai penuh! Kamu juara Jelajah Nusantara!'; bimo ='Sempurna! Semua jawabanmu tepat, kamu juara!'; }
   else if (skor >= 80) { msg ='Bagus Sekali!'; sub ='Hampir sempurna! Terus pertahankan!'; bimo ='Bagus sekali! Sedikit lagi mencapai nilai sempurna!'; }
-  else if (skor >= 60) { msg ='Cukup Baik!'; sub ='Sudah bagus! Baca lagi materinya ya!'; bimo ='Sudah bagus! Pelajari lagi, pasti bisa lebih tinggi!'; }
-  else { msg = '<img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline"> Terus Belajar!'; sub = 'Jangan menyerah! Baca materi lagi lalu ulangi!'; bimo = 'Semangat! Baca materi dulu, lalu coba lagi ya!'; }
+  else if (skor >= 60) { msg ='Cukup Baik!'; sub ='Sudah bagus! Baca lagi materinya, ya!'; bimo ='Sudah bagus! Pelajari lagi, pasti bisa lebih tinggi!'; }
+  else { msg = '<img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline"> Terus Belajar!'; sub = 'Jangan menyerah! Baca materi lagi lalu ulangi!'; bimo = 'Semangat! Baca materi dulu, lalu coba lagi, ya!'; }
 
   document.getElementById('hasil-msg').innerHTML = msg;
   document.getElementById('hasil-sub').textContent = sub;
@@ -3084,7 +3084,7 @@ function ttsUpdateScore(sub, autoCheckCompletion) {
 
   const scoreEl = document.getElementById(cfg.scoreEl);
   if (scoreEl) {
-    scoreEl.textContent = `${correctWords} / ${cfg.words.length} kata benar`;
+    scoreEl.textContent = `${correctWords}/${cfg.words.length} kata benar`;
   }
 
   if (correctWords === cfg.words.length) {
@@ -3132,13 +3132,13 @@ function ttsCheck(sub) {
   if (anyWrong) {
     playSalah();
     if (resEl) {
-      resEl.innerHTML = 'Masih ada huruf yang berwarna merah. Ayo perbaiki atau klik <b><img src="iconapp/iconlampu.png" alt="Bantuan" class="icon-lampu-inline"> Bantuan Huruf</b>!';
+      resEl.innerHTML = 'Masih ada huruf yang berwarna merah. Ayo perbaiki atau klik <i><img src="iconapp/iconlampu.png" alt="Bantuan" class="icon-lampu-inline"> Bantuan Huruf</i>.';
       resEl.className = 'mga-result mga-result-show mga-result-warn';
     }
   } else if (!allFilled) {
     playBenar();
     if (resEl) {
-      resEl.innerHTML ='Huruf yang kamu isi sudah tepat! Yuk lengkapi kotak yang masih kosong!';
+      resEl.innerHTML = 'Huruf yang kamu isi sudah tepat. Yuk, lengkapi kotak yang masih kosong.';
       resEl.className = 'mga-result mga-result-show mga-result-ok';
     }
   }
@@ -3226,7 +3226,7 @@ const SOAL = {
     { q: 'Indonesia memiliki berapa jumlah pulau?', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
     { q: 'Garis khatulistiwa adalah garis yang....', o: ['membagi bumi menjadi barat dan timur', 'membagi bumi menjadi utara dan selatan', 'menunjukkan batas negara', 'menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah bumi menjadi belahan bumi utara dan belahan bumi selatan.' },
     { q: 'Di sebelah selatan Indonesia berbatasan dengan....', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
-    { q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° Lintang Utara (LU) sampai 11° Lintang Selatan (LS) dan 95° Bujur Timur (BT) sampai 141° Bujur Timur (BT).' },
+    { q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° lintang utara (LU) sampai 11° lintang selatan (LS) dan 95° bujur timur (BT) sampai 141° bujur timur (BT).' },
     { q: 'Salah satu pengaruh letak geografis Indonesia adalah....', o: ['Indonesia memiliki empat musim', 'Indonesia beriklim tropis dengan dua musim', 'Indonesia tidak pernah hujan', 'Indonesia selalu dingin sepanjang tahun'], j: 1, pembahasan: 'Karena berada di sekitar garis khatulistiwa dan diapit dua benua serta dua samudra, Indonesia beriklim tropis dengan dua musim: musim hujan dan musim kemarau.' },
     { q: 'Indonesia disebut negara kepulauan karena....', o: ['memiliki banyak gunung berapi', 'wilayahnya terdiri atas ribuan pulau', 'berada di dekat khatulistiwa', 'memiliki wilayah laut yang luas'], j: 1, pembahasan: 'Negara kepulauan (<i>archipelago</i>) adalah negara yang wilayahnya terdiri atas gugusan ribuan pulau yang dipisahkan dan dihubungkan oleh laut.' },
     { q: 'Di sebelah utara Indonesia berbatasan dengan....', o: ['Australia', 'Samudra Hindia', 'Malaysia, Singapura, Filipina, dan Laut China Selatan', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah utara, Indonesia berbatasan dengan Malaysia (di Pulau Kalimantan), Singapura, Filipina, serta perairan Laut China Selatan.' }
@@ -3517,7 +3517,7 @@ function tampilSoalKuisSub(idx) {
 
   const isLast = idx === total - 1;
   if (nextBtn) {
-    nextBtn.textContent = isLast ? 'Selesai & Kirim ✓' : 'Selanjutnya →';
+    nextBtn.textContent = isLast ? 'Selesai dan Kirim ✓' : 'Selanjutnya →';
     nextBtn.onclick = isLast ? () => submitKuisSub() : () => navKuisSub(1);
   }
 
@@ -3648,8 +3648,8 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
   document.getElementById('ks-hasil-sub').textContent = pct >= 80
     ? `Kamu berhasil meraih bintang prestasi di ${meta.label}! Hasilmu sudah tersimpan.`
     : lulus
-      ? `Kamu lulus ${meta.label}! Yuk raih minimal 80% untuk membuka Bintang Prestasi.`
-      : `Nilaimu belum mencapai 70%. Pelajari pembahasan di bawah lalu coba lagi ya!`;
+      ? `Kamu lulus ${meta.label}! Yuk, raih minimal 80% untuk membuka bintang prestasi.`
+      : `Nilaimu belum mencapai 70%. Pelajari pembahasan di bawah lalu coba lagi, ya.`;
 
   document.getElementById('ks-stat-skor').textContent = pct + '%';
   document.getElementById('ks-stat-benar').textContent = benar;
@@ -4114,7 +4114,7 @@ function refreshPencapaian() {
     { id: 'kuisa', type: 'Kuis Materi A', title: 'Membaca Peta', icon: '<img src="iconapp/iconpensil.png" alt="Kuis" class="icon-pensil-card">', done: kuisAPct >= 80, val: kuisAPct ? kuisAPct + '%' : 'Belum', pct: kuisAPct },
     { id: 'mgb', type: 'Mini Game B', title: 'Letak Indonesia', icon: '<img src="iconapp/icongame.png" alt="Mini Game" class="icon-game-card">', done: mgbDone, val: mgbDone ? '✓ Selesai' : 'Belum', pct: mgbDone ? 100 : 0 },
     { id: 'kuisb', type: 'Kuis Materi B', title: 'Letak Geografis', icon: '<img src="iconapp/iconpensil.png" alt="Kuis" class="icon-pensil-card">', done: kuisBPct >= 80, val: kuisBPct ? kuisBPct + '%' : 'Belum', pct: kuisBPct },
-    { id: 'mgc', type: 'Mini Game C', title: 'Maritim & Agraris', icon: '<img src="iconapp/icongame.png" alt="Mini Game" class="icon-game-card">', done: mgcDone, val: mgcDone ? '✓ Selesai' : 'Belum', pct: mgcDone ? 100 : 0 },
+    { id: 'mgc', type: 'Mini Game C', title: 'Maritim dan Agraris', icon: '<img src="iconapp/icongame.png" alt="Mini Game" class="icon-game-card">', done: mgcDone, val: mgcDone ? '✓ Selesai' : 'Belum', pct: mgcDone ? 100 : 0 },
     { id: 'kuisc', type: 'Kuis Materi C', title: 'Karakteristik RI', icon: '<img src="iconapp/iconpensil.png" alt="Kuis" class="icon-pensil-card">', done: kuisCPct >= 80, val: kuisCPct ? kuisCPct + '%' : 'Belum', pct: kuisCPct },
   ];
 
@@ -5246,7 +5246,7 @@ function submitEvaluasi(habisWaktu = false) {
   if (nilai >= 90) { emoji = '<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-hero">'; judul = 'Luar Biasa!'; sub = 'Kamu memahami materi dengan sangat baik!'; }
   else if (nilai >= 75) { emoji = '<img src="iconapp/iconbintang.png" alt="Bintang" class="icon-piala-hero">'; judul ='Bagus Sekali!'; sub ='Tetap semangat belajar!'; }
   else if (nilai >= 60) { emoji = '<img src="iconapp/iconlampu.png" alt="Semangat" class="icon-piala-hero">'; judul ='Cukup Baik!'; sub ='Pelajari kembali materi yang belum dikuasai.'; }
-  else { emoji = '<img src="iconapp/iconbukutiga.png" alt="Belajar" class="icon-piala-hero">'; judul ='Terus Belajar!'; sub ='Jangan menyerah, ulangi materinya ya!'; }
+  else { emoji = '<img src="iconapp/iconbukutiga.png" alt="Belajar" class="icon-piala-hero">'; judul ='Terus Belajar!'; sub ='Jangan menyerah, ulangi materinya, ya!'; }
 
   if (habisWaktu) sub = '<img src="iconapp/iconjam.png" alt="Jam" class="icon-jam-inline"> Waktu habis! ' + sub;
 
@@ -5625,7 +5625,7 @@ function testSoundEffect() {
 ============================================================ */
 const PULAU_MASKOT_MSG = {
   'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu, di sini ada Danau Toba, danau vulkanik terbesar di dunia, serta harimau sumatra yang gagah tinggal di hutan-hutannya.',
-  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk! Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lho.',
+  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lho.',
   'Kalimantan': 'Ayo ke Kalimantan! Pulau terbesar ketiga di dunia ini memiliki hutan hujan tropis yang sangat luas dan menjadi rumah orangutan liar.',
   'Sulawesi': 'Lihat Pulau Sulawesi. Bentuknya unik seperti huruf K! Di sini tinggal anoa, kerbau kecil langka yang hanya ada di Sulawesi.',
   'Papua': 'Ini Pulau Papua, pulau terbesar di Indonesia. Ada Puncak Jaya yang bersalju dan burung cenderawasih, si burung surga. Itu keluargaku!',
@@ -6498,7 +6498,7 @@ function showLevelLockedToast(lvl) {
   if (!toast) return;
 
   if (textEl) {
-    textEl.textContent =`Pos ${lvl} masih terkunci! Selesaikan Pos ${lvl - 1} terlebih dahulu ya, Petualang!`;
+    textEl.textContent =`Pos ${lvl} masih terkunci. Selesaikan Pos ${lvl - 1} terlebih dahulu, ya, Petualang!`;
   }
   toast.style.display = 'flex';
 
@@ -6741,7 +6741,7 @@ function renderGlosarium() {
   });
 
   if (filtered.length === 0) {
-    listEl.innerHTML = '<div class="gl-empty">Istilah tidak ditemukan. Coba kata kunci lain ya!</div>';
+    listEl.innerHTML = '<div class="gl-empty">Istilah tidak ditemukan. Coba kata kunci lain, ya.</div>';
     return;
   }
 
@@ -6761,7 +6761,7 @@ function renderGlosarium() {
    ACTIVE LEARNING GATE – SYARAT INTERAKTIF & TIMER ADAPTIF 7-POS
 ============================================================ */
 const POS_GATE_CONFIG = {
-  'a-1': { type: 'video_timer', waitSeconds: 60, labelWaitClick: 'Putar Video Pembelajaran di atas dulu ya!', labelTimer: 'Tonton video minimal 1 menit' },
+  'a-1': { type: 'video_timer', waitSeconds: 60, labelWaitClick: 'Putar Video Pembelajaran di atas dulu, ya!', labelTimer: 'Tonton video minimal 1 menit' },
   'a-2': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
   'a-3': { type: 'interactive', targetCount: 7, label: 'Amati tujuh komponen peta di atas dulu' },
   'a-4': { type: 'interactive', targetCount: 2, label: 'Coba geser Penggaris Skala minimal 2 kali' },
@@ -6900,7 +6900,7 @@ function showPosGateBlockedToast(sub, lvl) {
   const toast = document.getElementById('level-locked-toast');
   const textEl = document.getElementById('level-locked-toast-text');
   if (!toast) return;
-  const hint = _getPosGateHint(sub, lvl) || 'Selesaikan aktivitas di pos ini terlebih dahulu ya!';
+  const hint = _getPosGateHint(sub, lvl) || 'Selesaikan aktivitas di pos ini terlebih dahulu, ya.';
   if (textEl) textEl.textContent = hint;
   toast.style.display = 'flex';
   if (_lockedToastTimer) clearTimeout(_lockedToastTimer);

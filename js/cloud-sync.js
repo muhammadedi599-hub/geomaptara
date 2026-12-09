@@ -375,7 +375,7 @@
 
     if (btn) { btn.disabled = true; btn.textContent = 'Memeriksa kode...'; }
     const res = await joinClass(code, absen);
-    if (btn) { btn.disabled = false; btn.textContent = 'Gabung Kelas'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Gabung kelas'; }
 
     if (res.ok) {
       fb.style.display = 'block';

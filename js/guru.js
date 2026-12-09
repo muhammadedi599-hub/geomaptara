@@ -394,7 +394,7 @@ function exportStudentsExcel() {
     });
 
     const aoa = [
-      ['REKAP PROGRES & NILAI GEOMAPTARA (IPAS KELAS 5 SD)'],
+      ['REKAP PROGRES DAN NILAI GEOMAPTARA (IPAS KELAS 5 SD)'],
       ['Kelas', activeClass.class_name, '', '', 'Kode Kelas', activeClass.class_code],
       ['Sekolah', activeClass.school_name || '-', '', '', 'Guru', teacherName],
       ['Diunduh pada', tglUnduh],
