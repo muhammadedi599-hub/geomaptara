@@ -13637,3 +13637,34 @@ button:active:not(:disabled),
   color: #455A64;
   margin-top: 6px;
 }
+
+/* ============================================================
+   RATA KANAN-KIRI (JUSTIFY) — SOAL, PEMBAHASAN, MATERI & PANDUAN
+============================================================ */
+.ev-pertanyaan,
+.ev-konteks,
+.ev-bahas-q,
+.ev-bahas-explain,
+.ev-rules-list li,
+.materi-teks,
+.materi-highlight-box,
+.tara-ajakan-text,
+.buku-cerita-content,
+.buku-cerita-content p,
+.mct-list,
+.kv-val,
+.pp-tab-panel,
+.pp-tab-panel p,
+.ptk-step-desc,
+.ptk-act-desc,
+.ptk-box-intro,
+.ptk-star-desc,
+.tt-box-intro,
+.tt-fil-desc,
+.tt-tp-body,
+.tt-topik-desc,
+.tt-feat-desc,
+.tt-license-desc {
+  text-align: justify;
+  text-justify: inter-word;
+}
