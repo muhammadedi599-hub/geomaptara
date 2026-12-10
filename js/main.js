@@ -505,7 +505,7 @@ function goTo(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const el = document.getElementById('screen-' + name);
   if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
-  if (name === 'materi') { setTimeout(playNotif, 220); setTimeout(mtRevealVisible, 300); setTimeout(initLevelSystem, 80); setTimeout(renderAllKuisLaunchpads, 90); }
+  if (name === 'materi') { setTimeout(playNotif, 220); setTimeout(mtRevealVisible, 300); setTimeout(initLevelSystem, 80); setTimeout(renderAllKuisLaunchpads, 90); setTimeout(syncMobilePosStickyOffset, 80); }
   if (name === 'kuis') initKuis();
   if (name === 'peta') initMap();
   if (name === 'game') { pauseBgMusicForGame(); bukaMiniGameScratch(); }
@@ -7292,3 +7292,51 @@ window.addEventListener('focus', () => {
     _startExamPenaltyCountdown();
   }
 });
+
+/* ============================================================
+   SMART STICKY NAVIGASI POS DI MODE MOBILE (HIDE ON SCROLL DOWN, REVEAL ON UP)
+============================================================ */
+function syncMobilePosStickyOffset() {
+  const sidebar = document.getElementById('mt-sidebar');
+  const tabWrap = document.querySelector('#screen-materi .mt-tab-wrap');
+  if (!sidebar) return;
+  sidebar.classList.remove('pos-nav-hidden');
+  if (tabWrap && window.innerWidth <= 900) {
+    const h = tabWrap.offsetHeight || 110;
+    sidebar.style.setProperty('--mt-tab-h', (h + 4) + 'px');
+  } else {
+    sidebar.style.removeProperty('--mt-tab-h');
+  }
+}
+
+(function initMobilePosSmartSticky() {
+  let _lastScrollY = window.scrollY || 0;
+  let _ticking = false;
+
+  window.addEventListener('resize', syncMobilePosStickyOffset, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    if (_ticking) return;
+    _ticking = true;
+    requestAnimationFrame(() => {
+      _ticking = false;
+      const curY = window.scrollY || 0;
+      const sidebar = document.getElementById('mt-sidebar');
+      const materiScreen = document.getElementById('screen-materi');
+      if (!sidebar || !materiScreen || !materiScreen.classList.contains('active') || window.innerWidth > 900) {
+        if (sidebar) sidebar.classList.remove('pos-nav-hidden');
+        _lastScrollY = curY;
+        return;
+      }
+
+      if (curY <= 120) {
+        sidebar.classList.remove('pos-nav-hidden');
+      } else if (curY - _lastScrollY > 6) {
+        sidebar.classList.add('pos-nav-hidden');
+      } else if (_lastScrollY - curY > 4) {
+        syncMobilePosStickyOffset();
+      }
+      _lastScrollY = curY;
+    });
+  }, { passive: true });
+})();
