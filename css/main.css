@@ -13764,8 +13764,9 @@ button:active:not(:disabled),
 .intro-footer {
   position: absolute;
   bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   z-index: 12;
   width: min(calc(100vw - 124px), 860px);
   background: rgba(255, 255, 255, 0.22);
@@ -13779,7 +13780,7 @@ button:active:not(:disabled),
   font-size: 11.5px;
   font-weight: 800;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(13, 33, 66, 0.45);
+  text-shadow: 0 1px 4px rgba(13, 33, 66, 0.72), 0 0 2px rgba(13, 33, 66, 0.55);
   box-shadow: 0 4px 14px rgba(13, 33, 66, 0.08);
 }
 
