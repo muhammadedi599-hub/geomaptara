@@ -6404,11 +6404,18 @@ body.eval-cbt-active #fullscreen-toggle {
   .mt-sidebar {
     width: 100%;
     position: sticky;
-    top: 66px;
+    top: var(--mt-tab-h, 114px);
     z-index: 95;
-    padding: 10px 12px;
-    border-radius: 16px;
-    margin-bottom: 8px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    margin-bottom: 6px;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .mt-sidebar.pos-nav-hidden {
+    transform: translateY(calc(-100% - 20px));
+    opacity: 0;
+    pointer-events: none;
   }
 
   .mt-sidebar-title {
@@ -6418,17 +6425,21 @@ body.eval-cbt-active #fullscreen-toggle {
   .mt-steps {
     flex-direction: row;
     overflow-x: auto;
-    gap: 8px;
-    padding-bottom: 4px;
+    gap: 6px;
+    padding-bottom: 2px;
     scrollbar-width: thin;
   }
 
   .mt-step {
     flex-shrink: 0;
-    padding: 6px 12px;
+    padding: 4px 10px;
     border-radius: 50px;
     background: #F0F8FF;
     border: 1px solid #BBDEFB;
+  }
+
+  .mt-step-label {
+    font-size: 11px;
   }
 
   .mt-step.active {
@@ -6446,9 +6457,9 @@ body.eval-cbt-active #fullscreen-toggle {
   }
 
   .mt-step-dot {
-    width: 24px;
-    height: 24px;
-    font-size: 11px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
   }
 
   .mt-hero {
