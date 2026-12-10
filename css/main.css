@@ -11200,6 +11200,7 @@ body.eval-cbt-active #fullscreen-toggle {
 }
 
 .ba-modal-hint {
+  display: none;
   font-size: 12px;
   font-weight: 700;
   color: #5D4037;
