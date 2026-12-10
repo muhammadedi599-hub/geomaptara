@@ -3472,6 +3472,8 @@
           <button class="pp-tab-btn" onclick="switchPpTab('geografi',this)">Geografi</button>
           <button class="pp-tab-btn" onclick="switchPpTab('fakta',this)"><img src="iconapp/iconbintang.png"
               alt="Bintang" class="icon-bintang-inline"> Fakta</button>
+          <button class="pp-tab-btn" id="pp-tab-budaya" style="display:none"
+            onclick="switchPpTab('budaya',this)">Budaya</button>
         </div>
 
         <!-- Tab 1: Letak Geografis -->
@@ -3498,6 +3500,11 @@
         <!-- Tab 3: Fakta Menarik -->
         <div class="pp-tab-panel" id="pp-panel-fakta">
           <div class="pp-fakta-grid" id="pp-fakta-grid"></div>
+        </div>
+
+        <!-- Tab 4: Budaya Lokal (Khusus Pulau Jawa) -->
+        <div class="pp-tab-panel" id="pp-panel-budaya">
+          <div class="pp-budaya-wrap" id="pp-budaya-wrap"></div>
         </div>
       </div>
 
