@@ -1473,7 +1473,7 @@ function addScaleBar(W, H) {
     .attr('font-weight', '900')
     .attr('font-size', 8.5)
     .attr('fill', '#1565C0')
-    .text('Skala 1 : 32.000.000 (1x)');
+    .text('Skala 1:32.000.000 (1x)');
 
   // Batang penggaris hitam-putih (3 cm pada peta = 114px)
   const barX = 16, barY = 16, barW = 96, barH = 5;
@@ -1509,7 +1509,7 @@ function updateScaleBarUI(k = 1) {
   const ratioEl = document.getElementById('sb-ratio-text');
   const distEl = document.getElementById('sb-dist-text');
   if (ratioEl) {
-    ratioEl.textContent = `Skala 1 : ${scaleDenom} (${zoomStr})`;
+    ratioEl.textContent = `Skala 1:${scaleDenom} (${zoomStr})`;
   }
   if (distEl) {
     distEl.textContent = `1 cm = ${kmPerCm.toLocaleString('id-ID')} km | 3 cm ≈ ${barKm} km`;
@@ -1943,7 +1943,7 @@ function buildThematicLayersSVG(W, H) {
   const isMobTz = window.innerWidth <= 600;
   const tzBadges = [
     { tz: 'WIB', title: 'WIB (UTC+7)', sub: isMobTz ? 'Sumatra • Jawa • Kalbar' : 'Sumatra • Jawa • Kalbar/Kalteng', lon: isMobTz ? 102.5 : 103.5, lat: 6.2, color: '#0288D1' },
-    { tz: 'WITA', title: 'WITA (UTC+8)', sub: isMobTz ? 'Kaltim • Sulawesi • Bali' : 'Kaltim/Kalsel • Sulawesi • Bali-Nusa', lon: 119.5, lat: 6.2, color: '#EF6C00' },
+    { tz: 'WITA', title: 'WITA (UTC+8)', sub: isMobTz ? 'Kaltim • Sulawesi • Bali' : 'Kaltim/Kalsel • Sulawesi • Bali, NTB, NTT', lon: 119.5, lat: 6.2, color: '#EF6C00' },
     { tz: 'WIT', title: 'WIT (UTC+9)', sub: isMobTz ? 'Maluku • Papua (+2 Jam)' : 'Maluku • Papua (+2 Jam dari WIB)', lon: isMobTz ? 136.5 : 134.5, lat: 6.2, color: '#7B1FA2' }
   ];
 
@@ -1956,8 +1956,8 @@ function buildThematicLayersSVG(W, H) {
       .on('click', (e) => { e.stopPropagation(); highlightTimezoneRegion(b.tz); });
 
     gB.append('rect')
-      .attr('x', isMobTz ? -41 : -58).attr('y', isMobTz ? -15 : -18)
-      .attr('width', isMobTz ? 82 : 116).attr('height', isMobTz ? 28 : 34)
+      .attr('x', isMobTz ? -45 : -72).attr('y', isMobTz ? -15 : -18)
+      .attr('width', isMobTz ? 90 : 144).attr('height', isMobTz ? 28 : 34)
       .attr('rx', isMobTz ? 8 : 10)
       .attr('fill', b.color)
       .attr('stroke', '#FFFFFF')
@@ -2621,12 +2621,12 @@ function updateRulerCalcPanel(nameA, nameB, realKm, zoomK = 1) {
   if (titleEl) titleEl.innerHTML = `<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-title"> Rute: ${nameA} ➔ ${nameB}`;
   if (cmEl) cmEl.textContent = `${mapCmStr} cm`;
   if (noteCmEl) noteCmEl.textContent = `Pada perbesaran peta ${zoomStr}`;
-  if (scaleEl) scaleEl.textContent = `1 : ${scaleDenom}`;
+  if (scaleEl) scaleEl.textContent = `1:${scaleDenom}`;
   if (noteScaleEl) noteScaleEl.textContent = `1 cm di peta = ${kmPerCm.toLocaleString('id-ID')} km sebenarnya`;
   if (kmEl) kmEl.textContent = `${realKmFormatted} km`;
   if (formEl) {
     formEl.innerHTML = `<img src="iconapp/iconlampu.png" alt="Tips" class="icon-lampu-inline"> <b>Cara Menghitung Rumus Skala Peta (Zoom ${zoomStr}):</b><br>
-    Sesuai kotak skala di pojok kanan bawah peta (<b>1 : ${scaleDenom}</b>), setiap <b>1 cm</b> mewakili <b>${kmPerCm.toLocaleString('id-ID')} km</b>.<br>
+    Sesuai kotak skala di pojok kanan bawah peta (<b>1:${scaleDenom}</b>), setiap <b>1 cm</b> mewakili <b>${kmPerCm.toLocaleString('id-ID')} km</b>.<br>
     ➔ <b>Jarak sebenarnya</b> = ${mapCmStr} cm × ${kmPerCm.toLocaleString('id-ID')} km ≈ <b>${realKmFormatted} km</b>.`;
   }
   if (travelEl) {
@@ -2663,11 +2663,11 @@ function drawRulerPin(x, y, letter, label, color, invScale = 1) {
    KUIS
 ============================================================ */
 const SOAL_BANK = [
-  { q: 'Apa yang dimaksud dengan legenda dalam peta?', opts: ['nama peta di bagian atas', 'kumpulan simbol beserta penjelasannya', 'perbandingan jarak di peta dengan aslinya', 'tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
+  { q: 'Yang dimaksud dengan legenda dalam peta adalah....', opts: ['nama peta di bagian atas', 'kumpulan simbol beserta penjelasannya', 'perbandingan jarak di peta dengan aslinya', 'tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
   { q: 'Indonesia terletak di antara dua samudra, yaitu....', opts: ['Atlantik dan Pasifik', 'Hindia dan Atlantik', 'Hindia dan Pasifik', 'Arktik dan Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
   { q: 'Tanda arah mata angin/kompas dalam peta berfungsi untuk....', opts: ['menunjukkan nama peta', 'menjelaskan simbol warna', 'menunjukkan orientasi/arah peta', 'menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama utara agar pembaca tahu orientasi peta.' },
-  { q: 'Indonesia memiliki lebih dari berapa pulau?', opts: ['5.000 pulau', '10.000 pulau', '17.000 pulau', '20.000 pulau'], ans: 2, exp: 'Indonesia memiliki lebih dari 17.000 pulau, negara kepulauan terbesar di dunia.' },
-  { q: 'Skala 1:1.000.000 artinya....', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1 : 1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
+  { q: 'Jumlah pulau yang dimiliki Indonesia mencapai lebih dari....', opts: ['5.000 pulau', '10.000 pulau', '17.000 pulau', '20.000 pulau'], ans: 2, exp: 'Indonesia memiliki lebih dari 17.000 pulau, negara kepulauan terbesar di dunia.' },
+  { q: 'Skala 1:1.000.000 artinya....', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1:1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
   { q: 'Pulau terbesar di Indonesia adalah....', opts: ['Jawa', 'Sumatra', 'Kalimantan', 'Papua'], ans: 3, exp: 'Papua adalah pulau terbesar di Indonesia (±786.000 km²), terbesar ke-2 di dunia.' },
   { q: 'Indonesia berada di antara dua benua, yaitu....', opts: ['Asia dan Amerika', 'Afrika dan Australia', 'Asia dan Australia', 'Eropa dan Asia'], ans: 2, exp: 'Secara geografis Indonesia berada di antara Benua Asia (utara) dan Australia (selatan).' },
   { q: 'Garis khatulistiwa (0°) melewati wilayah....', opts: ['hanya Jawa', 'hanya Papua', 'beberapa pulau Indonesia', 'hanya Kalimantan'], ans: 2, exp: 'Garis khatulistiwa melewati beberapa pulau Indonesia seperti Kalimantan, Sulawesi, dan Sumatra.' },
@@ -3208,13 +3208,13 @@ document.addEventListener('DOMContentLoaded', () => { initAllTTS(); });
 ============================================================ */
 const SOAL = {
   a: [
-    { q: 'Apa yang dimaksud dengan peta?', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
+    { q: 'Yang dimaksud dengan peta adalah....', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
     { q: 'Fungsi legenda pada peta adalah....', o: ['menunjukkan arah utara', 'menjelaskan arti simbol-simbol di peta', 'menentukan jarak antarkota', 'menunjukkan nama pembuat peta'], j: 1, pembahasan: 'Legenda berfungsi sebagai kotak keterangan yang menjelaskan arti simbol dan warna pada peta agar mudah dibaca.' },
-    { q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1 : 500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
+    { q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1:500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
     { q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin/kompas', 'judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah utara, selatan, barat, dan timur agar pembaca tahu posisi wilayah di peta.' },
     { q: 'Warna biru pada tata warna peta menggambarkan....', o: ['dataran tinggi', 'dataran rendah', 'wilayah perairan', 'hutan lebat'], j: 2, pembahasan: 'Dalam tata warna peta, warna biru digunakan untuk menggambarkan wilayah perairan seperti laut, danau, dan sungai.' },
     { q: 'Peta sisipan adalah....', o: ['peta yang sengaja disobek', 'peta detail yang disisipkan pada peta utama', 'peta kuno yang disimpan di museum', 'peta yang dibuat murid sekolah'], j: 1, pembahasan: 'Peta sisipan (<i>inset</i>) adalah peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
-    { q: 'Informasi apa yang bisa kita dapatkan dari peta?', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
+    { q: 'Informasi yang bisa kita dapatkan dari peta adalah....', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
     { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat/lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di bumi.' },
     { q: 'Warna hijau pada tata warna peta biasanya menggambarkan....', o: ['wilayah perairan', 'dataran tinggi', 'dataran rendah', 'gurun pasir'], j: 2, pembahasan: 'Warna hijau pada peta menggambarkan wilayah dataran rendah (ketinggian 0–200 meter di atas permukaan laut).' },
     { q: 'Bagian peta yang berisi nama atau topik peta disebut....', o: ['legenda', 'skala', 'judul peta', 'peta sisipan'], j: 2, pembahasan: 'Judul peta memuat nama wilayah dan topik peta agar pembaca langsung mengetahui isi peta tersebut.' }
@@ -3223,7 +3223,7 @@ const SOAL = {
     { q: 'Letak geografis adalah....', o: ['jarak suatu tempat dari ibu kota', 'lokasi suatu tempat berdasarkan keadaannya di permukaan bumi', 'ketinggian suatu tempat dari permukaan laut', 'jumlah penduduk di suatu wilayah'], j: 1, pembahasan: 'Letak geografis adalah posisi suatu wilayah berdasarkan kenyataannya di permukaan bumi (dibatasi oleh benua, samudra, atau negara sekitar).' },
     { q: 'Indonesia berada di antara dua benua, yaitu....', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'], j: 2, pembahasan: 'Secara geografis, Indonesia berada pada posisi silang di antara Benua Asia (di sebelah barat laut) dan Benua Australia (di sebelah tenggara).' },
     { q: 'Indonesia berada di antara dua samudra, yaitu....', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'], j: 1, pembahasan: 'Indonesia diapit oleh dua samudra besar dunia, yaitu Samudra Hindia di sebelah barat/selatan dan Samudra Pasifik di sebelah timur/utara.' },
-    { q: 'Indonesia memiliki berapa jumlah pulau?', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
+    { q: 'Jumlah pulau yang dimiliki Indonesia sekitar....', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
     { q: 'Garis khatulistiwa adalah garis yang....', o: ['membagi bumi menjadi barat dan timur', 'membagi bumi menjadi utara dan selatan', 'menunjukkan batas negara', 'menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah bumi menjadi belahan bumi utara dan belahan bumi selatan.' },
     { q: 'Di sebelah selatan Indonesia berbatasan dengan....', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
     { q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° lintang utara (LU) sampai 11° lintang selatan (LS) dan 95° bujur timur (BT) sampai 141° bujur timur (BT).' },
@@ -3235,7 +3235,7 @@ const SOAL = {
     { q: 'Negara maritim adalah negara yang....', o: ['sebagian besar rakyatnya bertani', 'wilayahnya sebagian besar berupa perairan', 'memiliki banyak pegunungan', 'tidak memiliki pantai'], j: 1, pembahasan: 'Negara maritim adalah negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan potensi lautnya untuk kesejahteraan rakyat.' },
     { q: 'Negara agraris adalah negara yang....', o: ['memiliki banyak laut', 'rakyatnya sebagian besar bermata pencaharian bercocok tanam', 'memiliki teknologi canggih', 'rakyatnya bekerja di pabrik'], j: 1, pembahasan: 'Negara agraris adalah negara yang sebagian besar penduduknya bermata pencaharian di sektor pertanian dan bercocok tanam.' },
     { q: 'Salah satu manfaat laut Indonesia adalah....', o: ['tempat menanam padi', 'sumber ikan dan makanan laut', 'lahan perkebunan sawit', 'tempat beternak sapi'], j: 1, pembahasan: 'Laut Indonesia kaya akan sumber daya hayati seperti ikan, udang, cumi-cumi, dan rumput laut sebagai sumber pangan bergizi.' },
-    { q: 'Mengapa tanah di Indonesia sangat subur untuk pertanian?', o: ['karena banyak hujan es', 'karena abu vulkanik gunung berapi menyuburkan tanah', 'karena tanahnya berpasir', 'karena banyak sungai besar'], j: 1, pembahasan: 'Indonesia dilalui jalur gunung berapi aktif (<i>Ring of Fire</i>); abu vulkanik hasil letusan gunung berapi mengandung mineral alami yang menyuburkan tanah.' },
+    { q: 'Tanah di Indonesia sangat subur untuk pertanian karena....', o: ['banyak hujan es', 'abu vulkanik gunung berapi menyuburkan tanah', 'tanahnya berpasir', 'banyak sungai besar'], j: 1, pembahasan: 'Indonesia dilalui jalur gunung berapi aktif (<i>Ring of Fire</i>); abu vulkanik hasil letusan gunung berapi mengandung mineral alami yang menyuburkan tanah.' },
     { q: 'Ciri khas negara maritim adalah....', o: ['memiliki sawah yang luas', 'memiliki transportasi laut dan armada kapal', 'memiliki hutan yang lebat', 'memiliki banyak ternak'], j: 1, pembahasan: 'Negara maritim memiliki armada kapal, pelabuhan, serta transportasi laut yang menghubungkan antarpulau dan mendukung perdagangan.' },
     { q: 'Kegiatan berikut yang termasuk ciri negara agraris adalah....', o: ['menangkap ikan di laut', 'berdagang lewat jalur laut', 'memanen padi di sawah', 'membuat garam dari air laut'], j: 2, pembahasan: 'Memanen padi di sawah merupakan kegiatan utama masyarakat agraris yang mengolah tanah subur untuk menghasilkan pangan.' },
     { q: 'Indonesia disebut negara maritim sekaligus agraris karena....', o: ['hanya memiliki laut yang luas', 'hanya memiliki tanah yang subur', 'memiliki laut yang luas dan daratan yang subur', 'tidak memiliki gunung berapi'], j: 2, pembahasan: 'Indonesia memiliki kedua keunggulan sekaligus: dua pertiga wilayahnya berupa lautan yang luas (maritim) dan daratannya memiliki tanah vulkanik yang subur (agraris).' },
@@ -4503,7 +4503,7 @@ const soalEvaluasi = [
   {
     id: 1, tipe: 'pg',
     level: 'C4 – Menganalisis Fungsi Skala Peta',
-    pertanyaan: 'Rafi sedang mengamati peta Provinsi Nusa Tenggara Barat yang memiliki skala 1 : 425.000. Ia mengukur jarak lurus antara Kota Mataram dan sebuah kota kabupaten di peta tersebut menggunakan penggaris dan mendapati jaraknya adalah 4 cm. Apabila Rafi ingin menempuh perjalanan darat antara kedua kota tersebut, kesimpulan yang paling tepat mengenai jarak tempuhnya adalah ....',
+    pertanyaan: 'Rafi sedang mengamati peta Provinsi Nusa Tenggara Barat yang memiliki skala 1:425.000. Ia mengukur jarak lurus antara Kota Mataram dan sebuah kota kabupaten di peta tersebut menggunakan penggaris dan mendapati jaraknya adalah 4 cm. Apabila Rafi ingin menempuh perjalanan darat antara kedua kota tersebut, kesimpulan yang paling tepat mengenai jarak tempuhnya adalah ....',
     pilihan: [
       'A. jarak sebenarnya tepat 17 km karena garis lurus di peta selalu sama dengan panjang jalan raya',
       'B. jarak sebenarnya lebih dari 17 km karena jalur darat di permukaan bumi berbelok-belok mengikuti kontur wilayah',
@@ -4511,7 +4511,7 @@ const soalEvaluasi = [
       'D. jarak sebenarnya adalah 1.700 km karena setiap 1 cm pada peta mewakili 425 km'
     ],
     jawaban: 1,
-    pembahasan: 'Pada skala 1 : 425.000, jarak lurus 4 cm setara dengan 4 × 425.000 cm = 1.700.000 cm = 17 km. Karena jalan darat berbelok-belok mengikuti kontur wilayah, jarak tempuh sebenarnya lebih dari 17 km.'
+    pembahasan: 'Pada skala 1:425.000, jarak lurus 4 cm setara dengan 4 × 425.000 cm = 1.700.000 cm = 17 km. Karena jalan darat berbelok-belok mengikuti kontur wilayah, jarak tempuh sebenarnya lebih dari 17 km.'
   },
   {
     id: 2, tipe: 'pg',
@@ -4557,7 +4557,7 @@ const soalEvaluasi = [
     id: 5, tipe: 'pg',
     level: 'C4 – Menganalisis Hubungan Kondisi Geografis dengan Kesuburan Tanah',
     gambar: 'assets/soal/soal5.jpg',
-    pertanyaan: 'Perhatikan peta persebaran gunung berapi di Indonesia. Meskipun keberadaan gunung berapi aktif sering menimbulkan risiko bencana erupsi, mengapa wilayah di sekitar lereng gunung berapi di Indonesia tetap padat penduduk dan menjadi pusat kegiatan agraris?',
+    pertanyaan: 'Perhatikan peta persebaran gunung berapi di Indonesia.\nMeskipun keberadaan gunung berapi aktif sering menimbulkan risiko bencana erupsi, wilayah di sekitar lereng gunung berapi di Indonesia tetap padat penduduk dan menjadi pusat kegiatan agraris karena ....',
     pilihan: [
       'A. wilayah lereng gunung berapi memiliki curah hujan yang sangat rendah sehingga cocok untuk menjemur hasil panen',
       'B. abu vulkanik yang dikeluarkan gunung berapi mengandung mineral yang mampu menyuburkan tanah untuk pertanian dan perkebunan',
@@ -4584,7 +4584,7 @@ const soalEvaluasi = [
     id: 7, tipe: 'pg',
     level: 'C4 – Menganalisis Perubahan Budaya Agraris',
     gambar: 'assets/soal/soal7.jpg',
-    pertanyaan: 'Perhatikan gambar perubahan alat pertanian tersebut. Dampak positif yang paling dirasakan masyarakat agraris akibat pergeseran penggunaan alat tradisional menjadi mesin modern adalah ....',
+    pertanyaan: 'Perhatikan gambar perubahan alat pertanian tersebut.\nDampak positif yang paling dirasakan masyarakat agraris akibat pergeseran penggunaan alat tradisional menjadi mesin modern adalah ....',
     pilihan: [
       'A. hilangnya tradisi gotong royong dan pesta panen di desa',
       'B. proses panen dan pengolahan padi menjadi jauh lebih cepat selesai sehingga menghemat waktu dan tenaga petani',
@@ -4667,7 +4667,7 @@ const soalEvaluasi = [
   {
     id: 13, tipe: 'pgk_kategori',
     level: 'C4 – Menganalisis Keterkaitan Komponen Peta',
-    pertanyaan: 'Perhatikan tabel pernyataan mengenai fungsi komponen peta berikut. Tentukan apakah pernyataan tersebut Benar atau Salah berdasarkan kaidah pembacaan peta.',
+    pertanyaan: 'Perhatikan tabel pernyataan mengenai fungsi komponen peta berikut.\nApakah pernyataan tersebut Benar atau Salah berdasarkan kaidah pembacaan peta?',
     kolom: ['Benar', 'Salah'],
     pernyataan: [
       '1. Jika ingin membuat peta tematik persebaran gunung berapi, kita wajib mencantumkan seluruh simbol jalan raya dan rel kereta api agar peta terlihat ramai.',
@@ -4681,7 +4681,7 @@ const soalEvaluasi = [
     id: 14, tipe: 'pgk_kategori',
     level: 'C5 – Mengevaluasi Ancaman dan Pelestarian Wilayah Maritim',
     konteks: 'Di Desa Pesisir Indah, sebagian nelayan mulai menggunakan pukat harimau dan bom ikan agar mendapatkan tangkapan dalam jumlah besar dalam waktu singkat. Akibatnya, terumbu karang di sekitar pantai rusak parah dan jumlah ikan kecil menurun drastis.',
-    pertanyaan: 'Tentukan apakah pernyataan evaluasi berikut Sesuai atau Tidak Sesuai dengan upaya menjaga kelestarian wilayah maritim.',
+    pertanyaan: 'Apakah pernyataan evaluasi berikut Sesuai atau Tidak Sesuai dengan upaya menjaga kelestarian wilayah maritim?',
     kolom: ['Sesuai', 'Tidak Sesuai'],
     pernyataan: [
       '1. Penggunaan bom ikan diperbolehkan selama hasil tangkapan dijual di pasar ikan lokal untuk memenuhi kebutuhan warga.',
@@ -4694,7 +4694,7 @@ const soalEvaluasi = [
   {
     id: 15, tipe: 'pgk_kategori',
     level: 'C4 – Menganalisis Identitas Ganda Indonesia',
-    pertanyaan: 'Indonesia dikenal sebagai negara kepulauan yang memiliki dua julukan sekaligus, yaitu negara maritim dan negara agraris. Tentukan apakah alasan di balik julukan tersebut Tepat atau Tidak Tepat.',
+    pertanyaan: 'Indonesia dikenal sebagai negara kepulauan yang memiliki dua julukan sekaligus, yaitu negara maritim dan negara agraris.\nApakah alasan di balik julukan tersebut Tepat atau Tidak Tepat?',
     kolom: ['Tepat', 'Tidak Tepat'],
     pernyataan: [
       '1. Indonesia disebut negara kepulauan karena memiliki 17.380 pulau yang tersebar dari Sabang sampai Merauke.',
@@ -4753,7 +4753,7 @@ const soalEvaluasi = [
     id: 19, tipe: 'pg',
     level: 'C4 – Menganalisis Perbandingan Skala Peta',
     gambar: 'assets/soal/soal19.jpg',
-    konteks: 'Perhatikan pernyataan sebab-akibat berikut.\nPernyataan: Untuk mengamati jalur sungai dan jalan antardesa secara lebih jelas dan rinci, Dara sebaiknya memilih Peta A (1 : 100.000) dibandingkan Peta B (1 : 1.000.000).\nSEBAB\nAlasan: Semakin kecil angka penyebut pada skala peta, semakin besar dan detail kenampakan wilayah yang digambarkan pada bidang peta.',
+    konteks: 'Perhatikan pernyataan sebab-akibat berikut.\nPernyataan: Untuk mengamati jalur sungai dan jalan antardesa secara lebih jelas dan rinci, Dara sebaiknya memilih Peta A (1:100.000) dibandingkan Peta B (1:1.000.000).\nSEBAB\nAlasan: Semakin kecil angka penyebut pada skala peta, semakin besar dan detail kenampakan wilayah yang digambarkan pada bidang peta.',
     pertanyaan: 'Hubungan yang tepat antara pernyataan dan alasan tersebut adalah ....',
     pilihan: [
       'A. pernyataan benar, alasan benar, dan keduanya menunjukkan hubungan sebab-akibat',
@@ -4762,7 +4762,7 @@ const soalEvaluasi = [
       'D. pernyataan salah, tetapi alasan benar'
     ],
     jawaban: 0,
-    pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (skala 1 : 100.000 lebih besar daripada 1 : 1.000.000 sehingga objek peta tampak lebih detail).'
+    pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (skala 1:100.000 lebih besar daripada 1:1.000.000 sehingga objek peta tampak lebih detail).'
   },
   {
     id: 20, tipe: 'pg',
@@ -5498,7 +5498,7 @@ function devCompleteAllStamps() {
   playSuccess();
   PULAU_DATA.forEach(item => markPulauVisited(item.name));
   refreshPencapaian();
-  _showDevFeedback('Semua 7 Stempel Pulau Nusantara sudah terselesaikan!');
+  _showDevFeedback('Semua tujuh stempel pulau Nusantara sudah terselesaikan.');
 }
 
 function devSolveAllTTS() {
@@ -5625,7 +5625,7 @@ function testSoundEffect() {
 ============================================================ */
 const PULAU_MASKOT_MSG = {
   'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu, di sini ada Danau Toba, danau vulkanik terbesar di dunia, serta harimau sumatra yang gagah tinggal di hutan-hutannya.',
-  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lho.',
+  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta—ibu kota kita—dan 29 gunung berapi aktif, lo.',
   'Kalimantan': 'Ayo ke Kalimantan! Pulau terbesar ketiga di dunia ini memiliki hutan hujan tropis yang sangat luas dan menjadi rumah orangutan liar.',
   'Sulawesi': 'Lihat Pulau Sulawesi. Bentuknya unik seperti huruf K! Di sini tinggal anoa, kerbau kecil langka yang hanya ada di Sulawesi.',
   'Papua': 'Ini Pulau Papua, pulau terbesar di Indonesia. Ada Puncak Jaya yang bersalju dan burung cenderawasih, si burung surga. Itu keluargaku!',
