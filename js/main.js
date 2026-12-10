@@ -946,7 +946,29 @@ const PULAU_INFO = {
     letak: 'Di sebelah utara berbatasan dengan Laut Jawa, di sebelah selatan dengan Samudra Hindia, di barat dengan Selat Sunda, dan di timur dengan Selat Bali.',
     geografi: 'Pulau paling subur di Indonesia karena banyak gunung berapi aktif yang menyuburkan tanah. Dihuni sekitar 150 juta jiwa.',
     fakta: ['Utara: Laut Jawa', 'Selatan: Samudra Hindia', 'Barat: Selat Sunda', 'Timur: Selat Bali', 'Jakarta: ibu kota Indonesia', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> 29 gunung berapi aktif', '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Gunung Semeru (3.676 m)', '<img src="iconapp/iconpenggaris.png" alt="Penggaris" class="icon-penggaris-inline"> Luas: ±138.793 km²'],
-    provinsi: '6 provinsi: DKI Jakarta, Banten, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur'
+    provinsi: '6 provinsi: DKI Jakarta, Banten, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur',
+    budaya: {
+      daerah: 'Kabupaten Kendal, Jawa Tengah',
+      pengantar: 'Selain memiliki bentang alam yang subur, Pulau Jawa juga kaya akan tradisi lokal. Di Kabupaten Kendal, Jawa Tengah, terdapat tiga tradisi khas yang dipengaruhi oleh letak wilayah dan mata pencaharian warganya.',
+      daftar: [
+        {
+          judul: 'Weh-wehan',
+          lokasi: 'Kaliwungu, Kab. Kendal',
+          desc: 'Weh-wehan dilaksanakan setiap 11 Rabiulawal sampai malam 12 Rabiulawal untuk memperingati Maulid Nabi Muhammad saw. Tradisi khas masyarakat Kecamatan Kaliwungu ini dilakukan sejak sesudah Asar hingga Isya dengan saling berbagi dan bertukar makanan. Tradisi yang sudah berjalan ratusan tahun ini memperkuat identitas Kaliwungu sebagai Kota Santri yang rukun dan guyub.'
+        },
+        {
+          judul: 'Syawalan',
+          lokasi: 'Kaliwungu, Kab. Kendal',
+          desc: 'Syawalan merupakan tradisi setelah Idulfitri yang berawal dari peringatan wafatnya (<i>haul</i>) ulama besar Kaliwungu, Kiai Guru, dengan prosesi yang dipusatkan di makam beliau. Tradisi yang telah berlangsung puluhan tahun ini kini menjadi milik masyarakat luas, bukan hanya warga sekitar.'
+        },
+        {
+          judul: 'Sedekah Laut',
+          lokasi: 'Pesisir Utara, Kab. Kendal',
+          desc: 'Sedekah laut adalah tradisi ungkapan syukur masyarakat pesisir pantai utara Jawa Tengah, termasuk di wilayah pesisir Kabupaten Kendal, atas hasil laut yang melimpah. Di banyak daerah pantura Jawa Tengah, tradisi syukuran laut ini juga kerap dikenal sebagai bagian dari perayaan syawalan masyarakat pesisir.'
+        }
+      ],
+      kaitanGeografis: 'Jika diamati dari letak wilayahnya, tradisi <i>weh-wehan</i> dan <i>syawalan</i> berpusat di Kaliwungu yang berada di kawasan dalam atau jalur kota sebagai Kota Santri. Sementara itu, <i>sedekah laut</i> tumbuh dari kehidupan para nelayan di wilayah pesisir utara. Hal ini membuktikan bahwa letak geografis dan mata pencaharian penduduk turut membentuk tradisi masyarakatnya.'
+    }
   },
   'Kalimantan': {
     emoji: '',
@@ -1696,6 +1718,38 @@ function focusPulau(cat) {
     <div class="pp-fakta-item pp-stagger-item" style="border-left-color:${color};animation-delay:${i * 40}ms;">
       ${f}
     </div>`).join('');
+
+  // ── Tab 4: Budaya Lokal (khusus pulau yang punya data budaya) ──
+  const tabBudayaBtn = document.getElementById('pp-tab-budaya');
+  const budayaWrap = document.getElementById('pp-budaya-wrap');
+  if (tabBudayaBtn && budayaWrap) {
+    if (info.budaya) {
+      tabBudayaBtn.style.display = '';
+      const b = info.budaya;
+      budayaWrap.innerHTML = `
+        <div class="pp-budaya-banner pp-stagger-item">
+          <div class="pp-budaya-banner-title">Budaya Lokal: ${b.daerah}</div>
+          <p class="pp-budaya-banner-sub">${b.pengantar}</p>
+        </div>
+        <div class="pp-budaya-list">
+          ${b.daftar.map((item, idx) => `
+            <div class="pp-budaya-card pp-stagger-item" style="border-left-color:${color};animation-delay:${(idx + 1) * 40}ms;">
+              <div class="pp-budaya-card-head">
+                <span class="pp-budaya-title">${item.judul}</span>
+                <span class="pp-budaya-badge">${item.lokasi}</span>
+              </div>
+              <p class="pp-budaya-desc">${item.desc}</p>
+            </div>`).join('')}
+        </div>
+        <div class="pp-budaya-geo pp-stagger-item" style="animation-delay:160ms;">
+          <div class="pp-budaya-geo-title">Kaitan dengan Letak Geografis</div>
+          <p class="pp-budaya-geo-text">${b.kaitanGeografis}</p>
+        </div>`;
+    } else {
+      tabBudayaBtn.style.display = 'none';
+      budayaWrap.innerHTML = '';
+    }
+  }
 
   // ── Tampilkan popup ──────────────────────────────────────
   const popup = document.getElementById('pulau-popup');
@@ -5741,7 +5795,7 @@ function testSoundEffect() {
 ============================================================ */
 const PULAU_MASKOT_MSG = {
   'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu, di sini ada Danau Toba, danau vulkanik terbesar di dunia, serta harimau sumatra yang gagah tinggal di hutan-hutannya.',
-  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta—ibu kota kita—dan 29 gunung berapi aktif, lo.',
+  'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lo. Cek juga tab Budaya untuk mengenal tradisi khas Kabupaten Kendal!',
   'Kalimantan': 'Ayo ke Kalimantan! Pulau terbesar ketiga di dunia ini memiliki hutan hujan tropis yang sangat luas dan menjadi rumah orangutan liar.',
   'Sulawesi': 'Lihat Pulau Sulawesi. Bentuknya unik seperti huruf K! Di sini tinggal anoa, kerbau kecil langka yang hanya ada di Sulawesi.',
   'Papua': 'Ini Pulau Papua, pulau terbesar di Indonesia. Ada Puncak Jaya yang bersalju dan burung cenderawasih, si burung surga. Itu keluargaku!',
