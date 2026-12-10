@@ -3275,6 +3275,110 @@ const KUIS_SUB_META = {
   }
 };
 
+/* ── Pemetaan Materi & Umpan Balik Ramah (Butir 14 & 15) ── */
+const KUIS_SUB_MATERI_REF = {
+  a: [
+    { sub: 'a', target: 'mt-sec-a-materi1', label: 'Submateri A Pos 2 (pengertian peta)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (legenda peta)' },
+    { sub: 'a', target: 'mt-sec-a-cara', label: 'Submateri A Pos 4 (skala peta)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (arah mata angin)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (tata warna peta)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (peta sisipan)' },
+    { sub: 'a', target: 'mt-sec-a-cara', label: 'Submateri A Pos 4 (informasi pada peta)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (garis koordinat)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (tata warna peta)' },
+    { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (judul peta)' }
+  ],
+  b: [
+    { sub: 'b', target: 'mt-sec-b-intro', label: 'Submateri B Pos 1 (pengertian letak geografis)' },
+    { sub: 'b', target: 'mt-sec-b-posisi', label: 'Submateri B Pos 2 (posisi silang Indonesia)' },
+    { sub: 'b', target: 'mt-sec-b-posisi', label: 'Submateri B Pos 2 (posisi silang Indonesia)' },
+    { sub: 'b', target: 'mt-sec-b-batas', label: 'Submateri B Pos 3 (negara kepulauan)' },
+    { sub: 'b', target: 'mt-sec-b-pengaruh', label: 'Submateri B Pos 4 (garis khatulistiwa)' },
+    { sub: 'b', target: 'mt-sec-b-batas', label: 'Submateri B Pos 3 (batas wilayah Indonesia)' },
+    { sub: 'b', target: 'mt-sec-b-posisi', label: 'Submateri B Pos 2 (letak astronomis Indonesia)' },
+    { sub: 'b', target: 'mt-sec-b-pengaruh', label: 'Submateri B Pos 4 (pengaruh letak geografis)' },
+    { sub: 'b', target: 'mt-sec-b-batas', label: 'Submateri B Pos 3 (negara kepulauan)' },
+    { sub: 'b', target: 'mt-sec-b-batas', label: 'Submateri B Pos 3 (batas wilayah Indonesia)' }
+  ],
+  c: [
+    { sub: 'c', target: 'mt-sec-c-maritim', label: 'Submateri C Pos 1 (negara maritim)' },
+    { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (negara agraris)' },
+    { sub: 'c', target: 'mt-sec-c-manfaat', label: 'Submateri C Pos 2 (manfaat laut Indonesia)' },
+    { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (kesuburan tanah vulkanik)' },
+    { sub: 'c', target: 'mt-sec-c-maritim', label: 'Submateri C Pos 1 (ciri negara maritim)' },
+    { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (ciri negara agraris)' },
+    { sub: 'c', target: 'mt-sec-c-vs', label: 'Submateri C Pos 4 (perbandingan maritim dan agraris)' },
+    { sub: 'c', target: 'mt-sec-c-manfaat', label: 'Submateri C Pos 2 (energi alternatif laut)' },
+    { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (kegiatan negara agraris)' },
+    { sub: 'c', target: 'mt-sec-c-vs', label: 'Submateri C Pos 4 (budaya masyarakat maritim)' }
+  ]
+};
+
+const EVAL_MATERI_REF = {
+  1: { sub: 'a', target: 'mt-sec-a-cara', label: 'Submateri A Pos 4 (skala peta)' },
+  2: { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (komponen peta)' },
+  3: { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (tata warna peta)' },
+  4: { sub: 'b', target: 'mt-sec-b-posisi', label: 'Submateri B Pos 2 (posisi silang Indonesia)' },
+  5: { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (kesuburan tanah vulkanik)' },
+  6: { sub: 'c', target: 'mt-sec-c-manfaat', label: 'Submateri C Pos 2 (potensi energi laut)' },
+  7: { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (budaya agraris)' },
+  8: { sub: 'c', target: 'mt-sec-c-ringkasan', label: 'Submateri C Pos 5 (pelestarian lahan pertanian)' },
+  9: { sub: 'c', target: 'mt-sec-c-maritim', label: 'Submateri C Pos 1 (ciri negara maritim)' },
+  10: { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (komponen peta)' },
+  11: { sub: 'c', target: 'mt-sec-c-agraris', label: 'Submateri C Pos 3 (negara agraris dan peternakan)' },
+  12: { sub: 'c', target: 'mt-sec-c-vs', label: 'Submateri C Pos 4 (budaya maritim dan agraris)' },
+  13: { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (komponen peta)' },
+  14: { sub: 'c', target: 'mt-sec-c-ringkasan', label: 'Submateri C Pos 5 (pelestarian ekosistem laut)' },
+  15: { sub: 'c', target: 'mt-sec-c-vs', label: 'Submateri C Pos 4 (negara kepulauan, maritim, dan agraris)' },
+  16: { sub: 'c', target: 'mt-sec-c-manfaat', label: 'Submateri C Pos 2 (tujuh manfaat laut)' },
+  17: { sub: 'a', target: 'mt-sec-a-komponen', label: 'Submateri A Pos 3 (komponen peta)' },
+  18: { sub: 'c', target: 'mt-sec-c-vs', label: 'Submateri C Pos 4 (budaya maritim dan agraris)' },
+  19: { sub: 'a', target: 'mt-sec-a-cara', label: 'Submateri A Pos 4 (perbandingan skala peta)' },
+  20: { sub: 'b', target: 'mt-sec-b-batas', label: 'Submateri B Pos 3 (negara kepulauan)' }
+};
+
+function bukaMateriDariFeedback(sub, targetId) {
+  playClick();
+  const s = sub || 'a';
+  goTo('materi');
+  setTimeout(() => {
+    const tabBtn = document.querySelector(`.mt-tab[data-panel="${s}"]`);
+    if (typeof switchTab === 'function') switchTab(s, tabBtn || null);
+    setTimeout(() => {
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      const levelSec = targetEl ? targetEl.closest('.mt-level-section') : null;
+      if (targetEl && (!levelSec || !levelSec.classList.contains('level-locked'))) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (typeof jumpToCurrentActiveLevel === 'function') {
+        jumpToCurrentActiveLevel(s);
+      }
+    }, 120);
+  }, 100);
+}
+
+function buildFeedbackHtml(status, ref) {
+  const safeSub = (ref && ref.sub) || 'a';
+  const safeTarget = (ref && ref.target) || `mt-sec-${safeSub}-materi1`;
+  const label = (ref && ref.label) || 'materi terkait';
+
+  if (status === 'benar') {
+    return `<div class="ev-fb-box ev-fb-benar">
+      <span class="ev-fb-text">Yeay, jawabanmu benar. Pemahamanmu pada konsep ini sudah tepat.</span>
+    </div>`;
+  }
+  if (status === 'skip') {
+    return `<div class="ev-fb-box ev-fb-skip">
+      <span class="ev-fb-text">Soal ini sempat kamu lewati. Yuk, pelajari lagi materi <i>${label}</i> agar lebih siap pada percobaan berikutnya.</span>
+      <button type="button" class="ev-fb-btn" onclick="bukaMateriDariFeedback('${safeSub}','${safeTarget}')">Pelajari ${label} →</button>
+    </div>`;
+  }
+  return `<div class="ev-fb-box ev-fb-salah">
+    <span class="ev-fb-text">Yah, jawabanmu masih kurang tepat. Jangan menyerah, ayo pelajari lagi materi <i>${label}</i>.</span>
+    <button type="button" class="ev-fb-btn" onclick="bukaMateriDariFeedback('${safeSub}','${safeTarget}')">Pelajari ${label} →</button>
+  </div>`;
+}
+
 let kuisSubActiveState = {
   panel: 'a',
   soal: [],
@@ -3665,10 +3769,14 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
         : 'Tidak dijawab';
       const correctText = `${letters[item.correct]}. ${item.options[item.correct]}`;
       const statusClass = item.isRight ? 'benar' : (item.picked === null || item.picked === undefined) ? 'skip' : 'salah';
-      const statusLabel = item.isRight ?'Benar': (item.picked === null || item.picked === undefined) ?'Dilewati':'Salah';
-      const fallbackSoal = (SOAL[panel] || []).find(s => s.q === item.q);
+      const statusLabel = item.isRight ? 'Benar' : (item.picked === null || item.picked === undefined) ? 'Dilewati' : 'Kurang Tepat';
+      const fallbackIdx = (SOAL[panel] || []).findIndex(s => s.q === item.q);
+      const fallbackSoal = fallbackIdx >= 0 ? SOAL[panel][fallbackIdx] : null;
       const explainText = item.pembahasan || (fallbackSoal && fallbackSoal.pembahasan) || '';
       const canReveal = item.isRight || (typeof isDevModeActive === 'function' && isDevModeActive());
+      const refObj = (KUIS_SUB_MATERI_REF[panel] && KUIS_SUB_MATERI_REF[panel][fallbackIdx >= 0 ? fallbackIdx : idx]) || {
+        sub: panel, target: `mt-sec-${panel}-materi1`, label: `Submateri ${panel.toUpperCase()}`
+      };
 
       return `
         <div class="ev-bahas-item">
@@ -3678,9 +3786,8 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
             <span class="ev-bahas-tag" style="background:#EFF6FF;color:#1565C0;">Jawabanmu: ${pickedText}</span>
             ${(!item.isRight && canReveal) ? `<span class="ev-bahas-tag correct-ans">✓ Kunci: ${correctText}</span>` : ''}
           </div>
-          ${canReveal
-            ? (explainText ? `<div class="ev-bahas-explain"><b>Pembahasan:</b> ${explainText}</div>` : '')
-            : `<div class="ev-bahas-explain" style="color:#607D8B;font-style:italic;">Kunci jawaban dan pembahasan disembunyikan sementara. Ayo pelajari kembali materinya lalu coba lagi untuk membukanya!</div>`}
+          ${buildFeedbackHtml(statusClass, refObj)}
+          ${explainText ? `<div class="ev-bahas-explain">Pembahasan: ${explainText}</div>` : ''}
         </div>`;
     }).join('');
   }
@@ -5293,16 +5400,16 @@ function submitEvaluasi(habisWaktu = false) {
     }
 
     const canReveal = correct || (typeof isDevModeActive === 'function' && isDevModeActive());
+    const refObj = EVAL_MATERI_REF[soal.id] || { sub: 'a', target: 'mt-sec-a-materi1', label: 'materi terkait' };
 
     return `<div class="ev-bahas-item">
       <div class="ev-bahas-q">Soal ${i + 1}${soal.level ? ` (${soal.level})` : ''}:<br>${soal.pertanyaan.replace(/\n/g, '<br>')}</div>
       <div class="ev-bahas-row">
-        <span class="ev-bahas-tag ${status}">${status ==='benar'?'Benar': status ==='salah'?'Salah':'Dilewati'}</span>
+        <span class="ev-bahas-tag ${status}">${status === 'benar' ? 'Benar' : status === 'salah' ? 'Kurang Tepat' : 'Dilewati'}</span>
         ${(!correct && canReveal) ? `<span class="ev-bahas-tag correct-ans">✓ Kunci: ${jawabanBenar}</span>` : ''}
       </div>
-      ${canReveal
-        ? `<div class="ev-bahas-explain">${soal.pembahasan}</div>`
-        : `<div class="ev-bahas-explain" style="color:#607D8B;font-style:italic;">Kunci jawaban dan pembahasan disembunyikan sementara. Ayo pelajari kembali materinya lalu coba lagi untuk membukanya!</div>`}
+      ${buildFeedbackHtml(status, refObj)}
+      <div class="ev-bahas-explain">Pembahasan: ${soal.pembahasan}</div>
     </div>`;
   }).join('');
 
