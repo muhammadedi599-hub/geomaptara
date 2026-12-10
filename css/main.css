@@ -7010,7 +7010,9 @@ body.eval-cbt-active #fullscreen-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #E2E8F0;
 }
 
 .ev-soal-num-badge {
@@ -12880,6 +12882,7 @@ button:active:not(:disabled),
   font-weight: 600;
   color: #37474F;
   line-height: 1.55;
+  text-align: justify;
 }
 
 .gl-empty {
