@@ -13668,3 +13668,67 @@ button:active:not(:disabled),
   text-align: justify;
   text-justify: inter-word;
 }
+
+/* ============================================================
+   UMPAN BALIK RAMAH & TOMBOL PINTAS MATERI (BUTIR 14 & 15)
+============================================================ */
+.ev-fb-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ev-fb-benar {
+  background: #E8F5E9;
+  border: 1.5px solid #A5D6A7;
+  color: #1B5E20;
+}
+
+.ev-fb-salah {
+  background: #FFF3E0;
+  border: 1.5px solid #FFCC80;
+  color: #BF360C;
+}
+
+.ev-fb-skip {
+  background: #ECEFF1;
+  border: 1.5px solid #CFD8DC;
+  color: #37474F;
+}
+
+.ev-fb-text {
+  flex: 1 1 240px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.ev-fb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 50px;
+  border: none;
+  background: #1565C0;
+  color: #FFFFFF;
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  white-space: normal;
+  text-align: left;
+}
+
+.ev-fb-btn:hover {
+  background: #0D47A1;
+  transform: translateY(-1px);
+}
