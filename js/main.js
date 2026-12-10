@@ -531,7 +531,7 @@ function playIntroAnimation() {
   gsap.set('.intro-top-logos', { opacity: 0, y: -20 });
   gsap.set('#intro-logo', { opacity: 0, y: -40, scale: 0.85 });
   gsap.set('#btn-mulai-belajar', { opacity: 0, y: 30 });
-  gsap.set('.intro-footer', { opacity: 0, xPercent: -50, y: 20 });
+  gsap.set('.intro-footer', { opacity: 0, y: 20 });
   gsap.set('#char-cowo', { x: 0, xPercent: -120, y: 0 });
   gsap.set('#char-cewe', { x: 0, xPercent: 120, y: 0 });
 
@@ -554,7 +554,7 @@ function playIntroAnimation() {
     }, '-=0.35')
     // Footer naik halus dari bawah
     .to('.intro-footer', {
-      opacity: 1, xPercent: -50, y: 0, duration: 0.55, ease: 'power2.out'
+      opacity: 1, y: 0, duration: 0.55, ease: 'power2.out'
     }, '-=0.4')
     // Karakter cowo masuk dari kiri
     .to('#char-cowo', {
