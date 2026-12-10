@@ -525,28 +525,37 @@ function playIntroAnimation() {
     return;
   }
 
-  const introTargets = ['#intro-badge', '#intro-logo', '#btn-mulai-belajar', '#char-cowo', '#char-cewe'];
+  const introTargets = ['#intro-badge', '#intro-logo', '#btn-mulai-belajar', '#char-cowo', '#char-cewe', '.intro-top-logos', '.intro-footer'];
   gsap.killTweensOf(introTargets);
-  gsap.set('#intro-badge', { opacity: 0 });
+  gsap.set('#intro-badge', { opacity: 0, y: -16 });
+  gsap.set('.intro-top-logos', { opacity: 0, y: -20 });
   gsap.set('#intro-logo', { opacity: 0, y: -40, scale: 0.85 });
   gsap.set('#btn-mulai-belajar', { opacity: 0, y: 30 });
+  gsap.set('.intro-footer', { opacity: 0, xPercent: -50, y: 20 });
   gsap.set('#char-cowo', { x: 0, xPercent: -120, y: 0 });
   gsap.set('#char-cewe', { x: 0, xPercent: 120, y: 0 });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  // Badge muncul pertama
+  // Badge dan logo instansi muncul pertama
   tl.to('#intro-badge', {
-    opacity: 1, duration: 0.45
+    opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)'
   })
+    .to('.intro-top-logos', {
+      opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.4)'
+    }, '-=0.35')
     // Logo turun dan muncul
     .to('#intro-logo', {
       opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'back.out(1.6)'
-    }, '-=0.25')
+    }, '-=0.35')
     // Tombol naik dan muncul
     .to('#btn-mulai-belajar', {
       opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.4)'
     }, '-=0.35')
+    // Footer naik halus dari bawah
+    .to('.intro-footer', {
+      opacity: 1, xPercent: -50, y: 0, duration: 0.55, ease: 'power2.out'
+    }, '-=0.4')
     // Karakter cowo masuk dari kiri
     .to('#char-cowo', {
       xPercent: 0, duration: 0.85, ease: 'power2.out'
