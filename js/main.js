@@ -3672,7 +3672,7 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
 
       return `
         <div class="ev-bahas-item">
-          <div class="ev-bahas-q">Soal ${idx + 1}: ${item.q}</div>
+          <div class="ev-bahas-q">Soal ${idx + 1}:<br>${item.q}</div>
           <div class="ev-bahas-row">
             <span class="ev-bahas-tag ${statusClass}">${statusLabel}</span>
             <span class="ev-bahas-tag" style="background:#EFF6FF;color:#1565C0;">Jawabanmu: ${pickedText}</span>
@@ -5295,7 +5295,7 @@ function submitEvaluasi(habisWaktu = false) {
     const canReveal = correct || (typeof isDevModeActive === 'function' && isDevModeActive());
 
     return `<div class="ev-bahas-item">
-      <div class="ev-bahas-q">Soal ${i + 1}${soal.level ? ` (${soal.level})` : ''}: ${soal.pertanyaan}</div>
+      <div class="ev-bahas-q">Soal ${i + 1}${soal.level ? ` (${soal.level})` : ''}:<br>${soal.pertanyaan.replace(/\n/g, '<br>')}</div>
       <div class="ev-bahas-row">
         <span class="ev-bahas-tag ${status}">${status ==='benar'?'Benar': status ==='salah'?'Salah':'Dilewati'}</span>
         ${(!correct && canReveal) ? `<span class="ev-bahas-tag correct-ans">✓ Kunci: ${jawabanBenar}</span>` : ''}
