@@ -1515,6 +1515,110 @@ body.eval-cbt-active #fullscreen-toggle {
   border-left: 3px solid transparent;
 }
 
+/* Tab Budaya Lokal (Khusus Pulau Jawa) */
+.pp-budaya-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pp-budaya-banner {
+  background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+  border: 1.5px solid #FFE082;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.pp-budaya-banner-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #E65100;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 3px;
+}
+
+.pp-budaya-banner-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4E342E;
+  line-height: 1.55;
+  text-align: justify;
+  margin: 0;
+}
+
+.pp-budaya-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pp-budaya-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-left: 4px solid #2E7D32;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.pp-budaya-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.pp-budaya-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #1A237E;
+}
+
+.pp-budaya-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #1B5E20;
+  background: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.pp-budaya-desc {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #374151;
+  line-height: 1.6;
+  text-align: justify;
+  margin: 0;
+}
+
+.pp-budaya-geo {
+  background: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.pp-budaya-geo-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #1565C0;
+  margin-bottom: 4px;
+}
+
+.pp-budaya-geo-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E3A8A;
+  line-height: 1.6;
+  text-align: justify;
+  margin: 0;
+}
+
 .pp-batas-item {
   display: flex;
   align-items: flex-start;
