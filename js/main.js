@@ -3942,6 +3942,7 @@ const SK = {
   KUIS_SUB_SESSION: 'gmt_kuis_sub_session',
   TTS_PROGRESS: 'gmt_tts_progress',
   EVAL_SESSION: 'gmt_eval_session',
+  EVAL_RESULT: 'gmt_eval_result',
   UNSUR_VISITED: 'gmt_unsur_visited',
   AUDIO_PREF: 'gmt_audio_pref',
   DEV_MODE: 'gmt_dev_mode',
@@ -4991,6 +4992,33 @@ function _clearEvalSession() {
   lsDel(SK.EVAL_SESSION);
 }
 
+function _saveEvalResult(data) {
+  try {
+    lsSet(SK.EVAL_RESULT, JSON.stringify(data));
+  } catch { }
+}
+
+function _clearEvalResult() {
+  lsDel(SK.EVAL_RESULT);
+}
+
+function _restoreEvalResult() {
+  try {
+    const raw = lsGet(SK.EVAL_RESULT);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || !Array.isArray(saved.jawaban) || saved.jawaban.length !== soalEvaluasi.length) {
+      _clearEvalResult();
+      return false;
+    }
+    _renderEvalResult(saved);
+    return true;
+  } catch {
+    _clearEvalResult();
+    return false;
+  }
+}
+
 function _setEvalFocusMode(active) {
   document.body.classList.toggle('eval-cbt-active', !!active);
   if (typeof setExamFocusGuard === 'function') setExamFocusGuard(!!active);
@@ -5041,6 +5069,7 @@ window.addEventListener('beforeunload', () => {
 
 function mulaiEvaluasi() {
   playClick();
+  _clearEvalResult();
   evState = {
     aktif: true,
     soalIdx: 0,
@@ -5399,25 +5428,27 @@ function isJawabanBenar(soal, jaw) {
   return false;
 }
 
-function submitEvaluasi(habisWaktu = false) {
-  clearInterval(evState.interval);
-  evState.aktif = false;
-  _clearEvalSession();
-  _setEvalFocusMode(false);
+function _renderEvalResult(resultData) {
+  const jawabanList = Array.isArray(resultData && resultData.jawaban)
+    ? resultData.jawaban
+    : new Array(soalEvaluasi.length).fill(null);
+  const waktuDipakai = Math.max(0, parseInt(resultData && resultData.waktuDipakai, 10) || 0);
+  const habisWaktu = !!(resultData && resultData.habisWaktu);
+
   document.getElementById('ev-modal-konfirmasi').style.display = 'none';
+  document.getElementById('ev-landing').style.display = 'none';
   document.getElementById('ev-cbt').style.display = 'none';
 
   // Hitung skor
   let benar = 0, salah = 0, skip = 0;
   soalEvaluasi.forEach((soal, i) => {
-    const jaw = evState.jawaban[i];
+    const jaw = jawabanList[i];
     if (!isSoalDijawab(soal, jaw)) { skip++; return; }
     const correct = isJawabanBenar(soal, jaw);
     if (correct) benar++; else salah++;
   });
 
   const nilai = Math.round(benar / soalEvaluasi.length * 100);
-  const waktuDipakai = EVAL_DURASI - evState.sisa;
   const wm = Math.floor(waktuDipakai / 60), ws = waktuDipakai % 60;
   const waktuStr = `${wm}:${String(ws).padStart(2, '0')}`;
 
@@ -5446,6 +5477,7 @@ function submitEvaluasi(habisWaktu = false) {
   const arc = document.getElementById('ev-ring-arc');
   const circumference = 314;
   arc.style.stroke = nilai >= 75 ? '#FFD600' : nilai >= 60 ? '#FF6B35' : '#ef5350';
+  arc.style.strokeDashoffset = String(circumference);
   setTimeout(() => {
     arc.style.strokeDashoffset = circumference - (nilai / 100 * circumference);
   }, 200);
@@ -5457,7 +5489,7 @@ function submitEvaluasi(habisWaktu = false) {
   // Pembahasan
   const pList = document.getElementById('ev-pembahasan-list');
   pList.innerHTML = soalEvaluasi.map((soal, i) => {
-    const jaw = evState.jawaban[i];
+    const jaw = jawabanList[i];
     const dijawab = isSoalDijawab(soal, jaw);
     let status = 'skip', correct = false;
     if (dijawab) {
@@ -5489,6 +5521,26 @@ function submitEvaluasi(habisWaktu = false) {
     </div>`;
   }).join('');
 
+  return nilai;
+}
+
+function submitEvaluasi(habisWaktu = false) {
+  clearInterval(evState.interval);
+  evState.aktif = false;
+  _clearEvalSession();
+  _setEvalFocusMode(false);
+
+  const waktuDipakai = Math.max(0, EVAL_DURASI - evState.sisa);
+  const resultData = {
+    jawaban: Array.isArray(evState.jawaban) ? [...evState.jawaban] : new Array(soalEvaluasi.length).fill(null),
+    waktuDipakai,
+    habisWaktu: !!habisWaktu,
+    finishedAt: Date.now()
+  };
+
+  _saveEvalResult(resultData);
+  const nilai = _renderEvalResult(resultData);
+
   // Simpan ke sistem pencapaian (terhubung ke halaman Pencapaian)
   const prevNilai = parseInt(lsGet(SK.KUIS_AKHIR_PCT) || '0');
   if (nilai > prevNilai) markKuisAkhir(nilai);
@@ -5500,6 +5552,7 @@ function submitEvaluasi(habisWaktu = false) {
 
 function resetEvaluasi() {
   playClick();
+  _clearEvalResult();
   clearInterval(evState.interval);
   evState.aktif = false;
   _setEvalFocusMode(false);
@@ -5522,12 +5575,15 @@ function resetEvaluasi() {
 function initKuis() {
   // Pulihkan sesi Evaluasi CBT yang belum selesai jika ada di LocalStorage
   if (!_restoreEvalSession() && !evState.aktif) {
-    const landing = document.getElementById('ev-landing');
-    const cbt = document.getElementById('ev-cbt');
-    const hasil = document.getElementById('ev-hasil');
-    if (landing && cbt && hasil && hasil.style.display === 'none') {
-      landing.style.display = '';
-      cbt.style.display = 'none';
+    if (!_restoreEvalResult()) {
+      const landing = document.getElementById('ev-landing');
+      const cbt = document.getElementById('ev-cbt');
+      const hasil = document.getElementById('ev-hasil');
+      if (landing && cbt && hasil) {
+        hasil.style.display = 'none';
+        landing.style.display = '';
+        cbt.style.display = 'none';
+      }
     }
   } else if (evState.aktif) {
     _setEvalFocusMode(true);
