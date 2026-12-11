@@ -1292,6 +1292,35 @@ body.eval-cbt-active #fullscreen-toggle {
   background: linear-gradient(160deg, #E0F7FA, var(--bg));
 }
 
+@media (min-width: 960px) {
+  #screen-peta .section-wrap {
+    max-width: min(1140px, 92vw);
+  }
+
+  #screen-peta .map-layer-group {
+    flex-wrap: nowrap;
+  }
+
+  #screen-peta #map-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #screen-peta #map-svg {
+    max-height: calc(100vh - 190px);
+    max-height: calc(100dvh - 190px);
+    width: 100%;
+    height: auto;
+  }
+
+  #screen-peta #pulau-popup {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 /* Kontainer peta D3 */
 #map-container {
   width: 100%;
