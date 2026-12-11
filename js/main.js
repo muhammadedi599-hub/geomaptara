@@ -2242,6 +2242,16 @@ function buildThematicLayersSVG(W, H) {
 }
 
 /* ── SWITCH LAYER TEMATIK ── */
+function scrollToMapWorkspace() {
+  const toolbar = document.getElementById('map-layer-toolbar');
+  if (!toolbar) return;
+  requestAnimationFrame(() => {
+    const rect = toolbar.getBoundingClientRect();
+    const targetY = Math.max(0, window.scrollY + rect.top - 10);
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  });
+}
+
 function switchMapLayer(layerName) {
   playClick();
   currentMapLayer = layerName;
@@ -2310,6 +2320,8 @@ function switchMapLayer(layerName) {
     if (bimoBubble) bimoBubble.innerHTML = 'Inilah jalur Cincin Api (<i>Ring of Fire</i>) yang membuat tanah pertanian Indonesia sangat subur. <img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline">';
     if (hintBar) hintBar.innerHTML = '<img src="iconapp/icongunungberapi.png" alt="Gunung Berapi" class="icon-gunung-inline"> Klik simbol segitiga merah (▲) gunung berapi atau ikon potensi maritim/agraris di atas peta.';
   }
+
+  scrollToMapWorkspace();
 }
 
 /* ── LOGIKA LAYER 2: SIMULATOR 3 ZONA WAKTU ── */
@@ -2479,6 +2491,7 @@ function toggleMapRuler(forceState) {
     if (rulerPoints.length === 0) {
       setRulerPreset('Jakarta', [106.84, -6.20], 'IKN Nusantara (Kalimantan Timur)', [116.70, -0.97]);
     }
+    scrollToMapWorkspace();
   }
 }
 
