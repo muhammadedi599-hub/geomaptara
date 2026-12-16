@@ -1,6 +1,4 @@
-/* ============================================================
-   guru.js - Logika Dasbor Guru GeoMapTara (Supabase Auth + DB)
-============================================================ */
+// Logika Dasbor Guru GeoMapTara (Supabase Auth dan Database).
 const SUPABASE_URL = 'https://gcwfmvmowrkfpnjmxhdt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_7l_LZk897Km2oQYeFo8QTw_0Y2Cn_sn';
 
@@ -99,7 +97,7 @@ async function enterDashboard(user) {
 
 async function loadMyClasses() {
   const listEl = document.getElementById('class-list');
-  listEl.innerHTML = '<div class="empty-state">Memuat daftar kelas...</div>';
+  listEl.innerHTML = '<div class="empty-state state-loading" role="status">Memuat daftar kelas...</div>';
 
   const { data, error } = await sb
     .from('classes')
@@ -107,7 +105,8 @@ async function loadMyClasses() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    listEl.innerHTML = '<div class="empty-state">Gagal memuat kelas: ' + escapeHtml(error.message) + '</div>';
+    listEl.innerHTML = '<div class="empty-state state-error" role="alert">Gagal memuat kelas: ' + escapeHtml(error.message) +
+      '<div><button type="button" class="state-retry-btn" onclick="loadMyClasses()">Coba Lagi</button></div></div>';
     return;
   }
 
@@ -167,7 +166,7 @@ async function selectClass(classId) {
 async function loadStudentsForActiveClass() {
   if (!activeClass) return;
   const tbody = document.getElementById('student-table-body');
-  tbody.innerHTML = '<tr><td colspan="12" class="table-empty">Memuat data murid...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="12" class="table-empty state-loading" role="status">Memuat data murid...</td></tr>';
 
   const { data, error } = await sb
     .from('student_progress')
@@ -176,7 +175,8 @@ async function loadStudentsForActiveClass() {
     .order('updated_at', { ascending: false });
 
   if (error) {
-    tbody.innerHTML = '<tr><td colspan="12" class="table-empty">Gagal memuat data: ' + escapeHtml(error.message) + '</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="12" class="table-empty state-error" role="alert">Gagal memuat data: ' + escapeHtml(error.message) +
+      '<div><button type="button" class="state-retry-btn" onclick="loadStudentsForActiveClass()">Coba Lagi</button></div></td></tr>';
     return;
   }
 

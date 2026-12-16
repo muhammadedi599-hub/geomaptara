@@ -1,6 +1,4 @@
-/* ============================================================
-   WEB AUDIO API – Sound System v2.0 (Petualangan Anak SD)
-============================================================ */
+// Sistem audio Web Audio API v2.0.
 let audioCtx = null;
 let soundOn = true;
 
@@ -381,6 +379,8 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleBtn.textContent = '🔇';
       toggleBtn.classList.toggle('sound-active', false);
       toggleBtn.classList.toggle('sound-muted', true);
+      toggleBtn.setAttribute('aria-pressed', 'false');
+      toggleBtn.setAttribute('aria-label', 'Suara dan Musik (Mati)');
     }
   }
   if (_bgMusicExplicitOff) {
@@ -450,6 +450,8 @@ function toggleSound() {
     toggleBtn.textContent = soundOn ? '🔊' : '🔇';
     toggleBtn.classList.toggle('sound-active', soundOn);
     toggleBtn.classList.toggle('sound-muted', !soundOn);
+    toggleBtn.setAttribute('aria-pressed', String(soundOn));
+    toggleBtn.setAttribute('aria-label', soundOn ? 'Suara dan Musik (Aktif)' : 'Suara dan Musik (Mati)');
   }
   if (!soundOn) {
     if (bgMusicTimer) { clearTimeout(bgMusicTimer); bgMusicTimer = null; }
@@ -484,11 +486,103 @@ document.addEventListener('fullscreenchange', () => {
   if (btn) btn.innerHTML = document.fullscreenElement ? '<img src="iconappv2/icon-window-overlap.png" alt="Keluar Layar Penuh" class="icon-v2-topbar">' : '<img src="iconappv2/icon-fullscreen.png" alt="Layar Penuh" class="icon-v2-topbar">';
 });
 
-/* ============================================================
-   NAVIGATION
-============================================================ */
-function goTo(name) {
-  playClick();
+// Navigasi antar layar dan sinkronisasi riwayat URL browser.
+const SCREEN_ROUTES = {
+  intro: '/',
+  menu: '/menu',
+  materi: '/materi',
+  peta: '/peta',
+  kuis: '/kuis',
+  'kuis-sub': '/kuis-sub',
+  game: '/game',
+  petunjuk: '/petunjuk',
+  tentang: '/tentang',
+  pencapaian: '/pencapaian',
+  pengaturan: '/pengaturan'
+};
+
+const ROUTE_TO_SCREEN = {
+  '/': 'intro',
+  '/index.html': 'intro',
+  '/menu': 'menu',
+  '/materi': 'materi',
+  '/peta': 'peta',
+  '/kuis': 'kuis',
+  '/evaluasi': 'kuis',
+  '/kuis-sub': 'kuis-sub',
+  '/game': 'game',
+  '/petunjuk': 'petunjuk',
+  '/tentang': 'tentang',
+  '/pencapaian': 'pencapaian',
+  '/pengaturan': 'pengaturan'
+};
+
+const SCREEN_TITLES = {
+  intro: 'GeoMapTara | Media Pembelajaran IPAS Kelas 5',
+  menu: 'Menu Utama | GeoMapTara',
+  materi: 'Belajar Materi | GeoMapTara',
+  peta: 'Jelajah Peta Nusantara | GeoMapTara',
+  kuis: 'Evaluasi | GeoMapTara',
+  'kuis-sub': 'Kuis Sub-Materi | GeoMapTara',
+  game: 'Mini Game Tebas Buah | GeoMapTara',
+  petunjuk: 'Petunjuk Penggunaan | GeoMapTara',
+  tentang: 'Tentang Media | GeoMapTara',
+  pencapaian: 'Pencapaian | GeoMapTara',
+  pengaturan: 'Pengaturan | GeoMapTara'
+};
+
+function _useCleanPaths() {
+  const proto = window.location.protocol;
+  const host = window.location.hostname;
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '';
+  return (proto === 'http:' || proto === 'https:') && !isLocalHost;
+}
+
+function _getScreenFromLocation() {
+  if (_useCleanPaths()) {
+    let path = (window.location.pathname || '/').toLowerCase();
+    if (path.length > 1 && path.endsWith('/')) path = path.replace(/\/+$/, '');
+    if (path === '/' || path === '/index.html') {
+      const h = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+      if (h && SCREEN_ROUTES[h]) return h;
+      return 'intro';
+    }
+    return ROUTE_TO_SCREEN[path] || 'intro';
+  }
+  const h = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+  return (h && SCREEN_ROUTES[h]) ? h : 'intro';
+}
+
+function _syncUrlForScreen(name, mode) {
+  if (SCREEN_TITLES[name]) document.title = SCREEN_TITLES[name];
+  if (mode === 'none') return;
+  const route = SCREEN_ROUTES[name] || '/';
+  const state = { screen: name };
+  try {
+    if (_useCleanPaths()) {
+      const curPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+      if (mode === 'push') {
+        if (curPath === route && history.state && history.state.screen === name) return;
+        history.pushState(state, '', route);
+      } else {
+        history.replaceState(state, '', route);
+      }
+    } else {
+      const targetHash = name === 'intro' ? '' : '#' + name;
+      if (mode === 'push') {
+        if (window.location.hash === targetHash && history.state && history.state.screen === name) return;
+        history.pushState(state, '', targetHash || '#intro');
+      } else {
+        history.replaceState(state, '', targetHash || '#intro');
+      }
+    }
+  } catch (e) { }
+}
+
+function goTo(name, opts) {
+  const options = opts || {};
+  const historyMode = options.historyMode || 'push';
+  if (!options.silent) playClick();
   // Jika keluar dari screen-game, hentikan iframe game agar suaranya tidak bocor
   const gmFrame = document.getElementById('gm-scratch-frame');
   if (name !== 'game' && gmFrame && gmFrame.getAttribute('src')) {
@@ -505,6 +599,7 @@ function goTo(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const el = document.getElementById('screen-' + name);
   if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+  _syncUrlForScreen(name, historyMode);
   if (name === 'materi') { setTimeout(playNotif, 220); setTimeout(mtRevealVisible, 300); setTimeout(initLevelSystem, 80); setTimeout(renderAllKuisLaunchpads, 90); setTimeout(syncMobilePosStickyOffset, 80); }
   if (name === 'kuis') initKuis();
   if (name === 'peta') initMap();
@@ -516,9 +611,30 @@ function goTo(name) {
   if (name === 'petunjuk' || name === 'tentang') setTimeout(initInteractiveCardsReveal, 80);
 }
 
-/* ============================================================
-   INTRO PAGE – GSAP ANIMATIONS
-============================================================ */
+window.addEventListener('popstate', (event) => {
+  const target = (event.state && event.state.screen && SCREEN_ROUTES[event.state.screen])
+    ? event.state.screen
+    : _getScreenFromLocation();
+  goTo(target, { historyMode: 'none', silent: true });
+});
+
+window.addEventListener('hashchange', () => {
+  if (!_useCleanPaths()) {
+    const target = _getScreenFromLocation();
+    goTo(target, { historyMode: 'none', silent: true });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const initialScreen = _getScreenFromLocation();
+  if (initialScreen !== 'intro') {
+    goTo(initialScreen, { historyMode: 'replace', silent: true });
+  } else {
+    _syncUrlForScreen('intro', 'replace');
+  }
+});
+
+// Animasi GSAP halaman pembuka.
 function playIntroAnimation() {
   if (typeof gsap === 'undefined') {
     setTimeout(playIntroAnimation, 80);
@@ -602,9 +718,7 @@ function playIntroAnimation() {
   playIntroAnimation();
 })();
 
-/* ============================================================
-   MATERI – TABS
-============================================================ */
+// Tab materi pembelajaran.
 function switchTab(id, btn) {
   playClick();
   if (id !== 'a') stopMateriVideoA();
@@ -667,9 +781,7 @@ function mtRevealVisible() {
   });
 })();
 
-/* ============================================================
-   MATERI – UNSUR PETA & INTERAKSI BUKU PAKET
-============================================================ */
+// Unsur peta dan interaksi buku paket.
 const UNSUR = {
   judul: { title:'Judul Peta', desc:'Dalam setiap peta perlu ada judul untuk menginformasikan jenis dan wilayah peta. Biasanya ditulis di bagian atas dengan huruf besar agar mudah dibaca oleh siapa pun yang mengamati peta.'},
   legenda: { title: '<img src="iconapp/iconcatatanlist.png" alt="Catatan" class="icon-catatanlist-inline"> Legenda/Keterangan', desc: 'Legenda menjelaskan keterangan simbol-simbol pada suatu peta. Dengan legenda, kita bisa memahami arti setiap warna, garis, atau simbol yang ada di dalam peta.' },
@@ -820,9 +932,7 @@ function showManfaatDetail(idx, chipEl) {
   if (typeof recordPosActivity === 'function' && MANFAAT_LAUT_DATA[idx]) recordPosActivity('c', 2, 'm_' + idx);
 }
 
-/* ============================================================
-   VIDEO SIMULASI
-============================================================ */
+// Simulasi video pembelajaran.
 function simulasiVideo() {
   playNotif();
   alert('Video Pembelajaran\n\n"Bentuk Wilayah Indonesia"\n\n(Ini adalah simulasi. Pada implementasi nyata, tambahkan tag <video>atau link YouTube embed di sini.)');
@@ -852,19 +962,11 @@ function stopMateriVideoA() {
   resumeBgMusicAfterGame();
 }
 
-/* ============================================================
-   D3.js + TopoJSON PETA INDONESIA
-   Sumber data: Natural Earth via topojson/world-atlas
-   + Data provinsi Indonesia dari github.com/superpikar/indonesia-geojson
-============================================================ */
+// Peta Indonesia D3.js dan TopoJSON (Natural Earth + superpikar/indonesia-geojson).
 let mapInitialized = false;
 let svgD3, projection, pathGen, zoomBehavior, gMap;
 
-/* ============================================================
-   PULAU CATEGORY MAPPING
-   Klik SATU PROVINSI → seluruh pulau besar menyala bersama.
-   7 kategori: Sumatera, Jawa, Kalimantan, Sulawesi, Papua, Maluku, Bali
-============================================================ */
+// Pemetaan 7 kategori pulau besar: klik satu provinsi menyalakan seluruh pulau.
 function getRawName(properties) {
   const p = properties || {};
   return p.provinsi || p.Provinsi || p.name || p.Name
@@ -927,10 +1029,7 @@ function getPulauCategory(name) {
   return 'other';
 }
 
-/* ============================================================
-   DATA INFORMASI LENGKAP 7 PULAU BESAR
-   Berisi: letak geografis, batas samudra, fakta menarik
-============================================================ */
+// Data informasi lengkap 7 pulau besar (letak geografis, batas samudra, fakta menarik).
 const PULAU_INFO = {
   'Sumatera': {
     emoji: '',
@@ -1792,9 +1891,7 @@ function resetZoom() {
   svgD3.transition().duration(450).call(zoomBehavior.transform, d3.zoomIdentity);
 }
 
-/* ============================================================
-   ★ JELAJAH PETA v2.0: MULTI-LAYER PETA TEMATIK & PENGGARIS SKALA
-============================================================ */
+// Jelajah Peta v2.0: multi-layer peta tematik dan penggaris skala.
 
 // Data Pin Astronomis & Khatulistiwa
 const ASTRO_PINS_DATA = {
@@ -2735,9 +2832,7 @@ function drawRulerPin(x, y, letter, label, color, invScale = 1) {
     .text(letter);
 }
 
-/* ============================================================
-   KUIS
-============================================================ */
+// Kuis utama.
 const SOAL_BANK = [
   { q: 'Yang dimaksud dengan legenda dalam peta adalah....', opts: ['nama peta di bagian atas', 'kumpulan simbol beserta penjelasannya', 'perbandingan jarak di peta dengan aslinya', 'tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
   { q: 'Indonesia terletak di antara dua samudra, yaitu....', opts: ['Atlantik dan Pasifik', 'Hindia dan Atlantik', 'Hindia dan Pasifik', 'Arktik dan Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
@@ -2846,9 +2941,7 @@ function tampilHasil() {
 function ulangKuis() { playClick(); initKuis(); }
 
 
-/* ============================================================
-   MINI GAME A, B, C — TEKA-TEKI SILANG (TTS) INTERAKTIF
-============================================================ */
+// Mini game Teka-Teki Silang (TTS) interaktif untuk Sub-Materi A, B, dan C.
 const TTS_CONFIG = {
   a: {
     rows: 8,
@@ -3279,9 +3372,7 @@ function mgcReset() {
 
 document.addEventListener('DOMContentLoaded', () => { initAllTTS(); });
 
-/* ============================================================
-   KUIS A / B / C — BANK SOAL & ENGINE
-============================================================ */
+// Bank soal dan engine kuis A, B, dan C.
 const SOAL = {
   a: [
     { q: 'Yang dimaksud dengan peta adalah....', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
@@ -3922,9 +4013,7 @@ function selesaiKuisSubKembaliKeMateri() {
   }, 200);
 }
 
-/* ============================================================
-   STORAGE — localStorage keys
-============================================================ */
+// Kunci penyimpanan localStorage.
 const SK = {
   NAMA: 'gmt_nama',
   SERTIF_OWNER: 'gmt_sertif_owner',
@@ -3978,9 +4067,7 @@ function lsDel(key) {
   } catch (e) { }
 }
 
-/* ============================================================
-   NAMA MURID
-============================================================ */
+// Pengelolaan nama murid.
 function getNama() { return lsGet(SK.NAMA) || ''; }
 function getSertifOwner() { return lsGet(SK.SERTIF_OWNER) || ''; }
 function isNamaTerkunciSertif() { return !!getSertifOwner(); }
@@ -4049,9 +4136,7 @@ function mulaiDariIntro() {
   showModalNama(false);
 }
 
-/* ============================================================
-   PROGRESS TRACKING — dipanggil dari fungsi game/kuis
-============================================================ */
+// Pelacakan progres dari fungsi game dan kuis.
 function markMgaDone() {
   lsSet(SK.MGA_DONE, '1');
   refreshPencapaian();
@@ -4086,9 +4171,7 @@ function markKuisAkhir(pct) {
   refreshPencapaian();
 }
 
-/* ============================================================
-   PENCAPAIAN — Direct Navigation & Helpers
-============================================================ */
+// Navigasi langsung dan helper halaman pencapaian.
 const PULAU_DATA = [
   { name: 'Sumatera', label: 'Sumatra', icon: '<img src="iconapp/iconmacan.png" alt="Sumatra" class="icon-fauna-stamp">' },
   { name: 'Jawa', label: 'Jawa', icon: '<img src="iconapp/icongunungberapi.png" alt="Jawa" class="icon-fauna-stamp">' },
@@ -4274,9 +4357,7 @@ function renderGuidanceBox(allDoneCount, total) {
   }
 }
 
-/* ============================================================
-   PENCAPAIAN — Main Render Function
-============================================================ */
+// Render utama halaman pencapaian.
 function refreshPencapaian() {
   if (!document.getElementById('p-list-materi')) return;
 
@@ -4507,9 +4588,7 @@ function refreshPencapaian() {
   }
 }
 
-/* ============================================================
-   SERTIFIKAT — canvas render + download
-============================================================ */
+// Render canvas sertifikat dan unduhan.
 // Simpan dataURL sertifikat setelah render
 let _sertifDataURL = null;
 let _sertifNama = null;
@@ -4638,9 +4717,7 @@ function closeSertifPreview() {
 }
 
 
-/* ============================================================
-   RESET PROGRESS
-============================================================ */
+// Reset progres belajar.
 function confirmResetProgress() {
   playClick();
   document.getElementById('modal-reset-1').style.display = 'flex';
@@ -4672,14 +4749,10 @@ function doResetProgress() {
   playNotif();
 }
 
-/* ============================================================
-   HOOK — focusPulau sudah langsung di-patch di fungsi aslinya
-============================================================ */
+// Hook focusPulau sudah dipasang langsung pada fungsi aslinya.
 
 
-/* ============================================================
-   EVALUASI CBT
-============================================================ */
+// Evaluasi CBT.
 const EVAL_DURASI = 30 * 60; // 30 menit dalam detik
 
 const soalEvaluasi = [
@@ -5590,9 +5663,7 @@ function initKuis() {
   }
 }
 
-/* ============================================================
-   PENGATURAN — render & logic
-============================================================ */
+// Render dan logika halaman pengaturan.
 function refreshPengaturan() {
   // Update nama & status kunci sertifikat di profil card
   _syncNamaLockUI();
@@ -5621,9 +5692,7 @@ function refreshPengaturan() {
   }
 }
 
-/* ============================================================
-   MODE DEVELOPER (Khusus Presentasi / Pengujian)
-============================================================ */
+// Mode developer (khusus presentasi dan pengujian).
 const DEV_PASSWORD = 'gmt123';
 let _devTapCount = 0;
 let _devTapTimer = null;
@@ -5859,9 +5928,7 @@ function testSoundEffect() {
   }
 }
 
-/* ============================================================
-   MASKOT – Pesan per pulau (Jelajah Peta)
-============================================================ */
+// Pesan maskot per pulau di Jelajah Peta.
 const PULAU_MASKOT_MSG = {
   'Sumatera': 'Wah, ini Pulau Sumatra! Tahukah kamu, di sini ada Danau Toba, danau vulkanik terbesar di dunia, serta harimau sumatra yang gagah tinggal di hutan-hutannya.',
   'Jawa': 'Ini dia Pulau Jawa. Pulau terpadat di Indonesia dengan 150 juta penduduk. Di sini ada Jakarta, ibu kota kita, dan 29 gunung berapi aktif, lo. Cek juga tab Budaya untuk mengenal tradisi khas Kabupaten Kendal!',
@@ -5872,11 +5939,7 @@ const PULAU_MASKOT_MSG = {
   'Bali': 'Ini Pulau Bali yang mendunia. Dikenal sebagai Pulau Dewata dengan seni dan budaya yang sangat kaya.'
 };
 
-/* ============================================================
-   TUTORIAL ONBOARDING - Sistem tutorial interaktif
-   Hanya muncul sekali (localStorage). Bisa dipanggil ulang
-   via tombol Bantuan di menu utama.
-============================================================ */
+// Tutorial onboarding interaktif: tampil sekali via localStorage, bisa dipanggil ulang lewat Bantuan.
 
 /**
  * TUTORIAL_STEPS – setiap step bisa punya `target` (CSS selector elemen yang
@@ -6231,9 +6294,7 @@ function closeTutorial() {
   }, 320);
 }
 
-/* ============================================================
-   PETUNJUK PENGGUNAAN – Tab Switcher
-============================================================ */
+// Pengalih tab halaman Petunjuk Penggunaan.
 function switchPtkTab(tabKey, btn) {
   if (typeof playClick === 'function') playClick();
   document.querySelectorAll('.ptk-tab-btn').forEach(b => b.classList.remove('active'));
@@ -6251,9 +6312,7 @@ function switchPtkTab(tabKey, btn) {
   setTimeout(initInteractiveCardsReveal, 80);
 }
 
-/* ============================================================
-   TENTANG MEDIA – Tab Switcher
-============================================================ */
+// Pengalih tab halaman Tentang Media.
 function switchTtTab(tabKey, btn) {
   if (typeof playClick === 'function') playClick();
   document.querySelectorAll('.tt-tab-btn').forEach(b => b.classList.remove('active'));
@@ -6271,11 +6330,7 @@ function switchTtTab(tabKey, btn) {
   setTimeout(initInteractiveCardsReveal, 80);
 }
 
-/* ============================================================
-   INTERACTIVE CARDS SCROLL REVEAL (PETUNJUK & TENTANG)
-   – Menggunakan IntersectionObserver agar animasi berulang
-     setiap kali card masuk viewport (scroll atas & bawah)
-============================================================ */
+// Scroll reveal kartu Petunjuk dan Tentang via IntersectionObserver agar animasi berulang saat masuk viewport.
 
 // Satu observer global yang di-reuse
 let _cardObserver = null;
@@ -6356,9 +6411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(renderAllKuisLaunchpads, 340);
 });
 
-/* ============================================================
-   SISTEM LEVEL & PERAYAAN MASKOT (DUOLINGO STYLE)
-============================================================ */
+// Sistem level dan perayaan maskot.
 
 const LEVEL_A_DATA = {
   1: {
@@ -6838,9 +6891,7 @@ function advanceNextLevel() {
   }
 }
 
-/* ============================================================
-   BAHAN AJAR PDF – BUKA MODAL VIEWER & UNDUH (MENU BELAJAR)
-============================================================ */
+// Pembuka modal viewer dan unduh bahan ajar PDF.
 const BAHAN_AJAR_PDF_URL = 'assets/bahanajar/BAHAN%20AJAR%20BAGAIMANA%20BENTUK%20INDONESIAKU.pdf';
 
 function bukaModalBahanAjar() {
@@ -6871,9 +6922,7 @@ function unduhBahanAjar() {
   playNotif();
 }
 
-/* ============================================================
-   MINI GAME SCRATCH – TEBAS BUAH NUSANTARA (games/tebas-buah.html)
-============================================================ */
+// Mini game Tebas Buah Nusantara (games/tebas-buah.html).
 const MINI_GAME_URL = 'games/tebas-buah.html';
 
 function bukaMiniGameScratch() {
@@ -6907,9 +6956,7 @@ function keluarMiniGame() {
 }
 
 
-/* ============================================================
-   GLOSARIUM ISTILAH GEOGRAFI & IPAS (M-P0-2)
-============================================================ */
+// Data glosarium istilah geografi dan IPAS.
 const GLOSARIUM_DATA = [
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Peta', arti: 'Gambaran permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
   { kat: 'a', katLabel: 'A. Membaca Peta', istilah: 'Judul Peta', arti: 'Tulisan di bagian atas peta yang menunjukkan isi, tema, dan wilayah yang digambarkan.' },
@@ -6996,9 +7043,7 @@ function renderGlosarium() {
 }
 
 
-/* ============================================================
-   ACTIVE LEARNING GATE – SYARAT INTERAKTIF & TIMER ADAPTIF 7-POS
-============================================================ */
+// Active learning gate: syarat interaktif dan timer adaptif 7-pos.
 const POS_GATE_CONFIG = {
   'a-1': { type: 'video_timer', waitSeconds: 60, labelWaitClick: 'Putar Video Pembelajaran di atas dulu, ya!', labelTimer: 'Tonton video minimal 1 menit' },
   'a-2': { type: 'interactive', targetCount: 1, label: 'Jawab benar Ayo Analisis Cerita di atas dulu!' },
@@ -7273,9 +7318,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ============================================================
-   EXAM FOCUS GUARD – ANTI KELUAR TAB & JENDELA MENGAMBANG (10 DETIK)
-============================================================ */
+// Penjaga fokus ujian: anti keluar tab dan jendela mengambang (10 detik).
 let _examGuardActive = false;
 let _examPenaltyActive = false;
 let _examPenaltyWaitingReturn = false;
@@ -7416,9 +7459,7 @@ window.addEventListener('focus', () => {
   }
 });
 
-/* ============================================================
-   SMART STICKY NAVIGASI POS DI MODE MOBILE (HIDE ON SCROLL DOWN, REVEAL ON UP)
-============================================================ */
+// Navigasi pos sticky adaptif di mobile (sembunyi saat gulir turun, tampil saat gulir naik).
 function syncMobilePosStickyOffset() {
   const sidebar = document.getElementById('mt-sidebar');
   const tabWrap = document.querySelector('#screen-materi .mt-tab-wrap');

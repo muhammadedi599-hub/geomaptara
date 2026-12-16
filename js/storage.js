@@ -1,6 +1,4 @@
-/* ============================================================
-   storage.js – Semua operasi localStorage GeoMapTara
-============================================================ */
+// Kunci penyimpanan localStorage GeoMapTara.
 
 const STORAGE_KEYS = {
   NAMA: 'geomaptara_nama',
@@ -8,5 +6,3 @@ const STORAGE_KEYS = {
   RIWAYAT: 'geomaptara_riwayat',
   SETTINGS: 'geomaptara_settings',
 };
-
-// Akan diisi saat fitur progress & sertifikat dikerjakan

@@ -1,8 +1,4 @@
-/* ============================================================
-   cloud-sync.js - Sinkronisasi Hybrid (LocalStorage + Supabase)
-   Mode Mandiri (tanpa kode kelas) tetap 100% localStorage.
-   Mode Kelas (pakai kode kelas) otomatis sinkron ke Dasbor Guru.
-============================================================ */
+// Sinkronisasi hybrid (LocalStorage + Supabase): mode mandiri memakai localStorage, mode kelas sinkron ke Dasbor Guru.
 (function () {
   const SUPABASE_URL = 'https://gcwfmvmowrkfpnjmxhdt.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_7l_LZk897Km2oQYeFo8QTw_0Y2Cn_sn';

@@ -1,5 +1,1 @@
-/* ============================================================
-   progress.js – Logika progress, pencapaian & sertifikat
-============================================================ */
-
-// Akan diisi saat fitur progress & sertifikat dikerjakan
+// Logika progress, pencapaian, dan sertifikat GeoMapTara.
