@@ -948,7 +948,7 @@ function playMateriVideoA() {
   if (!_materiAVideoThumbHTML) _materiAVideoThumbHTML = box.innerHTML;
   playClick();
   pauseBgMusicForGame();
-  box.innerHTML = `<iframe id="yt-materi-a-iframe" class="yt-embed-iframe" src="https://www.youtube.com/embed/${MATERI_A_YT_ID}?autoplay=1&rel=0" title="Video Pembelajaran: Membaca Peta" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  box.innerHTML = `<iframe id="yt-materi-a-iframe" class="yt-embed-iframe" src="https://www.youtube.com/embed/${MATERI_A_YT_ID}?autoplay=1&rel=0" title="Video Pembelajaran: Membaca Peta" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"></iframe>`;
   if (typeof recordPosActivity === 'function') recordPosActivity('a', 1, 'video_play');
 }
 
