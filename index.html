@@ -1576,8 +1576,9 @@
                     </p>
                     <div class="skala-slider-row">
                       <span style="font-size:12px;font-weight:800;color:#E65100;">1 cm</span>
+                      <label class="sr-only" for="skala-slider-input">Jarak pada peta dalam sentimeter</label>
                       <input type="range" min="1" max="10" value="2" class="skala-slider" id="skala-slider-input"
-                        oninput="updateSkalaSim(this.value)" />
+                        name="skala-jarak" oninput="updateSkalaSim(this.value)" />
                       <span style="font-size:12px;font-weight:800;color:#E65100;">10 cm</span>
                     </div>
                     <div class="skala-result-pill" id="skala-sim-output">
@@ -2932,7 +2933,7 @@
     <div class="gm-stage-wrap">
       <div class="gm-frame-card">
         <iframe id="gm-scratch-frame" class="gm-scratch-frame" title="Mini Game Tebas Buah GeoMapTara" src=""
-          allow="autoplay; fullscreen" allowfullscreen></iframe>
+          allow="autoplay; fullscreen"></iframe>
       </div>
     </div>
   </div>
@@ -4194,8 +4195,9 @@
       <div class="modal-title"><img src="iconapp/iconsapa.png" alt="Sapa" class="icon-sapa-inline" width="155" height="147"> Hai, siapa namamu?
       </div>
       <div class="modal-sub">Namamu akan tampil di profil dan sertifikatmu.</div>
-      <input class="modal-input" id="modal-nama-input" type="text" maxlength="40"
-        placeholder="Tulis nama lengkapmu..." />
+      <label class="sr-only" for="modal-nama-input">Nama lengkap</label>
+      <input class="modal-input" id="modal-nama-input" name="nama-lengkap" type="text" maxlength="40"
+        autocomplete="name" placeholder="Tulis nama lengkapmu..." />
       <button class="btn-modal-ok" onclick="simpanNama()">Simpan ✓</button>
     </div>
   </div>
@@ -4244,8 +4246,10 @@
         </div>
         <div id="cfg-kelas-form">
           <div class="cfg-kelas-inputs">
-            <input type="text" id="cfg-kelas-code" class="cfg-kelas-input" placeholder="Kode Kelas (misal: GMT5A2)" maxlength="12" autocomplete="off">
-            <input type="text" id="cfg-kelas-absen" class="cfg-kelas-input cfg-kelas-absen" placeholder="No. Absen (opsional)" maxlength="10" autocomplete="off">
+            <label class="sr-only" for="cfg-kelas-code">Kode kelas</label>
+            <input type="text" id="cfg-kelas-code" name="cfg-kelas-code" class="cfg-kelas-input" placeholder="Kode Kelas (misal: GMT5A2)" maxlength="12" autocomplete="off">
+            <label class="sr-only" for="cfg-kelas-absen">Nomor absen</label>
+            <input type="text" id="cfg-kelas-absen" name="cfg-kelas-absen" class="cfg-kelas-input cfg-kelas-absen" placeholder="No. Absen (opsional)" maxlength="10" autocomplete="off">
             <button type="button" class="cfg-btn primary" onclick="GeoCloud.handleJoinFromSettings()">Gabung Kelas</button>
           </div>
           <div id="cfg-kelas-fb" class="mk-fb" style="display:none;"></div>
@@ -4388,13 +4392,16 @@
     <div class="modal-box" style="max-width:380px;">
       <div class="modal-title">Masuk Mode Developer</div>
       <div class="modal-sub">Masukkan kata sandi untuk membuka panel kontrol pengembang:</div>
-      <input type="password" id="dev-pw-input" class="modal-input" placeholder="Masukkan kata sandi..."
-        autocomplete="off" />
-      <div id="dev-pw-error" class="dev-pw-error" style="display:none;"></div>
-      <div class="modal-btns">
-        <button class="btn-modal-cancel" onclick="closeDevAuthModal()">Batal</button>
-        <button class="btn-modal-ok" onclick="checkDevPassword()">Masuk</button>
-      </div>
+      <form onsubmit="event.preventDefault(); checkDevPassword();">
+        <label class="sr-only" for="dev-pw-input">Kata sandi developer</label>
+        <input type="password" id="dev-pw-input" name="dev-password" class="modal-input" placeholder="Masukkan kata sandi..."
+          autocomplete="current-password" />
+        <div id="dev-pw-error" class="dev-pw-error" style="display:none;"></div>
+        <div class="modal-btns">
+          <button type="button" class="btn-modal-cancel" onclick="closeDevAuthModal()">Batal</button>
+          <button type="submit" class="btn-modal-ok">Masuk</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -4510,8 +4517,9 @@
       <div class="gl-controls">
         <div class="gl-search-wrap">
           <img src="iconapp/iconkacapembesar.png" alt="Cari" class="gl-search-icon" width="56" height="71">
-          <input type="text" id="glosarium-search" class="gl-search-input"
-            placeholder="Cari istilah (misal: skala, legenda, maritim)..." oninput="filterGlosarium(this.value)">
+          <label class="sr-only" for="glosarium-search">Cari istilah glosarium</label>
+          <input type="text" id="glosarium-search" name="glosarium-search" class="gl-search-input"
+            autocomplete="off" placeholder="Cari istilah (misal: skala, legenda, maritim)..." oninput="filterGlosarium(this.value)">
         </div>
         <div class="gl-filter-bar" id="glosarium-filters">
           <button type="button" class="gl-filter-btn active" onclick="setGlosariumKat('all', this)">Semua</button>
@@ -4534,9 +4542,11 @@
         <div class="modal-sub">
           Masukkan kode kelas dari gurumu agar progres belajar, nilai kuis, dan evaluasi terhubung ke kelas. Jika belajar mandiri, kamu bisa melewati langkah ini.
         </div>
-        <input type="text" id="modal-kelas-code" class="modal-input" placeholder="Kode Kelas (contoh: GMT5A2)"
+        <label class="sr-only" for="modal-kelas-code">Kode kelas</label>
+        <input type="text" id="modal-kelas-code" name="modal-kelas-code" class="modal-input" placeholder="Kode Kelas (contoh: GMT5A2)"
           maxlength="12" autocomplete="off" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:2px;" />
-        <input type="text" id="modal-kelas-absen" class="modal-input" placeholder="Nomor Absen (opsional, contoh: 12)"
+        <label class="sr-only" for="modal-kelas-absen">Nomor absen</label>
+        <input type="text" id="modal-kelas-absen" name="modal-kelas-absen" class="modal-input" placeholder="Nomor Absen (opsional, contoh: 12)"
           maxlength="10" autocomplete="off" style="margin-top:8px;" />
         <div id="modal-kelas-fb" class="mk-fb" style="display:none;"></div>
         <div class="modal-btns" style="margin-top:14px;">
