@@ -628,8 +628,10 @@ body.eval-cbt-active #fullscreen-toggle {
   position: relative;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 12px;
   padding: 14px 18px 0;
 }
 
@@ -674,6 +676,8 @@ body.eval-cbt-active #fullscreen-toggle {
 
 .menu-top-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -688,6 +692,7 @@ body.eval-cbt-active #fullscreen-toggle {
   cursor: pointer;
   font-family: 'Fredoka One', sans-serif;
   font-size: clamp(12px, 2.5vw, 15px);
+  white-space: nowrap;
   color: var(--primary);
   box-shadow: 0 4px 14px rgba(21, 101, 192, 0.15);
   transition: transform .18s, box-shadow .18s, background .18s;
@@ -781,6 +786,8 @@ body.eval-cbt-active #fullscreen-toggle {
 
 .menu-side-card .sc-text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .menu-side-card .sc-title {
@@ -1017,8 +1024,8 @@ body.eval-cbt-active #fullscreen-toggle {
   }
 
   .menu-side-card {
-    flex: 1 1 135px;
-    padding: 8px 10px;
+    flex: 1 1 220px;
+    padding: 9px 12px;
     border-radius: 14px;
   }
 
@@ -1058,6 +1065,23 @@ body.eval-cbt-active #fullscreen-toggle {
 
 /* Tablet kecil / medium (belum ke-cover breakpoint 640px di atas) */
 @media (min-width: 641px) and (max-width: 900px) {
+  #menu-topbar {
+    justify-content: center;
+    gap: 8px 12px;
+    padding: 12px 14px 0;
+  }
+
+  .menu-top-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .menu-top-btn {
+    padding: 7px 13px;
+    font-size: 13px;
+  }
+
   #menu-main-layout {
     flex-direction: column;
     align-items: center;
@@ -1070,7 +1094,7 @@ body.eval-cbt-active #fullscreen-toggle {
   }
 
   .menu-side-card {
-    flex: 1 1 180px;
+    flex: 1 1 220px;
   }
 }
 
@@ -13188,6 +13212,53 @@ button:active:not(:disabled),
   margin: auto;
 }
 
+/* Pindahkan tombol floating suara & fullscreen ke pojok kanan atas saat topbar menumpuk (<= 900px) agar tidak menimpa ilustrasi karakter */
+@media (max-width: 900px) {
+  body:has(#screen-intro.active) #sound-toggle,
+  body:has(#screen-intro.active) #fullscreen-toggle,
+  body:has(#screen-menu.active) #sound-toggle,
+  body:has(#screen-menu.active) #fullscreen-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #sound-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #fullscreen-toggle {
+    top: 12px;
+    bottom: auto;
+  }
+}
+
+/* Rasio HP: logo tetap di tengah, 2 tombol floating kanan atas diperkecil agar tidak menabrak logo */
+@media (max-width: 520px) {
+  body:has(#screen-intro.active) #sound-toggle,
+  body:has(#screen-intro.active) #fullscreen-toggle,
+  body:has(#screen-menu.active) #sound-toggle,
+  body:has(#screen-menu.active) #fullscreen-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #sound-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #fullscreen-toggle {
+    top: 11px;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  body:has(#screen-intro.active) #fullscreen-toggle img,
+  body:has(#screen-menu.active) #fullscreen-toggle img,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #fullscreen-toggle img {
+    width: 15px;
+    height: 15px;
+  }
+
+  body:has(#screen-intro.active) #fullscreen-toggle,
+  body:has(#screen-menu.active) #fullscreen-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #fullscreen-toggle {
+    right: 8px;
+  }
+
+  body:has(#screen-intro.active) #sound-toggle,
+  body:has(#screen-menu.active) #sound-toggle,
+  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #sound-toggle {
+    right: 44px;
+  }
+}
+
 /* Perbaikan responsif tampilan HP (Intro, Floating Toggle, Penggaris Skala, Sertifikat) */
 @media (max-width: 600px) {
   body,
@@ -13225,16 +13296,6 @@ button:active:not(:disabled),
     height: auto;
     width: clamp(115px, 31vw, 155px);
     max-width: none;
-  }
-
-  body:has(#screen-intro.active) #sound-toggle,
-  body:has(#screen-intro.active) #fullscreen-toggle,
-  body:has(#screen-menu.active) #sound-toggle,
-  body:has(#screen-menu.active) #fullscreen-toggle,
-  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #sound-toggle,
-  body:has(#screen-kuis.active #ev-landing:not([style*="none"])) #fullscreen-toggle {
-    top: 12px;
-    bottom: auto;
   }
 
   #ev-landing {
@@ -13550,26 +13611,26 @@ button:active:not(:disabled),
   .menu-side-card {
     flex: 0 0 calc(50% - 4px);
     max-width: calc(50% - 4px);
-    padding: 8px 10px;
-    gap: 8px;
+    padding: 8px;
+    gap: 6px;
     border-radius: 14px;
     box-sizing: border-box;
   }
 
   .menu-side-card .sc-icon-wrap {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 10px;
     flex-shrink: 0;
   }
 
   .menu-side-card .sc-icon-wrap img {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
   }
 
   .menu-side-card .sc-title {
-    font-size: 12px;
+    font-size: 11.5px;
     line-height: 1.2;
   }
 
@@ -13579,10 +13640,16 @@ button:active:not(:disabled),
   }
 
   .menu-side-card .sc-arrow {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     font-size: 11px;
     flex-shrink: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .menu-side-card .sc-arrow {
+    display: none;
   }
 }
 
