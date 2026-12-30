@@ -7,7 +7,7 @@
 | :--- | :--- |
 | **Versi Dokumen** | 2.1 |
 | **Tanggal Pembaruan** | 30 Desember 2026 |
-| **Status Dokumen** | Siap Validasi Ahli (Media, Materi, dan Bahasa) |
+| **Status Dokumen** |Final|
 
 ---
 
