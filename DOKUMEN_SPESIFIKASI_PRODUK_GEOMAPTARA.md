@@ -5,7 +5,7 @@
 
 | Metadata Dokumen | Keterangan |
 | :--- | :--- |
-| **Versi Dokumen** | 2.1 (Selaras dengan GeoMapTara v2.0 Hybrid Cloud) |
+| **Versi Dokumen** | 2.1 |
 | **Tanggal Pembaruan** | 30 Desember 2026 |
 | **Status Dokumen** | Siap Validasi Ahli (Media, Materi, dan Bahasa) |
 
