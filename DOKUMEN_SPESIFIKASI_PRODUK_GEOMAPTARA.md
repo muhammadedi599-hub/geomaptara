@@ -221,7 +221,7 @@ flowchart TD
 ```
 
 ### 3.2 Desain Visual, Tata Letak (*Layout*), dan Tipografi
-1. **Sistem Tipografi Ramah Anak SD (`DESIGN.md`):**
+1. **Sistem Tipografi Ramah Anak SD:**
    * **Judul dan Elemen Display (`Fredoka One`):** Huruf membulat (*rounded display font*) yang tegas, ceria, dan memberikan kesan petualangan edukatif yang ramah bagi siswa kelas V SD.
    * **Teks Bacaan Utama, Soal, dan Tabel Guru (`Mulish`):** Huruf *sans-serif* humanis dengan tingkat keterbacaan (*legibility*) tinggi pada bobot `400`, `600`, `700`, `800`, dan `900`, ukuran bacaan `15px-16px`, serta jarak antarbaris (*line-height*) `1.6-1.75` sehingga mata siswa tidak mudah lelah saat membaca cerita atau soal HOTS.
 2. **Palet Warna Semantik (*Design Tokens*):**
