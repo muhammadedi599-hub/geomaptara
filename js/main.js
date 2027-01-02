@@ -2832,113 +2832,7 @@ function drawRulerPin(x, y, letter, label, color, invScale = 1) {
     .text(letter);
 }
 
-// Kuis utama.
-const SOAL_BANK = [
-  { q: 'Yang dimaksud dengan legenda dalam peta adalah....', opts: ['nama peta di bagian atas', 'kumpulan simbol beserta penjelasannya', 'perbandingan jarak di peta dengan aslinya', 'tanda arah utara'], ans: 1, exp: 'Legenda berisi simbol-simbol dan artinya agar pembaca memahami isi peta.' },
-  { q: 'Indonesia terletak di antara dua samudra, yaitu....', opts: ['Atlantik dan Pasifik', 'Hindia dan Atlantik', 'Hindia dan Pasifik', 'Arktik dan Pasifik'], ans: 2, exp: 'Indonesia diapit Samudra Hindia (barat-selatan) dan Samudra Pasifik (utara-timur).' },
-  { q: 'Tanda arah mata angin/kompas dalam peta berfungsi untuk....', opts: ['menunjukkan nama peta', 'menjelaskan simbol warna', 'menunjukkan orientasi/arah peta', 'menghitung jarak antarkota'], ans: 2, exp: 'Kompas rose menunjukkan arah terutama utara agar pembaca tahu orientasi peta.' },
-  { q: 'Jumlah pulau yang dimiliki Indonesia mencapai lebih dari....', opts: ['5.000 pulau', '10.000 pulau', '17.000 pulau', '20.000 pulau'], ans: 2, exp: 'Indonesia memiliki lebih dari 17.000 pulau, negara kepulauan terbesar di dunia.' },
-  { q: 'Skala 1:1.000.000 artinya....', opts: ['1 cm = 1 km di lapangan', '1 cm = 10 km di lapangan', '1 m = 1 km di lapangan', '1 cm = 100 km di lapangan'], ans: 1, exp: '1:1.000.000 → 1 cm di peta = 1.000.000 cm = 10 km di lapangan.' },
-  { q: 'Pulau terbesar di Indonesia adalah....', opts: ['Jawa', 'Sumatra', 'Kalimantan', 'Papua'], ans: 3, exp: 'Papua adalah pulau terbesar di Indonesia (±786.000 km²), terbesar ke-2 di dunia.' },
-  { q: 'Indonesia berada di antara dua benua, yaitu....', opts: ['Asia dan Amerika', 'Afrika dan Australia', 'Asia dan Australia', 'Eropa dan Asia'], ans: 2, exp: 'Secara geografis Indonesia berada di antara Benua Asia (utara) dan Australia (selatan).' },
-  { q: 'Garis khatulistiwa (0°) melewati wilayah....', opts: ['hanya Jawa', 'hanya Papua', 'beberapa pulau Indonesia', 'hanya Kalimantan'], ans: 2, exp: 'Garis khatulistiwa melewati beberapa pulau Indonesia seperti Kalimantan, Sulawesi, dan Sumatra.' },
-];
-
-let soalList = [], soalIdx = 0, skor = 0, answered = false;
-
 function shuffle(a) { return [...a].sort(() => Math.random() - .5); }
-
-function initKuis() {
-  soalList = shuffle(SOAL_BANK).slice(0, 5);
-  soalIdx = 0; skor = 0; answered = false;
-  document.getElementById('hasil-section').style.display = 'none';
-  document.getElementById('soal-area').style.display = 'block';
-  document.getElementById('kuis-btns').style.display = 'flex';
-  document.getElementById('bimo-kuis').style.display = 'flex';
-  renderSoal();
-}
-
-function renderSoal() {
-  const total = soalList.length;
-  const pct = (soalIdx / total) * 100;
-  document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('soal-counter').textContent = `Soal ${soalIdx + 1} dari ${total}`;
-  document.getElementById('skor-live').textContent = `Skor: ${skor}`;
-  const s = soalList[soalIdx];
-  document.getElementById('soal-area').innerHTML = `
-    <div class="soal-card">
-      <div class="soal-num">Soal ${soalIdx + 1} dari ${total}</div>
-      <div class="soal-q">${s.q}</div>
-      <div class="choices">
-        ${s.opts.map((o, i) => `
-          <button class="choice-btn" id="c${i}" onclick="pilih(${i})">
-            <span class="choice-letter">${String.fromCharCode(65 + i)}</span>${o}
-          </button>`).join('')}
-      </div>
-      <div class="feedback-msg" id="fb"></div>
-    </div>`;
-  answered = false;
-  document.getElementById('btn-lanjut').textContent = soalIdx < total - 1 ?'Lanjut →':'Lihat Hasil';
-}
-
-function pilih(idx) {
-  if (answered) return;
-  answered = true;
-  const s = soalList[soalIdx];
-  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
-  const fb = document.getElementById('fb');
-  if (idx === s.ans) {
-    document.getElementById('c' + idx).classList.add('correct');
-    fb.textContent = 'Benar! ' + s.exp; fb.className = 'feedback-msg ok';
-    skor += 20; playBenar();
-  } else {
-    document.getElementById('c' + idx).classList.add('wrong');
-    document.getElementById('c' + s.ans).classList.add('correct');
-    fb.textContent = 'Kurang tepat. ' + s.exp; fb.className = 'feedback-msg err';
-    playSalah();
-  }
-  document.getElementById('skor-live').textContent = `Skor: ${skor}`;
-}
-
-function lanjutSoal() {
-  playClick();
-  if (!answered) {
-    const fb = document.getElementById('fb');
-    if (fb) { fb.textContent ='Pilih jawaban dulu, Sobat!'; fb.className ='feedback-msg err'; }
-    return;
-  }
-  soalIdx++;
-  if (soalIdx < soalList.length) { renderSoal(); }
-  else { tampilHasil(); }
-}
-
-function tampilHasil() {
-  document.getElementById('progress-fill').style.width = '100%';
-  document.getElementById('soal-area').style.display = 'none';
-  document.getElementById('kuis-btns').style.display = 'none';
-  document.getElementById('bimo-kuis').style.display = 'none';
-  const hasil = document.getElementById('hasil-section');
-  hasil.style.display = 'block';
-  document.getElementById('hasil-num').textContent = skor;
-
-  // Animasi ring
-  const deg = (skor / 100) * 360;
-  document.getElementById('hasil-ring').style.setProperty('--deg', deg + 'deg');
-
-  let msg, sub, bimo;
-  if (skor === 100) { msg ='Sempurna!'; sub ='Nilai penuh! Kamu juara Jelajah Nusantara!'; bimo ='Sempurna! Semua jawabanmu tepat, kamu juara!'; }
-  else if (skor >= 80) { msg ='Bagus Sekali!'; sub ='Hampir sempurna! Terus pertahankan!'; bimo ='Bagus sekali! Sedikit lagi mencapai nilai sempurna!'; }
-  else if (skor >= 60) { msg ='Cukup Baik!'; sub ='Sudah bagus! Baca lagi materinya, ya!'; bimo ='Sudah bagus! Pelajari lagi, pasti bisa lebih tinggi!'; }
-  else { msg = '<img src="iconapp/iconbukutiga.png" alt="Buku" class="icon-bukutiga-inline"> Terus Belajar!'; sub = 'Jangan menyerah! Baca materi lagi lalu ulangi!'; bimo = 'Semangat! Baca materi dulu, lalu coba lagi, ya!'; }
-
-  document.getElementById('hasil-msg').innerHTML = msg;
-  document.getElementById('hasil-sub').textContent = sub;
-  document.getElementById('bimo-hasil').textContent = bimo;
-  markKuisAkhir(skor);
-  playSuccess();
-}
-
-function ulangKuis() { playClick(); initKuis(); }
 
 
 // Mini game Teka-Teki Silang (TTS) interaktif untuk Sub-Materi A, B, dan C.
@@ -3372,43 +3266,43 @@ function mgcReset() {
 
 document.addEventListener('DOMContentLoaded', () => { initAllTTS(); });
 
-// Bank soal dan engine kuis A, B, dan C.
+// Bank soal dan engine kuis A, B, dan C (kunci jawaban & pembahasan dinilai di server Supabase).
 const SOAL = {
   a: [
-    { q: 'Yang dimaksud dengan peta adalah....', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'], j: 1, pembahasan: 'Peta adalah gambaran seluruh atau sebagian permukaan bumi pada bidang datar yang diperkecil menggunakan skala tertentu.' },
-    { q: 'Fungsi legenda pada peta adalah....', o: ['menunjukkan arah utara', 'menjelaskan arti simbol-simbol di peta', 'menentukan jarak antarkota', 'menunjukkan nama pembuat peta'], j: 1, pembahasan: 'Legenda berfungsi sebagai kotak keterangan yang menjelaskan arti simbol dan warna pada peta agar mudah dibaca.' },
-    { q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'], j: 2, pembahasan: 'Skala 1:500.000 berarti 1 cm di peta mewakili 500.000 cm di lapangan. Karena 1 km = 100.000 cm, maka 500.000 cm = 5 km.' },
-    { q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin/kompas', 'judul peta'], j: 2, pembahasan: 'Arah mata angin (orientasi/kompas) menunjukkan arah utara, selatan, barat, dan timur agar pembaca tahu posisi wilayah di peta.' },
-    { q: 'Warna biru pada tata warna peta menggambarkan....', o: ['dataran tinggi', 'dataran rendah', 'wilayah perairan', 'hutan lebat'], j: 2, pembahasan: 'Dalam tata warna peta, warna biru digunakan untuk menggambarkan wilayah perairan seperti laut, danau, dan sungai.' },
-    { q: 'Peta sisipan adalah....', o: ['peta yang sengaja disobek', 'peta detail yang disisipkan pada peta utama', 'peta kuno yang disimpan di museum', 'peta yang dibuat murid sekolah'], j: 1, pembahasan: 'Peta sisipan (<i>inset</i>) adalah peta berukuran kecil yang disisipkan pada peta utama untuk memperjelas wilayah tertentu atau menunjukkan letaknya pada wilayah yang lebih luas.' },
-    { q: 'Informasi yang bisa kita dapatkan dari peta adalah....', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'], j: 2, pembahasan: 'Peta menyajikan informasi keruangan seperti lokasi suatu tempat, jarak, arah, kenampakan alam, serta batas wilayah.' },
-    { q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat/lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'], j: 1, pembahasan: 'Perpotongan garis lintang dan garis bujur membentuk garis astronomis yang berfungsi menentukan koordinat atau letak tepat suatu tempat di bumi.' },
-    { q: 'Warna hijau pada tata warna peta biasanya menggambarkan....', o: ['wilayah perairan', 'dataran tinggi', 'dataran rendah', 'gurun pasir'], j: 2, pembahasan: 'Warna hijau pada peta menggambarkan wilayah dataran rendah (ketinggian 0–200 meter di atas permukaan laut).' },
-    { q: 'Bagian peta yang berisi nama atau topik peta disebut....', o: ['legenda', 'skala', 'judul peta', 'peta sisipan'], j: 2, pembahasan: 'Judul peta memuat nama wilayah dan topik peta agar pembaca langsung mengetahui isi peta tersebut.' }
+    { id: 'a1', q: 'Yang dimaksud dengan peta adalah....', o: ['gambar indah sebuah kota', 'gambaran permukaan bumi pada bidang datar dengan skala tertentu', 'foto udara dari pesawat terbang', 'lukisan pemandangan alam'] },
+    { id: 'a2', q: 'Fungsi legenda pada peta adalah....', o: ['menunjukkan arah utara', 'menjelaskan arti simbol-simbol di peta', 'menentukan jarak antarkota', 'menunjukkan nama pembuat peta'] },
+    { id: 'a3', q: 'Skala peta 1:500.000 artinya....', o: ['1 cm di peta = 500 km di lapangan', '1 km di peta = 500 cm di lapangan', '1 cm di peta = 5 km di lapangan', '1 m di peta = 500 m di lapangan'] },
+    { id: 'a4', q: 'Komponen peta yang menunjukkan arah utara, selatan, barat, dan timur disebut....', o: ['legenda', 'skala', 'arah mata angin/kompas', 'judul peta'] },
+    { id: 'a5', q: 'Warna biru pada tata warna peta menggambarkan....', o: ['dataran tinggi', 'dataran rendah', 'wilayah perairan', 'hutan lebat'] },
+    { id: 'a6', q: 'Peta sisipan adalah....', o: ['peta yang sengaja disobek', 'peta detail yang disisipkan pada peta utama', 'peta kuno yang disimpan di museum', 'peta yang dibuat murid sekolah'] },
+    { id: 'a7', q: 'Informasi yang bisa kita dapatkan dari peta adalah....', o: ['bau udara di suatu tempat', 'suhu udara harian', 'lokasi dan batas wilayah suatu tempat', 'jumlah penduduk yang tepat'] },
+    { id: 'a8', q: 'Garis lintang dan garis bujur pada peta berfungsi untuk....', o: ['memperindah tampilan peta', 'menentukan koordinat/lokasi tepat suatu tempat', 'menunjukkan batas antarnegara', 'menggambar simbol-simbol khusus'] },
+    { id: 'a9', q: 'Warna hijau pada tata warna peta biasanya menggambarkan....', o: ['wilayah perairan', 'dataran tinggi', 'dataran rendah', 'gurun pasir'] },
+    { id: 'a10', q: 'Bagian peta yang berisi nama atau topik peta disebut....', o: ['legenda', 'skala', 'judul peta', 'peta sisipan'] }
   ],
   b: [
-    { q: 'Letak geografis adalah....', o: ['jarak suatu tempat dari ibu kota', 'lokasi suatu tempat berdasarkan keadaannya di permukaan bumi', 'ketinggian suatu tempat dari permukaan laut', 'jumlah penduduk di suatu wilayah'], j: 1, pembahasan: 'Letak geografis adalah posisi suatu wilayah berdasarkan kenyataannya di permukaan bumi (dibatasi oleh benua, samudra, atau negara sekitar).' },
-    { q: 'Indonesia berada di antara dua benua, yaitu....', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'], j: 2, pembahasan: 'Secara geografis, Indonesia berada pada posisi silang di antara Benua Asia (di sebelah barat laut) dan Benua Australia (di sebelah tenggara).' },
-    { q: 'Indonesia berada di antara dua samudra, yaitu....', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'], j: 1, pembahasan: 'Indonesia diapit oleh dua samudra besar dunia, yaitu Samudra Hindia di sebelah barat/selatan dan Samudra Pasifik di sebelah timur/utara.' },
-    { q: 'Jumlah pulau yang dimiliki Indonesia sekitar....', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'], j: 2, pembahasan: 'Indonesia merupakan negara kepulauan yang memiliki sekitar 17.380 pulau yang tersebar dari Sabang sampai Merauke.' },
-    { q: 'Garis khatulistiwa adalah garis yang....', o: ['membagi bumi menjadi barat dan timur', 'membagi bumi menjadi utara dan selatan', 'menunjukkan batas negara', 'menentukan waktu di suatu wilayah'], j: 1, pembahasan: 'Garis khatulistiwa (ekuator) adalah garis lintang 0° yang membelah bumi menjadi belahan bumi utara dan belahan bumi selatan.' },
-    { q: 'Di sebelah selatan Indonesia berbatasan dengan....', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah selatan, wilayah Indonesia berbatasan dengan negara Timor Leste, Benua Australia, dan Samudra Hindia.' },
-    { q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'], j: 0, pembahasan: 'Letak astronomis Indonesia berada di antara 6° lintang utara (LU) sampai 11° lintang selatan (LS) dan 95° bujur timur (BT) sampai 141° bujur timur (BT).' },
-    { q: 'Salah satu pengaruh letak geografis Indonesia adalah....', o: ['Indonesia memiliki empat musim', 'Indonesia beriklim tropis dengan dua musim', 'Indonesia tidak pernah hujan', 'Indonesia selalu dingin sepanjang tahun'], j: 1, pembahasan: 'Karena berada di sekitar garis khatulistiwa dan diapit dua benua serta dua samudra, Indonesia beriklim tropis dengan dua musim: musim hujan dan musim kemarau.' },
-    { q: 'Indonesia disebut negara kepulauan karena....', o: ['memiliki banyak gunung berapi', 'wilayahnya terdiri atas ribuan pulau', 'berada di dekat khatulistiwa', 'memiliki wilayah laut yang luas'], j: 1, pembahasan: 'Negara kepulauan (<i>archipelago</i>) adalah negara yang wilayahnya terdiri atas gugusan ribuan pulau yang dipisahkan dan dihubungkan oleh laut.' },
-    { q: 'Di sebelah utara Indonesia berbatasan dengan....', o: ['Australia', 'Samudra Hindia', 'Malaysia, Singapura, Filipina, dan Laut China Selatan', 'Papua Nugini'], j: 2, pembahasan: 'Di sebelah utara, Indonesia berbatasan dengan Malaysia (di Pulau Kalimantan), Singapura, Filipina, serta perairan Laut China Selatan.' }
+    { id: 'b1', q: 'Letak geografis adalah....', o: ['jarak suatu tempat dari ibu kota', 'lokasi suatu tempat berdasarkan keadaannya di permukaan bumi', 'ketinggian suatu tempat dari permukaan laut', 'jumlah penduduk di suatu wilayah'] },
+    { id: 'b2', q: 'Indonesia berada di antara dua benua, yaitu....', o: ['Benua Eropa dan Asia', 'Benua Asia dan Amerika', 'Benua Asia dan Australia', 'Benua Australia dan Afrika'] },
+    { id: 'b3', q: 'Indonesia berada di antara dua samudra, yaitu....', o: ['Samudra Atlantik dan Pasifik', 'Samudra Hindia dan Pasifik', 'Samudra Hindia dan Atlantik', 'Samudra Arktik dan Pasifik'] },
+    { id: 'b4', q: 'Jumlah pulau yang dimiliki Indonesia sekitar....', o: ['7.000 pulau', '10.000 pulau', '17.380 pulau', '20.000 pulau'] },
+    { id: 'b5', q: 'Garis khatulistiwa adalah garis yang....', o: ['membagi bumi menjadi barat dan timur', 'membagi bumi menjadi utara dan selatan', 'menunjukkan batas negara', 'menentukan waktu di suatu wilayah'] },
+    { id: 'b6', q: 'Di sebelah selatan Indonesia berbatasan dengan....', o: ['Malaysia dan Singapura', 'Filipina', 'Australia dan Timor Leste', 'Papua Nugini'] },
+    { id: 'b7', q: 'Koordinat geografis Indonesia adalah....', o: ['6°LU–11°LS dan 95°BT–141°BT', '0°–10°LS dan 90°BT–150°BT', '5°LU–15°LS dan 100°BT–140°BT', '6°LU–11°LU dan 95°BB–141°BB'] },
+    { id: 'b8', q: 'Salah satu pengaruh letak geografis Indonesia adalah....', o: ['Indonesia memiliki empat musim', 'Indonesia beriklim tropis dengan dua musim', 'Indonesia tidak pernah hujan', 'Indonesia selalu dingin sepanjang tahun'] },
+    { id: 'b9', q: 'Indonesia disebut negara kepulauan karena....', o: ['memiliki banyak gunung berapi', 'wilayahnya terdiri atas ribuan pulau', 'berada di dekat khatulistiwa', 'memiliki wilayah laut yang luas'] },
+    { id: 'b10', q: 'Di sebelah utara Indonesia berbatasan dengan....', o: ['Australia', 'Samudra Hindia', 'Malaysia, Singapura, Filipina, dan Laut China Selatan', 'Papua Nugini'] }
   ],
   c: [
-    { q: 'Negara maritim adalah negara yang....', o: ['sebagian besar rakyatnya bertani', 'wilayahnya sebagian besar berupa perairan', 'memiliki banyak pegunungan', 'tidak memiliki pantai'], j: 1, pembahasan: 'Negara maritim adalah negara yang sebagian besar wilayahnya berupa perairan laut dan memanfaatkan potensi lautnya untuk kesejahteraan rakyat.' },
-    { q: 'Negara agraris adalah negara yang....', o: ['memiliki banyak laut', 'rakyatnya sebagian besar bermata pencaharian bercocok tanam', 'memiliki teknologi canggih', 'rakyatnya bekerja di pabrik'], j: 1, pembahasan: 'Negara agraris adalah negara yang sebagian besar penduduknya bermata pencaharian di sektor pertanian dan bercocok tanam.' },
-    { q: 'Salah satu manfaat laut Indonesia adalah....', o: ['tempat menanam padi', 'sumber ikan dan makanan laut', 'lahan perkebunan sawit', 'tempat beternak sapi'], j: 1, pembahasan: 'Laut Indonesia kaya akan sumber daya hayati seperti ikan, udang, cumi-cumi, dan rumput laut sebagai sumber pangan bergizi.' },
-    { q: 'Tanah di Indonesia sangat subur untuk pertanian karena....', o: ['banyak hujan es', 'abu vulkanik gunung berapi menyuburkan tanah', 'tanahnya berpasir', 'banyak sungai besar'], j: 1, pembahasan: 'Indonesia dilalui jalur gunung berapi aktif (<i>Ring of Fire</i>); abu vulkanik hasil letusan gunung berapi mengandung mineral alami yang menyuburkan tanah.' },
-    { q: 'Ciri khas negara maritim adalah....', o: ['memiliki sawah yang luas', 'memiliki transportasi laut dan armada kapal', 'memiliki hutan yang lebat', 'memiliki banyak ternak'], j: 1, pembahasan: 'Negara maritim memiliki armada kapal, pelabuhan, serta transportasi laut yang menghubungkan antarpulau dan mendukung perdagangan.' },
-    { q: 'Kegiatan berikut yang termasuk ciri negara agraris adalah....', o: ['menangkap ikan di laut', 'berdagang lewat jalur laut', 'memanen padi di sawah', 'membuat garam dari air laut'], j: 2, pembahasan: 'Memanen padi di sawah merupakan kegiatan utama masyarakat agraris yang mengolah tanah subur untuk menghasilkan pangan.' },
-    { q: 'Indonesia disebut negara maritim sekaligus agraris karena....', o: ['hanya memiliki laut yang luas', 'hanya memiliki tanah yang subur', 'memiliki laut yang luas dan daratan yang subur', 'tidak memiliki gunung berapi'], j: 2, pembahasan: 'Indonesia memiliki kedua keunggulan sekaligus: dua pertiga wilayahnya berupa lautan yang luas (maritim) dan daratannya memiliki tanah vulkanik yang subur (agraris).' },
-    { q: 'Salah satu manfaat laut sebagai energi alternatif adalah....', o: ['pertanian lahan basah', 'pembangkit listrik tenaga angin di lepas pantai', 'budi daya padi sawah', 'pembuatan pupuk organik'], j: 1, pembahasan: 'Angin laut yang bertiup kencang di lepas pantai dan gelombang laut dapat dimanfaatkan sebagai sumber energi alternatif pembangkit listrik.' },
-    { q: 'Kegiatan bercocok tanam yang umum di negara agraris adalah....', o: ['menangkap ikan', 'membuat kapal', 'berkebun dan bersawah', 'membuat garam'], j: 2, pembahasan: 'Berkebun dan bersawah merupakan aktivitas bercocok tanam utama penduduk di negara agraris.' },
-    { q: 'Pasar ikan merupakan contoh budaya masyarakat....', o: ['agraris', 'maritim', 'industri', 'perkotaan'], j: 1, pembahasan: 'Pasar ikan berkembang di kawasan pesisir sebagai pusat distribusi hasil tangkapan nelayan, sehingga menjadi ciri budaya masyarakat maritim.' }
+    { id: 'c1', q: 'Negara maritim adalah negara yang....', o: ['sebagian besar rakyatnya bertani', 'wilayahnya sebagian besar berupa perairan', 'memiliki banyak pegunungan', 'tidak memiliki pantai'] },
+    { id: 'c2', q: 'Negara agraris adalah negara yang....', o: ['memiliki banyak laut', 'rakyatnya sebagian besar bermata pencaharian bercocok tanam', 'memiliki teknologi canggih', 'rakyatnya bekerja di pabrik'] },
+    { id: 'c3', q: 'Salah satu manfaat laut Indonesia adalah....', o: ['tempat menanam padi', 'sumber ikan dan makanan laut', 'lahan perkebunan sawit', 'tempat beternak sapi'] },
+    { id: 'c4', q: 'Tanah di Indonesia sangat subur untuk pertanian karena....', o: ['banyak hujan es', 'abu vulkanik gunung berapi menyuburkan tanah', 'tanahnya berpasir', 'banyak sungai besar'] },
+    { id: 'c5', q: 'Ciri khas negara maritim adalah....', o: ['memiliki sawah yang luas', 'memiliki transportasi laut dan armada kapal', 'memiliki hutan yang lebat', 'memiliki banyak ternak'] },
+    { id: 'c6', q: 'Kegiatan berikut yang termasuk ciri negara agraris adalah....', o: ['menangkap ikan di laut', 'berdagang lewat jalur laut', 'memanen padi di sawah', 'membuat garam dari air laut'] },
+    { id: 'c7', q: 'Indonesia disebut negara maritim sekaligus agraris karena....', o: ['hanya memiliki laut yang luas', 'hanya memiliki tanah yang subur', 'memiliki laut yang luas dan daratan yang subur', 'tidak memiliki gunung berapi'] },
+    { id: 'c8', q: 'Salah satu manfaat laut sebagai energi alternatif adalah....', o: ['pertanian lahan basah', 'pembangkit listrik tenaga angin di lepas pantai', 'budi daya padi sawah', 'pembuatan pupuk organik'] },
+    { id: 'c9', q: 'Kegiatan bercocok tanam yang umum di negara agraris adalah....', o: ['menangkap ikan', 'membuat kapal', 'berkebun dan bersawah', 'membuat garam'] },
+    { id: 'c10', q: 'Pasar ikan merupakan contoh budaya masyarakat....', o: ['agraris', 'maritim', 'industri', 'perkotaan'] }
   ]
 };
 
@@ -3600,13 +3494,36 @@ function getKuisSubSessions() {
   return {};
 }
 
+function _normalizeKuisSubSoalList(panel, savedSoal) {
+  const bank = SOAL[panel] || [];
+  if (!Array.isArray(savedSoal) || savedSoal.length !== bank.length) return null;
+  const byId = new Map(bank.map(item => [item.id, item]));
+  const byQ = new Map(bank.map(item => [item.q, item]));
+  const normalized = [];
+  for (const s of savedSoal) {
+    const clean = (s && s.id && byId.get(s.id)) || (s && s.q && byQ.get(s.q));
+    if (!clean) return null;
+    normalized.push({ id: clean.id, q: clean.q, o: [...clean.o] });
+  }
+  return normalized;
+}
+
 function saveKuisSubSessionForPanel(panel, sessionData) {
   try {
     const all = getKuisSubSessions();
     if (sessionData === null) {
       delete all[panel];
     } else {
-      all[panel] = sessionData;
+      const cleanSoal = Array.isArray(sessionData.soal)
+        ? sessionData.soal.map(s => ({ id: s.id, q: s.q, o: Array.isArray(s.o) ? [...s.o] : [] }))
+        : [];
+      all[panel] = {
+        panel: sessionData.panel || panel,
+        soal: cleanSoal,
+        idx: sessionData.idx || 0,
+        answers: Array.isArray(sessionData.answers) ? [...sessionData.answers] : [],
+        selesai: !!sessionData.selesai
+      };
     }
     lsSet(SK.KUIS_SUB_SESSION, JSON.stringify(all));
   } catch (e) { }
@@ -3689,16 +3606,23 @@ function mulaiKuis(panel, forceNew = false) {
   const sessions = getKuisSubSessions();
   const saved = sessions[panel];
 
-  if (!forceNew && saved && Array.isArray(saved.soal) && saved.soal.length > 0 && !saved.selesai) {
+  const normalizedSavedSoal = (!forceNew && saved && !saved.selesai)
+    ? _normalizeKuisSubSoalList(panel, saved.soal)
+    : null;
+
+  if (normalizedSavedSoal) {
     kuisSubActiveState = {
       panel: panel,
-      soal: saved.soal,
-      idx: saved.idx || 0,
-      answers: saved.answers || new Array(saved.soal.length).fill(null),
+      soal: normalizedSavedSoal,
+      idx: Math.max(0, Math.min(saved.idx || 0, normalizedSavedSoal.length - 1)),
+      answers: Array.isArray(saved.answers) && saved.answers.length === normalizedSavedSoal.length
+        ? saved.answers
+        : new Array(normalizedSavedSoal.length).fill(null),
       selesai: false
     };
+    saveKuisSubSessionForPanel(panel, kuisSubActiveState);
   } else {
-    const soalList = shuffle([...SOAL[panel]]);
+    const soalList = shuffle(SOAL[panel].map(s => ({ id: s.id, q: s.q, o: [...s.o] })));
     kuisSubActiveState = {
       panel: panel,
       soal: soalList,
@@ -3708,6 +3632,7 @@ function mulaiKuis(panel, forceNew = false) {
     };
     saveKuisSubSessionForPanel(panel, kuisSubActiveState);
   }
+  _setKuisSubSubmitNotice(null);
 
   // Tampilkan screen-kuis-sub
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -3835,29 +3760,115 @@ function navKuisSub(arah) {
   }
 }
 
-function submitKuisSub() {
+let _isGradingKuisSub = false;
+
+function _setKuisSubSubmitNotice(message, isError = true) {
+  const soalPanel = document.querySelector('#ks-play-area .ks-soal-panel');
+  if (!soalPanel) return;
+  let el = document.getElementById('ks-submit-notice');
+  if (!message) {
+    if (el) el.style.display = 'none';
+    return;
+  }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'ks-submit-notice';
+    el.setAttribute('role', 'alert');
+    el.style.cssText = 'margin-top:12px;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:700;line-height:1.5;';
+    const navEl = soalPanel.querySelector('.ev-soal-nav');
+    if (navEl) soalPanel.insertBefore(el, navEl);
+    else soalPanel.appendChild(el);
+  }
+  el.style.background = isError ? '#FFEBEE' : '#E8F5E9';
+  el.style.border = isError ? '1.5px solid #EF9A9A' : '1.5px solid #A5D6A7';
+  el.style.color = isError ? '#B71C1C' : '#1B5E20';
+  el.textContent = message;
+  el.style.display = 'block';
+}
+
+function _setKuisSubSubmittingUI(submitting) {
+  const sideBtn = document.querySelector('#ks-play-area .ev-btn-selesai');
+  const nextBtn = document.getElementById('ks-btn-next');
+  const isLast = kuisSubActiveState.idx === kuisSubActiveState.soal.length - 1;
+  if (sideBtn) {
+    sideBtn.disabled = submitting;
+    sideBtn.textContent = submitting ? 'Memeriksa jawaban...' : '✔ Selesai dan Kirim';
+  }
+  if (nextBtn) {
+    nextBtn.disabled = submitting;
+    if (isLast) {
+      nextBtn.textContent = submitting ? 'Memeriksa...' : 'Selesai dan Kirim ✓';
+    }
+  }
+}
+
+async function submitKuisSub() {
+  if (_isGradingKuisSub) return;
   playClick();
   const panel = kuisSubActiveState.panel;
   const soalList = kuisSubActiveState.soal;
   const answers = kuisSubActiveState.answers;
 
-  let benar = 0;
+  if (!window.GeoCloud || typeof window.GeoCloud.gradeQuiz !== 'function') {
+    _setKuisSubSubmitNotice('Layanan penilaian server belum siap. Muat ulang halaman lalu coba kirim lagi.', true);
+    playSalah();
+    return;
+  }
+
+  const answersMap = {};
+  soalList.forEach((s, i) => {
+    if (s && s.id) {
+      answersMap[s.id] = (answers[i] !== undefined ? answers[i] : null);
+    }
+  });
+
+  _isGradingKuisSub = true;
+  _setKuisSubSubmitNotice(null);
+  _setKuisSubSubmittingUI(true);
+
+  let gradeRes;
+  try {
+    gradeRes = await window.GeoCloud.gradeQuiz('kuis_' + panel, answersMap, { timeExpired: false });
+  } finally {
+    _isGradingKuisSub = false;
+    _setKuisSubSubmittingUI(false);
+  }
+
+  if (!gradeRes || !gradeRes.ok) {
+    saveKuisSubSessionForPanel(panel, kuisSubActiveState);
+    _setKuisSubSubmitNotice(
+      (gradeRes && gradeRes.error) || 'Penilaian kuis membutuhkan koneksi internet. Jawabanmu tersimpan aman, silakan kirim ulang saat online.',
+      true
+    );
+    playSalah();
+    return;
+  }
+
+  const serverResults = gradeRes.results || {};
+  const explanationsUnlocked = !!gradeRes.explanations_unlocked;
   const reviewItems = soalList.map((s, i) => {
     const picked = answers[i];
-    const isRight = picked === s.j;
-    if (isRight) benar++;
+    const itemRes = serverResults[s.id] || {};
+    const status = itemRes.status || ((picked === null || picked === undefined) ? 'skip' : 'salah');
+    const isRight = !!itemRes.is_correct;
     return {
+      id: s.id,
       q: s.q,
       options: s.o,
       picked: picked,
-      correct: s.j,
+      status: status,
       isRight: isRight,
-      pembahasan: s.pembahasan || ''
+      pembahasan: itemRes.explanation || ''
     };
   });
 
-  const total = soalList.length;
-  const pct = Math.round((benar / total) * 100);
+  const total = gradeRes.total || soalList.length;
+  const benar = Number.isFinite(gradeRes.correct_count)
+    ? gradeRes.correct_count
+    : reviewItems.filter(r => r.isRight).length;
+  const pct = Number.isFinite(gradeRes.score_pct)
+    ? gradeRes.score_pct
+    : Math.round((benar / total) * 100);
   const salah = total - benar;
 
   // Simpan ke LocalStorage History & Legacy Key
@@ -3873,6 +3884,7 @@ function submitKuisSub() {
     passed: newBest >= 70,
     stars: newStars,
     lastPlayedAt: new Date().toISOString(),
+    explanationsUnlocked: explanationsUnlocked,
     lastAnswers: reviewItems
   };
   saveKuisSubHistory(allHist);
@@ -3894,12 +3906,13 @@ function submitKuisSub() {
   }
 
   // Render halaman hasil
-  tampilkanHasilKuisSub(panel, pct, benar, salah, newBest, reviewItems);
+  tampilkanHasilKuisSub(panel, pct, benar, salah, newBest, reviewItems, explanationsUnlocked);
 }
 
-function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems) {
+function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems, explanationsUnlocked = true) {
   const meta = KUIS_SUB_META[panel] || KUIS_SUB_META.a;
   _setEvalFocusMode(false);
+  _setKuisSubSubmitNotice(null);
   document.getElementById('ks-play-area').style.display = 'none';
   document.getElementById('ks-result-area').style.display = 'flex';
   document.getElementById('ks-topbar-best').innerHTML = `<img src="iconapp/iconpiala.png" alt="Piala" class="icon-piala-inline"> Skor Terbaik: ${bestScore}%`;
@@ -3930,18 +3943,24 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
   const letters = ['A', 'B', 'C', 'D'];
   const listEl = document.getElementById('ks-pembahasan-list');
   if (listEl) {
-    listEl.innerHTML = reviewItems.map((item, idx) => {
-      const pickedText = (item.picked !== null && item.picked !== undefined && item.options[item.picked])
+    const lockedBanner = explanationsUnlocked === false
+      ? `<div class="ev-bahas-explain" style="margin-bottom:12px;">Pembahasan belum ditampilkan karena masih ada soal yang dilewati. Jawab seluruh 10 soal untuk melihat pembahasan lengkap.</div>`
+      : '';
+    listEl.innerHTML = lockedBanner + reviewItems.map((item, idx) => {
+      const pickedText = (item.picked !== null && item.picked !== undefined && item.options && item.options[item.picked])
         ? `${letters[item.picked]}. ${item.options[item.picked]}`
         : 'Tidak dijawab';
-      const correctText = `${letters[item.correct]}. ${item.options[item.correct]}`;
-      const statusClass = item.isRight ? 'benar' : (item.picked === null || item.picked === undefined) ? 'skip' : 'salah';
-      const statusLabel = item.isRight ? 'Benar' : (item.picked === null || item.picked === undefined) ? 'Dilewati' : 'Kurang Tepat';
-      const fallbackIdx = (SOAL[panel] || []).findIndex(s => s.q === item.q);
-      const fallbackSoal = fallbackIdx >= 0 ? SOAL[panel][fallbackIdx] : null;
-      const explainText = item.pembahasan || (fallbackSoal && fallbackSoal.pembahasan) || '';
-      const canReveal = item.isRight || (typeof isDevModeActive === 'function' && isDevModeActive());
-      const refObj = (KUIS_SUB_MATERI_REF[panel] && KUIS_SUB_MATERI_REF[panel][fallbackIdx >= 0 ? fallbackIdx : idx]) || {
+      const statusClass = item.status || (item.isRight ? 'benar' : (item.picked === null || item.picked === undefined) ? 'skip' : 'salah');
+      const statusLabel = statusClass === 'benar' ? 'Benar' : statusClass === 'skip' ? 'Dilewati' : 'Kurang Tepat';
+      let refIdx = -1;
+      if (item.id && /^[a-c]\d+$/i.test(item.id)) {
+        refIdx = parseInt(item.id.slice(1), 10) - 1;
+      }
+      if (refIdx < 0) {
+        refIdx = (SOAL[panel] || []).findIndex(s => s.q === item.q);
+      }
+      const explainText = explanationsUnlocked !== false ? (item.pembahasan || '') : '';
+      const refObj = (KUIS_SUB_MATERI_REF[panel] && KUIS_SUB_MATERI_REF[panel][refIdx >= 0 ? refIdx : idx]) || {
         sub: panel, target: `mt-sec-${panel}-materi1`, label: `Submateri ${panel.toUpperCase()}`
       };
 
@@ -3951,7 +3970,6 @@ function tampilkanHasilKuisSub(panel, pct, benar, salah, bestScore, reviewItems)
           <div class="ev-bahas-row">
             <span class="ev-bahas-tag ${statusClass}">${statusLabel}</span>
             <span class="ev-bahas-tag" style="background:#EFF6FF;color:#1565C0;">Jawabanmu: ${pickedText}</span>
-            ${(!item.isRight && canReveal) ? `<span class="ev-bahas-tag correct-ans">✓ Kunci: ${correctText}</span>` : ''}
           </div>
           ${buildFeedbackHtml(statusClass, refObj)}
           ${explainText ? `<div class="ev-bahas-explain">Pembahasan: ${explainText}</div>` : ''}
@@ -3983,7 +4001,8 @@ function lihatReviewKuisTersimpan(panel) {
 
   const benar = hist.lastAnswers.filter(a => a.isRight).length;
   const salah = hist.lastAnswers.length - benar;
-  tampilkanHasilKuisSub(panel, hist.lastScore, benar, salah, hist.bestScore, hist.lastAnswers);
+  const expUnlocked = hist.explanationsUnlocked !== false;
+  tampilkanHasilKuisSub(panel, hist.lastScore, benar, salah, hist.bestScore, hist.lastAnswers, expUnlocked);
 }
 
 function keluarKuisSubKeMateri() {
@@ -4766,9 +4785,7 @@ const soalEvaluasi = [
       'B. jarak sebenarnya lebih dari 17 km karena jalur darat di permukaan bumi berbelok-belok mengikuti kontur wilayah',
       'C. jarak sebenarnya kurang dari 17 km karena peta menggambarkan wilayah pada bidang datar',
       'D. jarak sebenarnya adalah 1.700 km karena setiap 1 cm pada peta mewakili 425 km'
-    ],
-    jawaban: 1,
-    pembahasan: 'Pada skala 1:425.000, jarak lurus 4 cm setara dengan 4 × 425.000 cm = 1.700.000 cm = 17 km. Karena jalan darat berbelok-belok mengikuti kontur wilayah, jarak tempuh sebenarnya lebih dari 17 km.'
+    ]
   },
   {
     id: 2, tipe: 'pg',
@@ -4780,9 +4797,7 @@ const soalEvaluasi = [
       'B. tidak mengetahui nama provinsi yang sedang ia kunjungi',
       'C. tidak dapat membedakan arti simbol gunung berapi dan gagal memperkirakan jarak tempuh pendakian',
       'D. tidak dapat melihat batas antara wilayah daratan dan wilayah lautan di sekitar Pulau Jawa'
-    ],
-    jawaban: 2,
-    pembahasan: 'Tanpa legenda (keterangan simbol) dan skala, pembaca peta tidak dapat membedakan jenis simbol gunung berapi maupun memperkirakan jarak tempuh pendakian.'
+    ]
   },
   {
     id: 3, tipe: 'pg',
@@ -4793,9 +4808,7 @@ const soalEvaluasi = [
       'B. tambak ikan bandeng di utara dan perkebunan sayuran dataran tinggi di selatan',
       'C. peternakan sapi perah di utara dan budi daya rumput laut di selatan',
       'D. perdagangan antarpulau di utara dan penangkapan ikan tuna di selatan'
-    ],
-    jawaban: 1,
-    pembahasan: 'Warna hijau menunjukkan dataran rendah/pesisir (cocok untuk tambak ikan bandeng), sedangkan warna cokelat tua menunjukkan dataran tinggi (cocok untuk perkebunan sayuran dataran tinggi).'
+    ]
   },
   {
     id: 4, tipe: 'pg',
@@ -4806,9 +4819,7 @@ const soalEvaluasi = [
       'B. terjadinya percampuran budaya (akulturasi) akibat banyaknya pedagang asing yang singgah di pelabuhan Nusantara sejak dahulu',
       'C. seluruh wilayah Indonesia memiliki iklim dingin karena diapit oleh dua samudra yang sangat luas',
       'D. budaya asli daerah pesisir menjadi hilang sepenuhnya karena digantikan oleh budaya dari Benua Australia'
-    ],
-    jawaban: 1,
-    pembahasan: 'Posisi silang Indonesia di jalur pelayaran perdagangan dunia menyebabkan banyak pedagang asing singgah sehingga memicu percampuran budaya (akulturasi).'
+    ]
   },
   {
     id: 5, tipe: 'pg',
@@ -4820,9 +4831,7 @@ const soalEvaluasi = [
       'B. abu vulkanik yang dikeluarkan gunung berapi mengandung mineral yang mampu menyuburkan tanah untuk pertanian dan perkebunan',
       'C. suhu udara di puncak gunung berapi sangat panas sehingga mempercepat pertumbuhan tanaman padi',
       'D. lereng gunung berapi selalu berdekatan dengan pantai sehingga memudahkan distribusi hasil tani lewat laut'
-    ],
-    jawaban: 1,
-    pembahasan: 'Abu vulkanik gunung berapi mengandung mineral yang menyuburkan tanah di sekitarnya sehingga mendukung kegiatan pertanian dan perkebunan.'
+    ]
   },
   {
     id: 6, tipe: 'pg',
@@ -4833,9 +4842,7 @@ const soalEvaluasi = [
       'B. memanfaatkan angin laut untuk membangun pembangkit listrik tenaga angin sebagai energi alternatif',
       'C. mengimpor baterai raksasa setiap minggu menggunakan kapal layar tradisional',
       'D. memindahkan seluruh penduduk Pulau X ke pulau besar agar mendapatkan listrik'
-    ],
-    jawaban: 1,
-    pembahasan: 'Laut Indonesia memiliki potensi energi alternatif berupa pembangkit listrik tenaga angin di kawasan pesisir yang berangin kencang.'
+    ]
   },
   {
     id: 7, tipe: 'pg',
@@ -4847,9 +4854,7 @@ const soalEvaluasi = [
       'B. proses panen dan pengolahan padi menjadi jauh lebih cepat selesai sehingga menghemat waktu dan tenaga petani',
       'C. lahan persawahan menjadi semakin sempit karena terpakai untuk parkir mesin',
       'D. petani tidak lagi membutuhkan tanah yang subur untuk menanam padi'
-    ],
-    jawaban: 1,
-    pembahasan: 'Mesin modern mempercepat proses panen dan pengolahan hasil pertanian sehingga menghemat waktu dan tenaga petani.'
+    ]
   },
   {
     id: 8, tipe: 'pg',
@@ -4860,9 +4865,7 @@ const soalEvaluasi = [
       'B. mengubah seluruh sisa sawah menjadi pusat perbelanjaan agar pendapatan daerah meningkat cepat',
       'C. menetapkan kawasan lahan pertanian berkelanjutan yang dilindungi dan mengarahkan pabrik ke tanah yang kurang subur',
       'D. meminta petani beralih profesi menjadi nelayan meskipun wilayahnya jauh dari pantai'
-    ],
-    jawaban: 2,
-    pembahasan: 'Penetapan lahan pertanian berkelanjutan melindungi area subur sebagai lumbung pangan sekaligus tetap memberi ruang pembangunan industri di area yang kurang subur.'
+    ]
   },
 
   // ── Bagian II: Pilihan Ganda Kompleks – Kotak Centang (Nomor 9–12) ──
@@ -4875,9 +4878,7 @@ const soalEvaluasi = [
       'Negara A belum memenuhi ciri negara maritim dalam hal pemanfaatan laut untuk kesejahteraan rakyat',
       'Kedaulatan wilayah perairan Negara A terancam karena tidak memiliki armada militer laut',
       'Negara A perlu mengembangkan transportasi dan perdagangan laut agar potensi maritimnya optimal'
-    ],
-    jawaban: [1, 2, 3],
-    pembahasan: 'Jawaban yang benar adalah kotak ke-2, ke-3, dan ke-4: (1) Negara A belum memenuhi ciri negara maritim dalam hal pemanfaatan laut untuk kesejahteraan rakyat; (2) Kedaulatan wilayah perairan Negara A terancam karena tidak memiliki armada militer laut; (3) Negara A perlu mengembangkan transportasi dan perdagangan laut agar potensi maritimnya optimal.'
+    ]
   },
   {
     id: 10, tipe: 'pgk_centang',
@@ -4889,9 +4890,7 @@ const soalEvaluasi = [
       'Jika berlayar ke arah utara dari Pulau Sumbawa, kapal akan memasuki wilayah Laut Flores',
       'Di Provinsi NTB terdapat kenampakan alam berupa dataran tinggi dan gunung berapi seperti Gunung Rinjani',
       'Peta Kota Mataram ditampilkan dalam ukuran lebih besar di bagian bawah melalui fitur peta sisipan'
-    ],
-    jawaban: [1, 2, 3],
-    pembahasan: 'Jawaban yang benar adalah kotak ke-2, ke-3, dan ke-4: (1) Jika berlayar ke arah utara dari Pulau Sumbawa, kapal akan memasuki wilayah Laut Flores; (2) Di Provinsi NTB terdapat kenampakan alam berupa dataran tinggi dan gunung berapi seperti Gunung Rinjani; (3) Peta Kota Mataram ditampilkan dalam ukuran lebih besar di bagian bawah melalui fitur peta sisipan.'
+    ]
   },
   {
     id: 11, tipe: 'pgk_centang',
@@ -4902,9 +4901,7 @@ const soalEvaluasi = [
       'Kotoran hewan ternak dapat dimanfaatkan petani sebagai pupuk organik untuk menyuburkan lahan kebun',
       'Hewan ternak seperti kerbau dan sapi dapat membantu petani membajak sawah',
       'Hasil peternakan menggantikan seluruh kebutuhan lahan pertanian di suatu negara'
-    ],
-    jawaban: [0, 1, 2],
-    pembahasan: 'Jawaban yang benar adalah kotak ke-1, ke-2, dan ke-3: (1) Limbah hasil pertanian seperti jerami padi dan dedak jagung dapat diolah menjadi pakan ternak yang bergizi; (2) Kotoran hewan ternak dapat dimanfaatkan petani sebagai pupuk organik untuk menyuburkan lahan kebun; (3) Hewan ternak seperti kerbau dan sapi dapat membantu petani membajak sawah.'
+    ]
   },
   {
     id: 12, tipe: 'pgk_centang',
@@ -4915,9 +4912,7 @@ const soalEvaluasi = [
       "Tradisi <i>Lep'mali Auh Kabang</i> di Kalimantan Utara → Budaya masyarakat agraris sebagai ungkapan syukur atas panen padi",
       'Keberadaan pasar ikan di pesisir pantai → Terbentuk karena kebutuhan distribusi hasil tangkapan nelayan',
       'Pembuatan perahu layar tradisional → Budaya masyarakat dataran tinggi untuk mengangkut hasil sayuran'
-    ],
-    jawaban: [0, 1, 2],
-    pembahasan: "Jawaban yang benar adalah kotak ke-1, ke-2, dan ke-3: (1) Pesta Hajat Laut di Pantai Pangandaran → Budaya masyarakat maritim sebagai ungkapan syukur atas tangkapan ikan; (2) Tradisi <i>Lep'mali Auh Kabang</i> di Kalimantan Utara → Budaya masyarakat agraris sebagai ungkapan syukur atas panen padi; (3) Keberadaan pasar ikan di pesisir pantai → Terbentuk karena kebutuhan distribusi hasil tangkapan nelayan."
+    ]
   },
 
   // ── Bagian III: Pilihan Ganda Kompleks – Kategori (Nomor 13–15) ──
@@ -4930,9 +4925,7 @@ const soalEvaluasi = [
       '1. Jika ingin membuat peta tematik persebaran gunung berapi, kita wajib mencantumkan seluruh simbol jalan raya dan rel kereta api agar peta terlihat ramai.',
       '2. Tanpa adanya arah mata angin (orientasi), pembaca peta akan kesulitan menentukan batas utara, selatan, timur, dan barat suatu pulau.',
       '3. Peta sisipan digunakan untuk memperjelas wilayah tertentu yang terlalu kecil jika digambar pada skala peta utama.'
-    ],
-    jawaban: [1, 0, 0],
-    pembahasan: 'Pernyataan 1: Salah (Peta tematik hanya mencantumkan simbol sesuai tema khusus yang dipilih). Pernyataan 2: Benar. Pernyataan 3: Benar.'
+    ]
   },
   {
     id: 14, tipe: 'pgk_kategori',
@@ -4944,9 +4937,7 @@ const soalEvaluasi = [
       '1. Penggunaan bom ikan diperbolehkan selama hasil tangkapan dijual di pasar ikan lokal untuk memenuhi kebutuhan warga.',
       '2. Kerusakan terumbu karang akan mengancam keberlanjutan mata pencaharian nelayan itu sendiri di masa depan.',
       '3. Pelestarian wilayah maritim dapat dilakukan dengan menanam kembali hutan bakau (<i>mangrove</i>) dan menggunakan jaring ramah lingkungan.'
-    ],
-    jawaban: [1, 0, 0],
-    pembahasan: 'Pernyataan 1: Tidak Sesuai. Pernyataan 2: Sesuai. Pernyataan 3: Sesuai.'
+    ]
   },
   {
     id: 15, tipe: 'pgk_kategori',
@@ -4957,9 +4948,7 @@ const soalEvaluasi = [
       '1. Indonesia disebut negara kepulauan karena memiliki 17.380 pulau yang tersebar dari Sabang sampai Merauke.',
       '2. Julukan negara maritim diberikan karena luas wilayah daratan Indonesia lebih besar daripada luas wilayah lautannya.',
       '3. Julukan negara agraris muncul karena Indonesia memiliki daratan luas dengan tanah subur yang dimanfaatkan sebagian besar penduduk untuk bercocok tanam.'
-    ],
-    jawaban: [0, 1, 0],
-    pembahasan: 'Pernyataan 1: Tepat. Pernyataan 2: Tidak Tepat (Wilayah lautan Indonesia jauh lebih luas daripada daratannya). Pernyataan 3: Tepat.'
+    ]
   },
 
   // ── Bagian IV: Pilihan Ganda Asosiasi & Sebab-Akibat (Nomor 16–20) ──
@@ -4973,9 +4962,7 @@ const soalEvaluasi = [
       'B. 1, 3, dan 4',
       'C. 2, 3, dan 5',
       'D. 3, 4, dan 5'
-    ],
-    jawaban: 1,
-    pembahasan: 'Nomor 1, 3, dan 4 merupakan contoh pemanfaatan sumber daya laut/maritim.'
+    ]
   },
   {
     id: 17, tipe: 'pg',
@@ -4988,9 +4975,7 @@ const soalEvaluasi = [
       'B. 1, 2, dan 4',
       'C. 1, 3, dan 4',
       'D. 2, 3, dan 4'
-    ],
-    jawaban: 2,
-    pembahasan: 'Nomor 2 salah karena kenampakan sungai/perairan pada peta digambarkan dengan warna biru, bukan cokelat. Maka kombinasi langkah yang benar adalah 1, 3, dan 4.'
+    ]
   },
   {
     id: 18, tipe: 'pg',
@@ -5002,9 +4987,7 @@ const soalEvaluasi = [
       'B. 1, 2, dan 4',
       'C. 1, 3, dan 4',
       'D. 2, 3, dan 4'
-    ],
-    jawaban: 1,
-    pembahasan: 'Nomor 1, 2, dan 4 adalah faktor utama yang membentuk budaya masyarakat maritim dan agraris.'
+    ]
   },
   {
     id: 19, tipe: 'pg',
@@ -5017,9 +5000,7 @@ const soalEvaluasi = [
       'B. pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
       'C. pernyataan benar, tetapi alasan salah',
       'D. pernyataan salah, tetapi alasan benar'
-    ],
-    jawaban: 0,
-    pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (skala 1:100.000 lebih besar daripada 1:1.000.000 sehingga objek peta tampak lebih detail).'
+    ]
   },
   {
     id: 20, tipe: 'pg',
@@ -5031,9 +5012,7 @@ const soalEvaluasi = [
       'B. pernyataan benar, alasan benar, tetapi keduanya tidak menunjukkan hubungan sebab-akibat',
       'C. pernyataan benar, tetapi alasan salah',
       'D. pernyataan salah, tetapi alasan benar'
-    ],
-    jawaban: 0,
-    pembahasan: 'Pernyataan benar dan alasan benar serta saling berhubungan (laut di negara kepulauan berperan sebagai penghubung antarpulau).'
+    ]
   }
 ];
 
@@ -5045,8 +5024,12 @@ let evState = {
   sisa: EVAL_DURASI,
   interval: null,
   mulaiAt: null,
+  pendingSubmit: false,
+  pendingHabisWaktu: false,
   jodohPilihan: { kiri: null, kanan: null, matched: [] }
 };
+
+let _isGradingEval = false;
 
 function _saveEvalSession() {
   if (!evState.aktif) return;
@@ -5056,6 +5039,8 @@ function _saveEvalSession() {
       jawaban: evState.jawaban,
       sisa: evState.sisa,
       mulaiAt: evState.mulaiAt,
+      pendingSubmit: !!evState.pendingSubmit,
+      pendingHabisWaktu: !!evState.pendingHabisWaktu,
       jodohMatched: evState.jodohPilihan ? evState.jodohPilihan.matched : []
     }));
   } catch { }
@@ -5080,7 +5065,9 @@ function _restoreEvalResult() {
     const raw = lsGet(SK.EVAL_RESULT);
     if (!raw) return false;
     const saved = JSON.parse(raw);
-    if (!saved || !Array.isArray(saved.jawaban) || saved.jawaban.length !== soalEvaluasi.length) {
+    const hasServerData = !!(saved && saved.serverResult && saved.serverResult.results);
+    const isSimulated = !!(saved && saved.simulated);
+    if (!saved || !Array.isArray(saved.jawaban) || saved.jawaban.length !== soalEvaluasi.length || (!hasServerData && !isSimulated)) {
       _clearEvalResult();
       return false;
     }
@@ -5108,7 +5095,8 @@ function _restoreEvalSession() {
     const raw = lsGet(SK.EVAL_SESSION);
     if (!raw) return false;
     const saved = JSON.parse(raw);
-    if (!saved || !Array.isArray(saved.jawaban) || saved.jawaban.length !== soalEvaluasi.length || !(saved.sisa > 0)) {
+    const isPendingExpired = !!(saved && saved.pendingSubmit && saved.pendingHabisWaktu);
+    if (!saved || !Array.isArray(saved.jawaban) || saved.jawaban.length !== soalEvaluasi.length || (!(saved.sisa > 0) && !isPendingExpired)) {
       _clearEvalSession();
       return false;
     }
@@ -5116,9 +5104,11 @@ function _restoreEvalSession() {
       aktif: true,
       soalIdx: Math.max(0, Math.min(saved.soalIdx || 0, soalEvaluasi.length - 1)),
       jawaban: saved.jawaban,
-      sisa: saved.sisa,
+      sisa: isPendingExpired ? 0 : saved.sisa,
       interval: null,
       mulaiAt: saved.mulaiAt || Date.now(),
+      pendingSubmit: isPendingExpired,
+      pendingHabisWaktu: isPendingExpired,
       jodohPilihan: { kiri: null, kanan: null, matched: Array.isArray(saved.jodohMatched) ? saved.jodohMatched : [] }
     };
     document.getElementById('ev-landing').style.display = 'none';
@@ -5128,7 +5118,11 @@ function _restoreEvalSession() {
     buatNavGrid();
     tampilSoal(evState.soalIdx);
     updateTimerUI();
-    mulaiTimer();
+    if (isPendingExpired) {
+      submitEvaluasi(true);
+    } else {
+      mulaiTimer();
+    }
     return true;
   } catch {
     _clearEvalSession();
@@ -5150,6 +5144,8 @@ function mulaiEvaluasi() {
     sisa: EVAL_DURASI,
     interval: null,
     mulaiAt: Date.now(),
+    pendingSubmit: false,
+    pendingHabisWaktu: false,
     jodohPilihan: { kiri: null, kanan: null, matched: [] }
   };
   document.getElementById('ev-landing').style.display = 'none';
@@ -5170,7 +5166,11 @@ function mulaiTimer() {
     updateTimerUI();
     if (evState.sisa > 0 && evState.sisa % 5 === 0) _saveEvalSession();
     if (evState.sisa <= 0) {
+      evState.sisa = 0;
       clearInterval(evState.interval);
+      evState.pendingSubmit = true;
+      evState.pendingHabisWaktu = true;
+      _saveEvalSession();
       submitEvaluasi(true);
     }
   }, 1000);
@@ -5361,11 +5361,13 @@ function renderSoal(soal, idx) {
 }
 
 function pilihPG(soalIdx, pilihanIdx) {
+  if (evState.pendingSubmit) return;
   playBenar();
   evState.jawaban[soalIdx] = pilihanIdx;
   tampilSoal(soalIdx);
 }
 function togglePGKCentang(soalIdx, pilihanIdx) {
+  if (evState.pendingSubmit) return;
   playClick();
   let cur = Array.isArray(evState.jawaban[soalIdx]) ? [...evState.jawaban[soalIdx]] : [];
   if (cur.includes(pilihanIdx)) {
@@ -5378,6 +5380,7 @@ function togglePGKCentang(soalIdx, pilihanIdx) {
   tampilSoal(soalIdx);
 }
 function pilihPGKKategori(soalIdx, barisIdx, kolomIdx) {
+  if (evState.pendingSubmit) return;
   playClick();
   const soal = soalEvaluasi[soalIdx];
   let cur = Array.isArray(evState.jawaban[soalIdx])
@@ -5472,56 +5475,70 @@ function navSoal(arah) {
   }
 }
 
+function _setEvalModalState({ messageHtml, allowCancel = true, submitLabel = '✓ Ya, selesaikan', submitDisabled = false, onSubmit = null }) {
+  const modal = document.getElementById('ev-modal-konfirmasi');
+  const msgEl = document.getElementById('ev-konfirm-msg');
+  const cancelBtn = modal ? modal.querySelector('.btn-modal-cancel') : null;
+  const submitBtn = modal ? modal.querySelector('.ev-modal-submit') : null;
+  if (msgEl && messageHtml !== undefined) msgEl.innerHTML = messageHtml;
+  if (cancelBtn) {
+    cancelBtn.style.display = allowCancel ? '' : 'none';
+    cancelBtn.disabled = submitDisabled;
+  }
+  if (submitBtn) {
+    submitBtn.textContent = submitLabel;
+    submitBtn.disabled = submitDisabled;
+    if (typeof onSubmit === 'function') {
+      submitBtn.onclick = onSubmit;
+    }
+  }
+  if (modal) modal.style.display = 'flex';
+}
+
 function konfirmasiSelesai() {
   playClick();
   const dijawab = soalEvaluasi.filter((s, i) => isSoalDijawab(s, evState.jawaban[i])).length;
   const belum = soalEvaluasi.length - dijawab;
   let msg = `Kamu telah menjawab <b>${dijawab} dari ${soalEvaluasi.length} soal</b>.`;
-  if (belum >0) msg +=`<br><span style="color:#C62828">${belum} soal belum dijawab.</span>`;
+  if (belum > 0) msg += `<br><span style="color:#C62828">${belum} soal belum dijawab.</span><br><span style="font-size:12px;color:#546E7A;">Pembahasan lengkap baru muncul jika semua 20 soal terjawab.</span>`;
   msg += '<br>Yakin ingin menyelesaikan evaluasi sekarang?';
-  document.getElementById('ev-konfirm-msg').innerHTML = msg;
-  document.getElementById('ev-modal-konfirmasi').style.display = 'flex';
-}
-
-function isJawabanBenar(soal, jaw) {
-  if (!isSoalDijawab(soal, jaw)) return false;
-  if (soal.tipe === 'pg') return jaw === soal.jawaban;
-  if (soal.tipe === 'tf') return jaw === soal.jawaban;
-  if (soal.tipe === 'jodoh') return Array.isArray(jaw) && jaw.length === soal.pasangan.length;
-  if (soal.tipe === 'pgk_centang') {
-    if (!Array.isArray(jaw) || jaw.length !== soal.jawaban.length) return false;
-    const s1 = [...jaw].sort((a, b) => a - b);
-    const s2 = [...soal.jawaban].sort((a, b) => a - b);
-    return s1.every((v, idx) => v === s2[idx]);
-  }
-  if (soal.tipe === 'pgk_kategori') {
-    if (!Array.isArray(jaw) || jaw.length !== soal.jawaban.length) return false;
-    return jaw.every((v, idx) => v === soal.jawaban[idx]);
-  }
-  return false;
+  _setEvalModalState({
+    messageHtml: msg,
+    allowCancel: true,
+    submitLabel: '✓ Ya, selesaikan',
+    submitDisabled: false,
+    onSubmit: () => submitEvaluasi(false)
+  });
 }
 
 function _renderEvalResult(resultData) {
-  const jawabanList = Array.isArray(resultData && resultData.jawaban)
-    ? resultData.jawaban
-    : new Array(soalEvaluasi.length).fill(null);
   const waktuDipakai = Math.max(0, parseInt(resultData && resultData.waktuDipakai, 10) || 0);
   const habisWaktu = !!(resultData && resultData.habisWaktu);
+  const isSimulated = !!(resultData && resultData.simulated);
+  const serverResult = (resultData && resultData.serverResult) || null;
+  const serverMap = (serverResult && serverResult.results) || {};
 
   document.getElementById('ev-modal-konfirmasi').style.display = 'none';
   document.getElementById('ev-landing').style.display = 'none';
   document.getElementById('ev-cbt').style.display = 'none';
 
-  // Hitung skor
-  let benar = 0, salah = 0, skip = 0;
-  soalEvaluasi.forEach((soal, i) => {
-    const jaw = jawabanList[i];
-    if (!isSoalDijawab(soal, jaw)) { skip++; return; }
-    const correct = isJawabanBenar(soal, jaw);
-    if (correct) benar++; else salah++;
-  });
+  let benar = 0, salah = 0, skip = 0, nilai = 0;
+  let explanationsUnlocked = false;
+  if (isSimulated) {
+    benar = soalEvaluasi.length;
+    salah = 0;
+    skip = 0;
+    nilai = 100;
+  } else if (serverResult) {
+    benar = Number.isFinite(serverResult.correct_count) ? serverResult.correct_count : 0;
+    salah = Number.isFinite(serverResult.wrong_count) ? serverResult.wrong_count : 0;
+    skip = Number.isFinite(serverResult.skip_count) ? serverResult.skip_count : 0;
+    nilai = Number.isFinite(serverResult.score_pct)
+      ? serverResult.score_pct
+      : Math.round((benar / soalEvaluasi.length) * 100);
+    explanationsUnlocked = !!serverResult.explanations_unlocked;
+  }
 
-  const nilai = Math.round(benar / soalEvaluasi.length * 100);
   const wm = Math.floor(waktuDipakai / 60), ws = waktuDipakai % 60;
   const waktuStr = `${wm}:${String(ws).padStart(2, '0')}`;
 
@@ -5561,61 +5578,124 @@ function _renderEvalResult(resultData) {
 
   // Pembahasan
   const pList = document.getElementById('ev-pembahasan-list');
-  pList.innerHTML = soalEvaluasi.map((soal, i) => {
-    const jaw = jawabanList[i];
-    const dijawab = isSoalDijawab(soal, jaw);
-    let status = 'skip', correct = false;
-    if (dijawab) {
-      correct = isJawabanBenar(soal, jaw);
-      status = correct ? 'benar' : 'salah';
-    }
-    let jawabanBenar = '';
-    if (soal.tipe === 'pg') jawabanBenar = soal.pilihan[soal.jawaban];
-    if (soal.tipe === 'tf') jawabanBenar = soal.jawaban ? 'BENAR' : 'SALAH';
-    if (soal.tipe === 'jodoh') jawabanBenar = 'Semua pasangan cocok';
-    if (soal.tipe === 'pgk_centang') {
-      jawabanBenar = 'Kotak ke-' + soal.jawaban.map(idx => idx + 1).join(', ke-');
-    }
-    if (soal.tipe === 'pgk_kategori') {
-      jawabanBenar = soal.jawaban.map((kIdx, pIdx) => `Pernyataan ${pIdx + 1}: ${soal.kolom[kIdx]}`).join(' | ');
-    }
+  const lockedNotice = (!isSimulated && !explanationsUnlocked)
+    ? `<div class="ev-bahas-explain" style="margin-bottom:12px;">Pembahasan belum ditampilkan karena masih ada soal yang dilewati. Jawab seluruh 20 soal (atau selesaikan hingga waktu berakhir) untuk melihat pembahasan lengkap.</div>`
+    : (isSimulated
+      ? `<div class="ev-bahas-explain" style="margin-bottom:12px;">Mode Simulasi Developer: pratinjau hasil nilai 100 tanpa mengakses kunci jawaban di server.</div>`
+      : '');
 
-    const canReveal = correct || (typeof isDevModeActive === 'function' && isDevModeActive());
+  pList.innerHTML = lockedNotice + soalEvaluasi.map((soal, i) => {
+    const itemRes = serverMap[String(soal.id)] || {};
+    const status = isSimulated ? 'benar' : (itemRes.status || 'skip');
+    const explainText = (!isSimulated && explanationsUnlocked && itemRes.explanation) ? itemRes.explanation : '';
     const refObj = EVAL_MATERI_REF[soal.id] || { sub: 'a', target: 'mt-sec-a-materi1', label: 'materi terkait' };
 
     return `<div class="ev-bahas-item">
       <div class="ev-bahas-q">Soal ${i + 1}${soal.level ? ` (${soal.level})` : ''}:<br>${soal.pertanyaan.replace(/\n/g, '<br>')}</div>
       <div class="ev-bahas-row">
         <span class="ev-bahas-tag ${status}">${status === 'benar' ? 'Benar' : status === 'salah' ? 'Kurang Tepat' : 'Dilewati'}</span>
-        ${(!correct && canReveal) ? `<span class="ev-bahas-tag correct-ans">✓ Kunci: ${jawabanBenar}</span>` : ''}
       </div>
       ${buildFeedbackHtml(status, refObj)}
-      <div class="ev-bahas-explain">Pembahasan: ${soal.pembahasan}</div>
+      ${explainText ? `<div class="ev-bahas-explain">Pembahasan: ${explainText}</div>` : ''}
     </div>`;
   }).join('');
 
   return nilai;
 }
 
-function submitEvaluasi(habisWaktu = false) {
+async function submitEvaluasi(habisWaktu = false) {
+  if (_isGradingEval) return;
+  const expiredFlag = !!habisWaktu || !!evState.pendingHabisWaktu;
+  if (expiredFlag) {
+    clearInterval(evState.interval);
+    evState.sisa = 0;
+    evState.pendingSubmit = true;
+    evState.pendingHabisWaktu = true;
+    _saveEvalSession();
+  }
+
+  if (!window.GeoCloud || typeof window.GeoCloud.gradeQuiz !== 'function') {
+    _setEvalModalState({
+      messageHtml: 'Layanan penilaian server belum siap.<br><span style="color:#C62828">Muat ulang halaman atau periksa koneksi lalu kirim ulang.</span>',
+      allowCancel: !expiredFlag,
+      submitLabel: 'Kirim Ulang',
+      submitDisabled: false,
+      onSubmit: () => submitEvaluasi(expiredFlag)
+    });
+    playSalah();
+    return;
+  }
+
+  const jawabanSnapshot = Array.isArray(evState.jawaban)
+    ? [...evState.jawaban]
+    : new Array(soalEvaluasi.length).fill(null);
+
+  const answersMap = {};
+  soalEvaluasi.forEach((soal, i) => {
+    answersMap[String(soal.id)] = jawabanSnapshot[i] !== undefined ? jawabanSnapshot[i] : null;
+  });
+
+  _isGradingEval = true;
+  _setEvalModalState({
+    messageHtml: expiredFlag
+      ? 'Waktu evaluasi telah habis. Sedang mengirim dan memeriksa jawabanmu di server...'
+      : 'Sedang mengirim dan memeriksa jawabanmu di server...',
+    allowCancel: !expiredFlag,
+    submitLabel: 'Memeriksa jawaban...',
+    submitDisabled: true
+  });
+
+  let gradeRes;
+  try {
+    gradeRes = await window.GeoCloud.gradeQuiz('evaluasi', answersMap, { timeExpired: expiredFlag });
+  } finally {
+    _isGradingEval = false;
+  }
+
+  if (!gradeRes || !gradeRes.ok) {
+    _saveEvalSession();
+    const errText = (gradeRes && gradeRes.error) || 'Tidak dapat terhubung ke server penilaian. Periksa koneksi internetmu lalu kirim ulang.';
+    _setEvalModalState({
+      messageHtml: (expiredFlag ? '<b>Waktu evaluasi sudah habis.</b><br>' : '') +
+        `<span style="color:#C62828">${errText}</span>`,
+      allowCancel: !expiredFlag,
+      submitLabel: 'Kirim Ulang Sekarang',
+      submitDisabled: false,
+      onSubmit: () => submitEvaluasi(expiredFlag)
+    });
+    playSalah();
+    return;
+  }
+
   clearInterval(evState.interval);
   evState.aktif = false;
+  evState.pendingSubmit = false;
+  evState.pendingHabisWaktu = false;
   _clearEvalSession();
   _setEvalFocusMode(false);
 
   const waktuDipakai = Math.max(0, EVAL_DURASI - evState.sisa);
   const resultData = {
-    jawaban: Array.isArray(evState.jawaban) ? [...evState.jawaban] : new Array(soalEvaluasi.length).fill(null),
+    jawaban: jawabanSnapshot,
     waktuDipakai,
-    habisWaktu: !!habisWaktu,
-    finishedAt: Date.now()
+    habisWaktu: expiredFlag,
+    finishedAt: Date.now(),
+    simulated: false,
+    serverResult: {
+      score_pct: gradeRes.score_pct,
+      correct_count: gradeRes.correct_count,
+      wrong_count: gradeRes.wrong_count,
+      skip_count: gradeRes.skip_count,
+      explanations_unlocked: !!gradeRes.explanations_unlocked,
+      results: gradeRes.results
+    }
   };
 
   _saveEvalResult(resultData);
   const nilai = _renderEvalResult(resultData);
 
   // Simpan ke sistem pencapaian (terhubung ke halaman Pencapaian)
-  const prevNilai = parseInt(lsGet(SK.KUIS_AKHIR_PCT) || '0');
+  const prevNilai = parseInt(lsGet(SK.KUIS_AKHIR_PCT) || '0', 10);
   if (nilai > prevNilai) markKuisAkhir(nilai);
   else refreshPencapaian();
 
@@ -5623,12 +5703,25 @@ function submitEvaluasi(habisWaktu = false) {
   window.scrollTo(0, 0);
 }
 
+window.addEventListener('online', () => {
+  const noticeEl = document.getElementById('ks-submit-notice');
+  if (noticeEl && noticeEl.style.display !== 'none') {
+    _setKuisSubSubmitNotice('Koneksi internet kembali terhubung. Klik Selesai dan Kirim untuk menilai jawabanmu.', false);
+  }
+  if (evState.aktif && evState.pendingSubmit && evState.pendingHabisWaktu && !_isGradingEval) {
+    submitEvaluasi(true);
+  }
+});
+
 function resetEvaluasi() {
   playClick();
   _clearEvalResult();
   clearInterval(evState.interval);
   evState.aktif = false;
+  evState.pendingSubmit = false;
+  evState.pendingHabisWaktu = false;
   _setEvalFocusMode(false);
+  document.getElementById('ev-modal-konfirmasi').style.display = 'none';
   document.getElementById('ev-hasil').style.display = 'none';
   document.getElementById('ev-cbt').style.display = 'none';
   document.getElementById('ev-landing').style.display = 'flex';
@@ -5850,10 +5943,20 @@ function devCompleteAllMissions() {
     p[sub] = { unlocked: 7, completed: [1, 2, 3, 4, 5, 6, 7] };
   });
   saveLevelProgress(p);
+  const allHist = getKuisSubHistory();
   ['a', 'b', 'c'].forEach(sub => {
-    saveKuisSubHistory(sub, 100);
+    allHist[sub] = {
+      ...allHist[sub],
+      bestScore: 100,
+      lastScore: 100,
+      attempts: Math.max(1, allHist[sub].attempts || 0),
+      passed: true,
+      stars: 3,
+      lastPlayedAt: new Date().toISOString()
+    };
     markKuisPanel(sub, 100);
   });
+  saveKuisSubHistory(allHist);
   PULAU_DATA.forEach(item => markPulauVisited(item.name));
   markKuisAkhir(100);
   if (typeof completeAllPosGates === 'function') completeAllPosGates();
@@ -5865,22 +5968,26 @@ function devCompleteAllMissions() {
 
 function devSimulateEvaluasi() {
   playSuccess();
-  evState = {
-    aktif: true,
-    soalIdx: 0,
-    jawaban: soalEvaluasi.map(s => {
-      if (s.tipe === 'pg' || s.tipe === 'tf') return s.jawaban;
-      if (s.tipe === 'pgk_centang' || s.tipe === 'pgk_kategori') return [...s.jawaban];
-      if (s.tipe === 'jodoh') return s.pasangan.map((_, idx) => idx);
-      return null;
-    }),
-    sisa: EVAL_DURASI - 120,
-    interval: null,
-    mulaiAt: Date.now() - 120000,
-    jodohPilihan: { kiri: null, kanan: null, matched: [] }
+  clearInterval(evState.interval);
+  evState.aktif = false;
+  evState.pendingSubmit = false;
+  evState.pendingHabisWaktu = false;
+  _clearEvalSession();
+  _setEvalFocusMode(false);
+  const resultData = {
+    jawaban: new Array(soalEvaluasi.length).fill(null),
+    waktuDipakai: 120,
+    habisWaktu: false,
+    finishedAt: Date.now(),
+    simulated: true
   };
+  _saveEvalResult(resultData);
   goTo('kuis');
-  submitEvaluasi(false);
+  _renderEvalResult(resultData);
+  const prevNilai = parseInt(lsGet(SK.KUIS_AKHIR_PCT) || '0', 10);
+  if (100 > prevNilai) markKuisAkhir(100);
+  else refreshPencapaian();
+  window.scrollTo(0, 0);
 }
 
 function devQuickReset() {

@@ -151,23 +151,84 @@
     };
   }
 
-  async function rpcCall(fnName, body) {
-    const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fnName, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY
-      },
-      body: JSON.stringify(body)
-    });
-    const text = await res.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
-    if (!res.ok) {
-      throw new Error((data && data.message) || ('HTTP ' + res.status));
+  async function rpcCall(fnName, body, opts) {
+    const timeoutMs = (opts && opts.timeoutMs) || 0;
+    let controller = null;
+    let timer = null;
+    if (timeoutMs > 0 && typeof AbortController === 'function') {
+      controller = new AbortController();
+      timer = setTimeout(() => controller.abort(), timeoutMs);
     }
-    return data;
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fnName, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+      if (!res.ok) {
+        const err = new Error((data && data.message) || ('HTTP ' + res.status));
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        const timeoutErr = new Error('Permintaan ke server melebihi batas waktu.');
+        timeoutErr.isNetwork = true;
+        throw timeoutErr;
+      }
+      if (!err || typeof err.status !== 'number') {
+        const netErr = err instanceof Error ? err : new Error(String(err || 'Gagal terhubung'));
+        netErr.isNetwork = true;
+        throw netErr;
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function gradeQuiz(quizType, answersMap, opts) {
+    const timeExpired = !!(opts && opts.timeExpired);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {
+        ok: false,
+        offline: true,
+        error: 'Kamu sedang offline. Penilaian kuis membutuhkan koneksi internet, tetapi jawabanmu sudah tersimpan aman di perangkat. Sambungkan internet lalu kirim ulang.'
+      };
+    }
+    try {
+      const data = await rpcCall('grade_quiz_submission', {
+        p_quiz_type: quizType,
+        p_answers: answersMap || {},
+        p_time_expired: timeExpired
+      }, { timeoutMs: 15000 });
+      if (!data || data.ok !== true || !data.results || typeof data.results !== 'object') {
+        return {
+          ok: false,
+          offline: false,
+          error: (data && data.error) || 'Server penilaian mengembalikan data yang tidak valid. Coba kirim ulang sebentar lagi.'
+        };
+      }
+      return data;
+    } catch (err) {
+      const isNet = !!(err && err.isNetwork);
+      return {
+        ok: false,
+        offline: isNet,
+        error: isNet
+          ? 'Tidak dapat terhubung ke server penilaian. Periksa koneksi internetmu lalu kirim ulang. Jawabanmu tetap tersimpan aman.'
+          : 'Gagal menilai jawaban di server (' + ((err && err.message) || 'kesalahan tak terduga') + '). Silakan coba lagi.'
+      };
+    }
   }
 
   async function lookupClass(code) {
@@ -435,6 +496,7 @@
     leaveClass,
     syncNow,
     scheduleSync,
+    gradeQuiz,
     recordFocusWarning,
     updateClassUI,
     openModalKelas,
