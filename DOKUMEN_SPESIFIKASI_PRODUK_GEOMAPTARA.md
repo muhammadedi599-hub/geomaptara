@@ -5,9 +5,9 @@
 
 | Metadata Dokumen | Keterangan |
 | :--- | :--- |
-| **Versi Dokumen** | 2.1 |
+| **Versi Dokumen** | 2.1 (Selaras dengan GeoMapTara v2.0 Hybrid Cloud) |
 | **Tanggal Pembaruan** | 30 Desember 2026 |
-| **Status Dokumen** |Final|
+| **Status Dokumen** | Siap Validasi Ahli (Media, Materi, dan Bahasa) |
 
 ---
 
@@ -221,7 +221,7 @@ flowchart TD
 ```
 
 ### 3.2 Desain Visual, Tata Letak (*Layout*), dan Tipografi
-1. **Sistem Tipografi Ramah Anak SD:**
+1. **Sistem Tipografi Ramah Anak SD (`DESIGN.md`):**
    * **Judul dan Elemen Display (`Fredoka One`):** Huruf membulat (*rounded display font*) yang tegas, ceria, dan memberikan kesan petualangan edukatif yang ramah bagi siswa kelas V SD.
    * **Teks Bacaan Utama, Soal, dan Tabel Guru (`Mulish`):** Huruf *sans-serif* humanis dengan tingkat keterbacaan (*legibility*) tinggi pada bobot `400`, `600`, `700`, `800`, dan `900`, ukuran bacaan `15px-16px`, serta jarak antarbaris (*line-height*) `1.6-1.75` sehingga mata siswa tidak mudah lelah saat membaca cerita atau soal HOTS.
 2. **Palet Warna Semantik (*Design Tokens*):**
@@ -265,8 +265,9 @@ Seluruh efek suara dan musik latar dibangkitkan secara prosedural menggunakan **
 
 ### 3.5 Arsitektur Penyimpanan Hybrid dan Dasbor Guru (`cloud-sync.js` dan `guru.html`)
 GeoMapTara menerapkan **arsitektur hybrid** agar tetap praktis untuk belajar mandiri sekaligus siap digunakan untuk pemantauan kelas oleh guru:
-1. **Mode Mandiri (*Offline-Friendly / LocalStorage*):**
-   * Murid dapat langsung menggunakan media tanpa akun atau login. Seluruh progres 21 pos belajar, nama siswa, riwayat skor dan pembahasan kuis, stempel pulau, serta pengaturan audio tersimpan lokal di peramban menggunakan `LocalStorage API`.
+1. **Mode Mandiri (*LocalStorage* + Penilaian Server Supabase):**
+   * Murid dapat langsung menggunakan media tanpa akun, login, maupun kode kelas. Seluruh progres 21 pos belajar, nama siswa, riwayat skor dan pembahasan kuis yang sudah dinilai, stempel pulau, serta pengaturan audio tersimpan lokal di peramban menggunakan `LocalStorage API`.
+   * Penilaian 30 soal kuis submateri dan 20 soal evaluasi akhir dilakukan di sisi server (**Supabase PostgreSQL** via RPC `grade_quiz_submission` dengan `SECURITY DEFINER` dan tabel kunci ber-RLS terkunci total tanpa akses baca untuk klien), sehingga kunci jawaban tidak tersimpan di peramban. Pembahasan dikirim setelah seluruh soal terjawab atau evaluasi akhir berakhir karena waktu habis. Jika perangkat sedang luring (*offline*) saat pengumpulan, sesi dan jawaban murid tetap tersimpan aman di `LocalStorage` dan dapat dikirim ulang ketika koneksi internet tersedia.
 2. **Mode Kelas (*Sinkronisasi Hybrid ke Supabase*):**
    * Melalui tombol **Gabung Kelas** (di topbar Menu Utama maupun Pengaturan), murid cukup memasukkan **Kode Kelas 6 karakter** dari guru beserta nomor absen (opsional).
    * Modul `js/cloud-sync.js` memverifikasi kode kelas via RPC `lookup_class_by_code` dan menyinkronkan progres secara otomatis ke basis data **Supabase PostgreSQL** via RPC `sync_student_progress` dengan pengamanan *Row Level Security (RLS)*. Jika koneksi terputus, perubahan ditandai tertunda (*pending*) dan disinkronkan ulang saat kembali daring.
@@ -276,7 +277,7 @@ GeoMapTara menerapkan **arsitektur hybrid** agar tetap praktis untuk belajar man
    * **Pemantauan Real-Time dan Statistik Kelas:** Menampilkan 4 ringkasan KPI (Total Murid, Rata-rata Progres, Rata-rata Evaluasi, Jumlah Murid Tuntas Evaluasi `>= 80`) dan tabel murid lengkap (absen, nama, progres `%`, pos A/B/C, skor kuis A/B/C, skor evaluasi, jumlah pulau `/7`, status sertifikat, waktu pembaruan, serta pencarian dan aksi hapus).
    * **Ekspor Rekap Nilai Excel (`.xlsx`):** Menggunakan `xlsx-js-style v1.2.0` untuk mengunduh file Excel asli berisi kop kelas, **13 kolom data**, *auto-filter*, lebar kolom otomatis, dan gaya tabel terformat rapi.
 4. **Mode Developer (`#modal-dev-auth`):**
-   * Fasilitas khusus bagi pengembang dan validator ahli untuk membuka seluruh pos terkunci dan melihat kunci jawaban saat melakukan penelaahan/validasi media.
+   * Fasilitas khusus bagi pengembang dan validator ahli untuk membuka seluruh pos terkunci, menyelesaikan TTS/stempel/misi, dan menjalankan simulasi pratinjau hasil Evaluasi CBT (nilai 100) saat melakukan penelaahan/validasi media, tanpa menyimpan atau menampilkan kunci jawaban di peramban.
 
 ### 3.6 Tumpukan Teknologi (*Tech Stack*) dan Spesifikasi Sistem Minimum
 | Aspek Teknis | Spesifikasi / Implementasi |
@@ -288,7 +289,7 @@ GeoMapTara menerapkan **arsitektur hybrid** agar tetap praktis untuk belajar man
 | **Ekspor Rekap Nilai Guru** | `xlsx-js-style v1.2.0` (ekspor file Excel `.xlsx` terformat) |
 | **Hosting dan Routing** | Cloudflare Pages dengan Clean URL Routing (`_redirects`) |
 | **Kebutuhan Perangkat Minimum** | Peramban modern (Chrome, Edge, Firefox, Safari) pada PC/Laptop, Chromebook, Tablet, atau Smartphone |
-| **Kebutuhan Koneksi Internet** | Mode mandiri berjalan ringan setelah halaman dimuat; koneksi internet diperlukan untuk pemuatan awal, video YouTube, sinkronisasi Kode Kelas, dan Dasbor Guru |
+| **Kebutuhan Koneksi Internet** | Aktivitas baca materi, peta, dan TTS berjalan ringan setelah halaman dimuat; koneksi internet diperlukan untuk pemuatan awal, video YouTube, penilaian kuis submateri dan evaluasi akhir (RPC Supabase, termasuk bagi murid tanpa kode kelas), sinkronisasi Kode Kelas, serta Dasbor Guru |
 
 ---
 
